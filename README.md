@@ -9,7 +9,7 @@ For the periodic supersymmetric Kitaev chain of [Miura, Shimomura and Totsuka](h
 Let $E_L(\alpha)$ be the minimum eigenvalue on a ring of $L$ sites and let $e(\alpha)=\lim_{L\to\infty} E_L(\alpha)/L$. The limit is continuous on $[0,1/2]$ and its first zero satisfies
 
 $$
-\frac{457}{1000}<\alpha_*=\min\{\alpha\in[0,1/2]\mid e(\alpha)=0\}\le\frac12.
+0.457<\alpha_*=\min\{\alpha\in[0,1/2]\mid e(\alpha)=0\}\le\frac12.
 $$
 
 [Miura and Totsuka](https://arxiv.org/abs/2410.13354v2) give the earlier lower bound $\pi/8$ and estimate the transition numerically near $0.463$. The proof uses no simulation data. Determining whether $0.46<\alpha_*<0.47$ and whether the density vanishes on all of $[\alpha_*,1/2]$ remains open here. The label **U6** in the source is the originating project's name for that stronger conjecture.
@@ -19,7 +19,7 @@ $$
 Install [Elan](https://github.com/leanprover/elan) and Git. This is a standalone Lean project. The toolchain and dependency manifest pin Lean 4.33.0, Mathlib v4.33.0 and its dependencies. No other research repository is needed.
 
 ```sh
-git clone --branch v1.0.0 https://github.com/Kuprel/kitaev-bound.git
+git clone --branch v1.0.1 https://github.com/Kuprel/kitaev-bound.git
 cd kitaev-bound
 lake exe cache get
 lake build
@@ -73,7 +73,7 @@ The main declarations are in `Theory.Kitaev457`.
 
 | Declaration | What it proves |
 | --- | --- |
-| [`positive`](Kitaev/Result.lean#L48) | Existence and positivity of the limiting energy per site through $457/1000$ |
+| [`positive`](Kitaev/Result.lean#L48) | Existence and positivity of the limiting energy per site through $0.457$ |
 | [`first_zero_gt_457`](Kitaev/Result.lean#L55) | Existence and strict lower bound for the first zero of $e$ |
 | [`first_zero_ring`](Kitaev/Result.lean#L64) | The same first-zero statement using finite rings of lengths $k+3$ |
 | [`critical_window`](Kitaev/Result.lean#L78) | If there is a single transition with the stated phases, its coupling obeys the bound |
@@ -91,4 +91,4 @@ tectonic --outdir ../output/pdf kitaev-bound.tex
 
 Brett Kuprel directed the project. Anthropic Claude assisted with the initial analytic estimate and its Lean formalization. OpenAI Codex developed the thermodynamic-limit and local-witness arguments, wrote Lean and Python code, searched for certificates, checked references and drafted the paper. The manuscript describes which quantitative estimates are checked separately from the Lean proof.
 
-To cite this version, use the metadata in [CITATION.cff](CITATION.cff) and the [v1.0.0 source tree](https://github.com/Kuprel/kitaev-bound/tree/v1.0.0).
+To cite this version, use the metadata in [CITATION.cff](CITATION.cff) and the [v1.0.1 source tree](https://github.com/Kuprel/kitaev-bound/tree/v1.0.1).

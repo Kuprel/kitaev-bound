@@ -64,7 +64,7 @@ pdfkeywords={Kitaev chain, supersymmetry, Majorana fermions, lower bound, Lean 4
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{E}
 \newcommand{\repo}{https://github.com/Kuprel/kitaev-bound}
-\newcommand{\source}[2]{\href{\repo/blob/v1.0.0/#1}{\texttt{#2}}}
+\newcommand{\source}[2]{\href{\repo/blob/v1.0.1/#1}{\texttt{#2}}}
 \newcommand{\hbarline}{{\color{rulegrey}\hrule height .55pt}\vspace{10pt}}
 \newcommand{\newpart}{\clearpage\hbarline}
 \begin{document}
@@ -76,12 +76,12 @@ A rigorous lower bound for supersymmetry\\
 restoration in the interacting Kitaev chain\par}
 \vspace{2pt}
 {\sffamily\large Brett Kuprel}\hfill
-{\sffamily\small\href{\repo/tree/v1.0.0}{Code and certificates\enspace$\nearrow$}}
+{\sffamily\small\href{\repo/tree/v1.0.1}{Code and certificates\enspace$\nearrow$}}
 \vspace{8pt}
 
 \lead{Abstract}We prove that the thermodynamic ground energy per site of the
 periodic supersymmetric Kitaev chain is strictly positive for every real
-coupling $0\leq\alpha\leq457/1000$. Its first zero therefore lies strictly
+coupling $0\leq\alpha\leq0.457$. Its first zero therefore lies strictly
 above $0.457$. The argument combines a uniform finite-size estimate with a
 local operator inequality. A boundary correction makes this inequality
 stronger on a small block while cancelling in the bulk. Integer certificates
@@ -107,7 +107,7 @@ a particular shape of the phase diagram.
 exists uniformly on $[0,1/2]$ and is continuous. Its zero set has a least
 element, and
 \begin{equation}\label{eq:bound}
- \boxed{\qquad \frac{457}{1000}<\om:=\min\{\alpha\in[0,1/2]:e(\alpha)=0\}
+ \boxed{\qquad 0.457<\om:=\min\{\alpha\in[0,1/2]:e(\alpha)=0\}
        \leq \frac12 .\qquad}
 \end{equation}
 In particular $e(\alpha)>0$ for all $0\leq\alpha\leq0.457$. The proof requires
@@ -455,7 +455,7 @@ in~\eqref{eq:test}. At the larger endpoint we fixed the coefficient of
 $b_1$ in $A$ to one and optimized the other coefficients of $A$ and $B$.
 At the smaller endpoint we kept $A$ and optimized only $B$.
 We multiplied the coefficients by $10^{13}$ and rounded them to integers.
-The two coefficient files in \href{\repo/tree/v1.0.0/checks/kitaev}{\texttt{checks/kitaev}}
+The two coefficient files in \href{\repo/tree/v1.0.1/checks/kitaev}{\texttt{checks/kitaev}}
 contain the resulting choices. Repeating the search can produce different
 answers. Verification uses the stored integers.
 
