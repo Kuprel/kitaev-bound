@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint and include the version of the Lean proof used."
+type: software
+title: "A rigorous lower bound for supersymmetry restoration in the interacting Kitaev chain"
+authors:
+  - family-names: Kuprel
+    given-names: Brett
+version: "1.0.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/Kuprel/kitaev-bound"
+url: "https://github.com/Kuprel/kitaev-bound/tree/v1.0.0"
+keywords:
+  - Kitaev chain
+  - supersymmetry
+  - Lean 4
+  - mathematical physics
+  - thermodynamic limit
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "A rigorous lower bound for supersymmetry restoration in the interacting Kitaev chain"
+  authors:
+    - family-names: Kuprel
+      given-names: Brett
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  url: "https://github.com/Kuprel/kitaev-bound/blob/v1.0.0/output/pdf/kitaev-bound.pdf"

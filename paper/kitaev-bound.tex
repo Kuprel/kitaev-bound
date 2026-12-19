@@ -1,0 +1,519 @@
+% Compile with Tectonic or with two runs of pdflatex from paper/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm,top=23mm,bottom=24mm,headheight=14pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,microtype}
+\usepackage{newtxtext,newtxmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[scaled=0.89]{helvet}
+  \usepackage[scaled=0.86]{inconsolata}
+\else
+  \setsansfont{texgyreheros-regular.otf}[Scale=0.91,BoldFont=texgyreheros-bold.otf,
+    ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+  \setmonofont{lmmono10-regular.otf}[Scale=0.91]
+\fi
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{152F42}
+\definecolor{teal}{HTML}{006960}
+\definecolor{slate}{HTML}{485E6B}
+\definecolor{rulegrey}{HTML}{B8CACE}
+\usepackage[colorlinks=true,allcolors=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A rigorous lower bound for supersymmetry restoration in the interacting Kitaev chain},
+pdfauthor={Brett Kuprel},
+pdfsubject={A Lean proof that the limiting ground energy density is positive through coupling 0.457},
+pdfkeywords={Kitaev chain, supersymmetry, Majorana fermions, lower bound, Lean 4}}
+\usepackage[hypcap=false,font=small,labelfont={bf,color=teal,sf},labelsep=period]{caption}
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16.6}{20}\selectfont}
+{\color{teal}\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{8pt}{9pt}
+\titleformat{\subsection}{\sffamily\bfseries\color{ink}\normalsize}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}Supersymmetry restoration in the interacting Kitaev chain}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Brett Kuprel}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}19 December 2026\quad\textcolor{rulegrey}{/}\quad Preprint}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\fancypagestyle{opening}{
+  \fancyhead[L]{\sffamily\small\bfseries\color{teal}MATHEMATICAL PHYSICS}
+  \fancyhead[R]{\sffamily\small\color{slate}19 December 2026}
+  \fancyfoot[L]{\sffamily\footnotesize\color{slate}Preprint\quad\textcolor{rulegrey}{/}\quad Version 1}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.045}
+\raggedbottom
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1.}\enspace}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ac}[2]{\{#1,#2\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\om}{\alpha_*}
+\newcommand{\half}{\tfrac12}
+\newcommand{\F}{F}
+\newcommand{\R}{R}
+\newcommand{\Qop}{Q^{\rm o}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{E}
+\newcommand{\repo}{https://github.com/Kuprel/kitaev-bound}
+\newcommand{\source}[2]{\href{\repo/blob/v1.0.0/#1}{\texttt{#2}}}
+\newcommand{\hbarline}{{\color{rulegrey}\hrule height .55pt}\vspace{10pt}}
+\newcommand{\newpart}{\clearpage\hbarline}
+\begin{document}
+\thispagestyle{opening}
+{\color{teal}\hrule height 1.5pt}
+\vspace{13pt}
+{\color{ink}\bfseries\fontsize{24}{27.5}\selectfont
+A rigorous lower bound for supersymmetry\\
+restoration in the interacting Kitaev chain\par}
+\vspace{2pt}
+{\sffamily\large Brett Kuprel}\hfill
+{\sffamily\small\href{\repo/tree/v1.0.0}{Code and certificates\enspace$\nearrow$}}
+\vspace{8pt}
+
+\lead{Abstract}We prove that the thermodynamic ground energy per site of the
+periodic supersymmetric Kitaev chain is strictly positive for every real
+coupling $0\leq\alpha\leq457/1000$. Its first zero therefore lies strictly
+above $0.457$. The argument combines a uniform finite-size estimate with a
+local operator inequality. A boundary correction makes this inequality
+stronger on a small block while cancelling in the bulk. Integer certificates
+on six and seven sites suffice. Lean~4 verifies the full implication from
+the finite matrices to the infinite-volume statement, including the endpoint.
+
+\section{The first zero of the energy density}
+Consider the chain of Miura, Shimomura and Totsuka~\cite{mst}. On $L\geq3$
+sites take Hermitian Majorana generators $b_j,c_j$ satisfying
+$\ac{b_i}{b_j}=\ac{c_i}{c_j}=2\delta_{ij}\one$ and $\ac{b_i}{c_j}=0$.
+Use periodic indexing for the fermions, in particular $b_L=b_0$. With
+$0\leq\alpha\leq1/2$, the charge and Hamiltonian are
+\begin{equation}\label{eq:model}
+ Q_L=\sum_{j=0}^{L-1}\bigl((1-\alpha)b_j+i\alpha b_j b_{j+1}c_j\bigr),
+ \qquad H_L=\half Q_L^2 .
+\end{equation}
+Write $E_L(\alpha)=\lambda_{\min}(H_L)$. Following the energy-density
+criterion in~\cite{mst,mt}, strictly positive limiting energy density means
+spontaneously broken supersymmetry. We use the first zero to avoid assuming
+a particular shape of the phase diagram.
+
+\lead{Theorem 1}The limit $e(\alpha)=\lim_{L\to\infty} E_L(\alpha)/L$
+exists uniformly on $[0,1/2]$ and is continuous. Its zero set has a least
+element, and
+\begin{equation}\label{eq:bound}
+ \boxed{\qquad \frac{457}{1000}<\om:=\min\{\alpha\in[0,1/2]:e(\alpha)=0\}
+       \leq \frac12 .\qquad}
+\end{equation}
+In particular $e(\alpha)>0$ for all $0\leq\alpha\leq0.457$. The proof requires
+no assumption on a spectral gap, translation symmetry of a ground state,
+or monotonicity in $\alpha$.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/bounds.pdf}
+\captionof{figure}{Couplings on a common scale, enlarged near the transition.
+The solid segment extends left to zero. The first zero must be to the right
+of the filled teal marker. The estimate $0.463$ comes from the numerical
+analysis of Miura and Totsuka~\cite[Fig.~3]{mt}.}
+\label{fig:bounds}
+\end{center}
+
+\newpart
+\section{The limit and a finite criterion}\label{sec:limit}
+
+An energy measured on a short ring can be positive even when the limiting
+density vanishes. We first control the boundary error at \emph{every} length.
+Suppress $\alpha$ in the notation and put
+\[
+ q_j=(1-\alpha)b_j+i\alpha b_j b_{j+1}c_j,\qquad
+ \Qop_L=\sum_{j=0}^{L-2}q_j,\qquad
+ F_L=\lambda_{\min}\bigl((\Qop_L)^2/2\bigr).
+\]
+The open charge omits the entire last summand, including its linear term.
+Use $F_0=F_1=0$. This convention will matter when we pass from blocks to
+long chains.
+
+\lead{Lemma 2}For all positive $m,n$ and all $L\geq3$,
+\begin{equation}\label{eq:cut}
+ |F_{m+n}-F_m-F_n|\leq 9/2,\qquad |E_L-F_L|\leq9/2 .
+\end{equation}
+
+\emph{Proof.}
+Both Majorana words in $q_j$, with their indicated phases, are Hermitian
+involutions. Hence $\norm{q_j}\leq1$ in operator norm. Adding a summand $q$
+to a charge $T$ changes its Hamiltonian by $(\ac{T}{q}+q^2)/2$.
+Odd words on disjoint sites anticommute. At most four of the existing
+directed edges can meet the two sites of $q$, and each anticommutator has
+norm at most two. The norm of the change is at most $(4\cdot2+1)/2$.
+The variational principle gives the same bound on the change of a minimum
+eigenvalue. This proves the second estimate by closing the chain.
+
+For the cut into two pieces, use the Jordan-Wigner representation
+\begin{equation}\label{eq:jw}
+ b_j=Z^{\otimes j}\otimes X\otimes\one^{\otimes(L-j-1)},\qquad
+ c_j=Z^{\otimes j}\otimes Y\otimes\one^{\otimes(L-j-1)},
+\end{equation}
+where $X,Y,Z$ are Pauli matrices. Removing the edge at the cut leaves the
+charge $\Qop_m\otimes\one+P_m\otimes\Qop_n$ with $P_m=Z^{\otimes m}$.
+Since $\ac{P_m}{\Qop_m}=0$ and $P_m^2=\one$, the resulting Hamiltonian is
+a tensor sum. Its lowest eigenvalue is exactly $F_m+F_n$, as is seen by
+taking a product of ground vectors. The same one-edge estimate gives the
+first bound.\hfill$\square$
+
+\subsection{Existence and uniform control}
+Set $C=9/2$. By~\eqref{eq:cut}, $F_n+C$ is subadditive and bounded below.
+Fekete's lemma gives a finite limit $e$ of $F_n/n$. Iterating both
+inequalities at multiples of $n$ gives
+$|F_{kn}-kF_n|\leq(k-1)C$. Divide by $k$ and send $k$ to infinity. Thus
+\begin{equation}\label{eq:uniform}
+ |F_n-ne|\leq9/2,\qquad \left|E_L/L-e\right|\leq 9/L .
+\end{equation}
+These bounds are uniform in $\alpha$. Every $E_L$ is continuous in
+$\alpha$, since the Hamiltonian depends continuously on $\alpha$ in
+operator norm. The uniform limit $e$ is therefore continuous and nonnegative.
+An immediate consequence useful below is
+\begin{equation}\label{eq:criterion}
+ e(\alpha)>0\quad\Longleftrightarrow\quad
+ \text{there exists an }n\geq1\text{ with }F_n(\alpha)>9/2 .
+\end{equation}
+
+\subsection{A zero at the endpoint}
+The identity $i b_j b_{j+1} c_j=Z_j b_{j+1}$ also holds across the periodic
+boundary. On the product vector with all $Z_j=-1$, each cubic term acts
+as $-b_{j+1}$. At $\alpha=1/2$ the two sums in~\eqref{eq:model} cancel on
+that vector. Positivity of $H_L$ gives $E_L(1/2)=0$. Thus the zero set of
+$e$ is nonempty and compact, so its first point $\om$ exists.
+\newpart
+\section{How far the linear charge reaches}\label{sec:analytic}
+
+The lower bound $\pi/8$ in the earlier analysis
+\cite[Sec.~III]{mst} comes from Sannomiya's estimate
+\cite[Sec.~4.2.3]{sannomiya}. In the notation of the latter, set
+$g=(1-\alpha)/\alpha$ for $\alpha>0$ and pair the Majoranas as
+$\gamma_{2j+1}=b_j$ and $\gamma_{2j+2}=-c_j$. Then $Q_L$ is $\alpha$
+times the charge of Eq.~(4.1) of~\cite{sannomiya}. The condition
+$g>8/\pi-1$ becomes $\alpha<\pi/8$.
+
+Miura and Totsuka~\cite[Eqs.~(10)--(12)]{mt} distinguish the lower bound
+from a mean-field estimate $\pi/(\pi+4)$ and a numerical estimate near
+$0.463$. They quote $\pi/8\leq\alpha_c<1/2$ for the transition. Our
+upper endpoint $1/2$ uses only the explicit zero there. We give a rigorous
+lower bound at the mean-field value by completing a square with the
+linear part of the charge. Sections~\ref{sec:test} and~\ref{sec:sum}
+then replace that linear operator by a sum of local witnesses.
+
+\lead{Proposition 3}For $0\leq\alpha\leq1/2$, writing $x_+=\max(x,0)$,
+\begin{equation}\label{eq:analytic}
+ e(\alpha)\ \geq\ \frac12\left(1-\alpha\left(1+\frac4\pi\right)\right)_+^2 .
+\end{equation}
+
+\emph{Proof.} Set $X_L=\sum_j b_j$ and $K_L=i\sum_j(b_{j+1}-b_j)c_j$.
+The canonical anticommutation relations give
+\[
+ X_L^2=L\one,\qquad
+ \half\ac{Q_L}{X_L}=(1-\alpha)L\one+\alpha K_L.
+\]
+Indeed only $b_j$ and $b_{j+1}$ in $X_L$ contribute to the bracket with
+the cubic word at $j$. To bound $K_L$, use the real difference matrix
+$D$ whose $j$th column is the difference of coordinate vectors
+$e_{j+1}-e_j$, indexed cyclically. Then $K_L=i\,b^{\mathsf T}Dc$.
+A real singular value decomposition rotates the two Majorana families
+separately and preserves their anticommutation relations. In these bases
+$K_L$ is a sum of Hermitian involutions $i\widetilde b_k\widetilde c_k$
+weighted by the singular values of $D$.
+
+The Fourier modes of the cyclic shift give singular values
+$2\sin(\pi k/L)$ for $0\leq k<L$. The finite sine sum and
+$\cot x\leq1/x$ for $0<x<\pi/2$ give
+\begin{equation}\label{eq:hop}
+ K_L\succeq-2\sum_{k=0}^{L-1}\sin(\pi k/L)\,\one
+ =-2\cot\!\left(\frac{\pi}{2L}\right)\one
+ \succeq-\frac{4L}{\pi}\one .
+\end{equation}
+Here $\succeq$ denotes the positive semidefinite order. The Lean proof
+establishes~\eqref{eq:hop} by a Fourier sum of squares. For any $s\geq0$,
+expanding $(Q_L-sX_L)^2\succeq0$ now gives
+\[
+ \frac{E_L}{L}\ \geq\
+ s\left(1-\alpha-\frac{4\alpha}{\pi}\right)-\frac{s^2}{2}.
+\]
+Take $s=(1-\alpha-4\alpha/\pi)_+$ and pass to the limit.\hfill$\square$
+
+\subsection{The remaining interval}
+The right side of~\eqref{eq:analytic} is positive for
+$\alpha<\pi/(\pi+4)\simeq0.43990$. In particular it covers the closed interval
+$[0,0.439]$, since already $\pi>3.14$ suffices. To reach $0.457$ we need
+two further inequalities, on $[0.439,0.455]$ and $[0.455,0.457]$. The shared
+endpoints allow us to verify a continuum of couplings by four finite tests
+of matrix positivity.
+\newpart
+\section{A local test with a boundary correction}\label{sec:test}
+
+The linear charge gives a useful operator to pair with $Q_L$, but a fixed
+linear combination of single Majoranas leaves little flexibility. We use
+a Hermitian matrix $A$ on $n$ sites with three symmetry conditions. The issue is how
+to turn a strong local inequality into an extensive one without accumulating
+an error at each boundary.
+
+\subsection{The block charge and the witness}
+For a block of $n\geq2$ sites let
+\begin{equation}\label{eq:block}
+ R_n=(1-\alpha)\sum_{j=0}^{n-1}b_j
+       +i\alpha\sum_{j=0}^{n-2}b_jb_{j+1}c_j .
+\end{equation}
+Unlike $\Qop_n$, this charge includes the last linear term. Write
+$P_n=Z^{\otimes n}$, $D_n=Z^{\otimes(n-1)}\otimes\one$ and
+$X_0=X\otimes\one^{\otimes(n-1)}$. Call $A$ admissible if
+\begin{equation}\label{eq:anti}
+ A=A^\dagger,\qquad
+ \ac{A}{P_n}=\ac{A}{X_0}=\ac{A}{D_n}=0 .
+\end{equation}
+For a Hermitian $B$ on $n-1$ sites, the test is
+\begin{equation}\label{eq:test}
+ \boxed{\quad \half\ac{R_n}{A}+B\otimes\one-\one\otimes B\succeq\one .\quad}
+\end{equation}
+A scalar rescaling reduces any strictly positive margin to one. The
+difference of the two placements of $B$ can improve the smallest eigenvalue
+of the left side. Its sum over translates will leave just two end terms.
+
+\subsection{Why the bracket stays local}
+For $N\geq1$ put $M=n+N-1$ and, for $0\leq r<N$, define the odd translate
+$A_r=Z^{\otimes r}\otimes A\otimes\one^{\otimes(N-1-r)}$ on $M$ sites.
+Write $\iota_r(T)$ for the same placement with identities on \emph{both}
+sides of an $n$-site operator $T$. Then
+\begin{equation}\label{eq:translate}
+ \ac{R_M}{A_r}=\iota_r\bigl(\ac{R_n}{A}\bigr).
+\end{equation}
+To see this, an interior cubic in~\eqref{eq:block} acts as $Z^{\otimes j}$
+followed by an identity at $j$ and an $X$ at $j+1$. Appending a site to
+the right adds $\bigl((1-\alpha)P_n+\alpha D_n\bigr)\otimes X$ to
+$R_n\otimes\one$. This extra term anticommutes with $A\otimes\one$.
+Prepending a site gives
+\[
+ R_{n+1}=Z\otimes R_n+(1-\alpha)X\otimes\one+\alpha\one\otimes X_0 .
+\]
+The last two terms anticommute with $Z\otimes A$ by $XZ=-ZX$ and
+\eqref{eq:anti}. The two leading $Z$ factors in the remaining bracket
+cancel. Both extensions preserve~\eqref{eq:anti}, so iteration
+proves~\eqref{eq:translate}.
+
+\begin{center}
+\includegraphics[width=0.94\linewidth]{figures/translates.pdf}
+\captionof{figure}{Three translates for $n=6$ and $N=3$. The prefix of
+$Z$ factors implements fermionic translation. The final identity, to the
+right of the vertical line, embeds the sum in the nine-site open chain.}
+\end{center}
+\newpart
+\section{From one block to positive bulk energy}\label{sec:sum}
+
+\lead{Proposition 4}Fix $\alpha\in[0,1/2]$. If an admissible $A$ and a
+Hermitian $B$ satisfy~\eqref{eq:test} for some $n$, then $e(\alpha)>0$.
+
+\emph{Proof.} With the notation of Section~\ref{sec:test}, sum the $N$
+translates of~\eqref{eq:test}. Put $S=\sum_{r=0}^{N-1}A_r$ and let
+$B_r=\one^{\otimes r}\otimes B\otimes\one^{\otimes(N-r)}$ for $0\leq r\leq N$.
+By~\eqref{eq:translate},
+\[
+ N\one\preceq \half\ac{R_M}{S}
+         +\sum_{r=0}^{N-1}(B_r-B_{r+1})
+       =\half\ac{R_M}{S}+B_0-B_N .
+\]
+Thus $\ac{R_M}{S}\succeq 2(N-C_B)\one$ with $C_B=2\norm{B}$, independent
+of $N$. Each $A_r$ anticommutes with $D_M$ by~\eqref{eq:anti}. It follows
+from $\Qop_{M+1}=R_M\otimes\one+\alpha D_M\otimes X$ that the same bracket
+bound holds for $Q=\Qop_{M+1}$ and $S'=S\otimes\one$.
+
+The main point is that the square of $S'$ grows only linearly. If two
+blocks are disjoint, the prefix of the later translate contains a full
+$P_n$ across the earlier block. Moving this prefix past $A$ gives a minus
+sign, so the two orders of the product cancel. At most $2n-1$ blocks
+overlap any one block. For each overlapping pair the inequality
+$\ac{A_r}{A_j}\preceq A_r^2+A_j^2$ follows from $(A_r-A_j)^2\succeq0$.
+Retaining the factor of two used for convenience in the formal proof,
+we obtain
+\begin{equation}\label{eq:rate}
+ (S')^2\preceq N\rho\one,\qquad \rho=2(2n-1)\norm{A^2}.
+\end{equation}
+For $t\geq0$, expand $(Q-tS')^2\succeq0$, use the lower bound on the
+bracket and~\eqref{eq:rate}, and minimize over unit vectors. Since
+$M+1=N+n$, this gives
+\begin{equation}\label{eq:line}
+ F_{N+n}\ \geq\ \half\bigl(2t(N-C_B)-t^2N\rho\bigr).
+\end{equation}
+Take $t=1/(\rho+1)>0$. Then $t^2\rho\leq t$, so the right side is at
+least $t(N-2C_B)/2$. Choosing $N>9/t+2C_B$ gives $F_{N+n}>9/2$.
+The criterion~\eqref{eq:criterion} finishes the proof.\hfill$\square$
+
+\subsection{Intervals from endpoints}
+The charge $R_n$ is affine in $\alpha$. Suppose~\eqref{eq:test} holds at
+$x<y$ with the \emph{same} $A$ and with corrections $B_x,B_y$. For
+$\alpha=(1-u)x+uy$ and $0\leq u\leq1$, set $B_\alpha=(1-u)B_x+uB_y$.
+The new left side of~\eqref{eq:test} is the convex combination of the
+two endpoint matrices. Hence the inequality holds throughout $[x,y]$.
+
+\begin{center}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Coupling interval & Sites $n$ & Dimension & $A$ coefficients & $B$ coefficients per end\\
+\midrule
+$[0.439,\,0.455]$ & 6 & 64 & 184 & 271\\
+$[0.455,\,0.457]$ & 7 & 128 & 752 & 1,055\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Finite witnesses used in the proof. Each row has its own
+$A$, shared between its two endpoints. The entries in the last two
+columns count coefficients of Majorana words.}
+\label{tab:blocks}
+\end{center}
+
+\subsection{A quantitative variant}
+If the right side of~\eqref{eq:test} is $m\mathbf{1}$ with $m>0$,
+let $U$ be the sum of the absolute coefficients of $A$ in the unitary
+words of Section~\ref{sec:certificates}. Then $\norm{A}\leq U$. Counting
+the remaining ordered products after cancellation gives
+$\norm{(S')^2}\leq N(2n-1)U^2$. Use $Nm-C_B$ in place of $N-C_B$ in
+\eqref{eq:line}, with $\rho=(2n-1)U^2$. Taking $t=m/\rho$, dividing
+by $N+n$ and passing to the limit gives the bound printed by the Python
+checker,
+\[
+ e(\alpha)\geq \frac{m^2}{2(2n-1)U^2}.
+\]
+Lean verifies strict positivity without evaluating this stronger estimate.
+\newpart
+\section{Exact checks of the four endpoint matrices}\label{sec:certificates}
+
+The coefficients and integer matrices in the
+\href{\repo}{accompanying repository} form part of the proof. We describe
+their encoding, the test run in Lean and a second way to check the
+inequalities. The numerical optimization used to find coefficients plays
+no role in establishing the signs.
+
+\subsection{The data}
+Use real Majorana words with generators $w_{2j}=b_j$ and $w_{2j+1}=i c_j$.
+For a hexadecimal mask, multiply the selected $w_k$ in increasing order
+of the set bits $k$. In each coefficient file an \texttt{A} row gives a mask
+and an integer coefficient. A \texttt{B} row gives a mask and two integers,
+one for each endpoint. The first line specifies the number of sites,
+the two endpoint numerators over $10^5$, the scale used for rounding,
+and the margin used for the independent check. Use the integers as stored.
+
+These words give symmetric real matrices. In both tests the basis index
+has site zero as its least significant bit. In the Lean proof the input matrices are checked
+directly for symmetry, for~\eqref{eq:anti} and for agreement of the charge
+with~\eqref{eq:block}. The proof uses these properties directly and therefore does not
+require a correctness assumption about the coefficient search.
+
+\subsection{A Gram factor with a rigorous error bound}
+Fix one endpoint. Put $d=2^n$, $T=10^5R_n$, and form the integer matrix
+\begin{equation}\label{eq:P}
+ P=TA+AT+2\cdot10^5(B\otimes\one-\one\otimes B-\one).
+\end{equation}
+The desired inequality is $P\succeq0$. For $s=2^{32}$ we supply an integer
+matrix $G$ obtained by rounding a triangular factor. The kernel verifies
+\begin{equation}\label{eq:res}
+ W=s(P-s\one)-GG^{\mathsf T},\qquad |W_{ij}|\leq2^{56}
+ \quad(0\leq i,j<d).
+\end{equation}
+Take an eigenvector of the real symmetric $W$ and a coordinate of largest
+absolute value. The eigenvector equation in that row implies
+$|\lambda|\leq d\,2^{56}\leq2^{63}<s^2$.
+Consequently $sP=GG^{\mathsf T}+W+s^2\one\succeq0$. This is an integer
+test with a proved allowance for the residual of the factorization.
+
+\subsection{Fast kernel arithmetic}
+To evaluate a dot product, shift each signed input by $\beta=2^{51}$
+and use radix $b=2^{112}$. Pack the shifted entries of one row in increasing
+powers of $b$ and reverse the other row. Every digit is in $[0,2^{52})$.
+Each coefficient of the product before carrying is bounded by
+$128(2^{52})^2< b$, so digit $d-1$ of the product is
+\[
+ \sum_{j=0}^{d-1}(x_j+\beta)(y_j+\beta).
+\]
+Subtract the two shifted row sums times $\beta$ and add $d\beta^2$ to recover
+$\sum_j x_jy_j$. The digit bounds, reversal and offset correction are
+verified in Lean. This replaces a length-$d$ sum by one large multiplication
+and a few integer operations.
+
+\lead{Proof of Theorem 1}For both rows of Table~\ref{tab:blocks},
+\eqref{eq:res} proves~\eqref{eq:test} at the endpoints.
+Interpolation and Proposition~4 give positivity on $[0.439,0.457]$.
+Proposition~3 covers $[0,0.439]$. By Section~\ref{sec:limit} the first zero
+exists, so positivity at $0.457$ yields the strict lower bound
+in~\eqref{eq:bound}.\hfill$\square$
+
+\newpart
+\section{Verification and open questions}\label{sec:verification}
+
+\subsection{Finding and checking the coefficients}
+We used Clarabel~\cite{clarabel} to search for a large minimum eigenvalue
+in~\eqref{eq:test}. At the larger endpoint we fixed the coefficient of
+$b_1$ in $A$ to one and optimized the other coefficients of $A$ and $B$.
+At the smaller endpoint we kept $A$ and optimized only $B$.
+We multiplied the coefficients by $10^{13}$ and rounded them to integers.
+The two coefficient files in \href{\repo/tree/v1.0.0/checks/kitaev}{\texttt{checks/kitaev}}
+contain the resulting choices. Repeating the search can produce different
+answers. Verification uses the stored integers.
+
+A second check uses Sylvester's criterion with fraction-free integer
+elimination in the two parity sectors. It replaces the last $\one$
+in~\eqref{eq:P} by $m\one$ and proves strict positivity, with
+$m=24{,}725{,}088$ for six sites and $m=65{,}199$ for seven. These are
+local margins in the integer normalization. Lean only needs $m=1$.
+
+\subsection{Reproducing the formal result}
+The \href{\repo}{project} pins Lean and Mathlib to
+4.33.0. The theorem \texttt{Theory.Kitaev457.positive} covers the
+closed interval. In the same namespace \texttt{first\_zero\_ring}
+gives the first zero in terms of ground energies on rings of size $L=k+3$.
+Both are in \source{Kitaev/Result.lean}{Result.lean}. From the repository
+root, with Lean's toolchain manager and Python installed, run
+\begin{quote}
+\small\ttfamily
+lake exe cache get\\
+lake build\\
+lake env lean checks/Audit.lean\\
+python3 -B checks/kitaev/make\_lean.py -{}-check
+\end{quote}
+The audit reports only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The final command checks the principal minors and
+regenerates the two Lean data modules in memory for bytewise comparison.
+The Lean build checks the integer tests by kernel reduction and requires
+neither Python nor a numerical solver.
+
+\lead{Open questions}Can one locate $\om$ in $(0.46,0.47)$, a window
+suggested by the numerical estimate? Does $e(\alpha)$ vanish throughout
+$[\om,1/2]$? The present bound leaves both questions open. It also leaves
+the critical behavior undetermined.
+
+\lead{Use of AI}Brett Kuprel directed the project. Anthropic Claude
+assisted with the analytic estimate and its formalization. OpenAI Codex
+developed the limit and local arguments, wrote Lean and Python code,
+searched for certificates, checked references and drafted the manuscript.
+
+\begingroup
+\small
+\setlength{\parskip}{1pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{mst} U. Miura, K. Shimomura and K. Totsuka,
+Interacting Kitaev chain with $\mathcal N=1$ supersymmetry,
+\href{https://doi.org/10.1103/PhysRevB.109.085141}{Phys. Rev. B \textbf{109}, 085141 (2024)}.
+\href{https://arxiv.org/abs/2310.19493}{arXiv:2310.19493}.
+\bibitem{mt} U. Miura and K. Totsuka,
+Emergent spacetime supersymmetry in an interacting Kitaev chain with explicit supersymmetry,
+\href{https://doi.org/10.1103/PhysRevB.111.075136}{Phys. Rev. B \textbf{111}, 075136 (2025)}.
+\href{https://arxiv.org/abs/2410.13354v2}{arXiv:2410.13354v2}.
+\bibitem{sannomiya} N. Sannomiya,
+Spontaneous supersymmetry breaking and Nambu-Goldstone modes in interacting Majorana chains,
+doctoral thesis, University of Tokyo. \href{https://arxiv.org/abs/2401.07419}{arXiv:2401.07419}.
+\bibitem{clarabel} P. J. Goulart and Y. Chen,
+Clarabel: An interior-point solver for conic programs with quadratic objectives
+(2024). \href{https://arxiv.org/abs/2405.12762}{arXiv:2405.12762}.
+\end{thebibliography}
+\endgroup
+\end{document}
