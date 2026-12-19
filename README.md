@@ -29,6 +29,13 @@ lake env lean checks/Negative.lean
 
 The first build downloads several gigabytes of dependencies. The 128-dimensional integer checks in `Kitaev.Seven` are the most expensive part. If memory is limited, set `LEAN_NUM_THREADS=1` before building.
 
+If Mathlib reports “No file descriptors available” while unpacking the cache, check your shell’s soft and hard limits with `ulimit -Sn` and `ulimit -Hn`. On a Linux host with 128 logical CPUs and a soft limit of 1024, the following worked in the build shell. Use the first line only if the hard limit allows it, then continue with `lake build`.
+
+```sh
+ulimit -Sn 32768
+RAYON_NUM_THREADS=4 lake exe cache get
+```
+
 The [audit](checks/Audit.lean) checks the endpoint for any sequence of ring ground energies. It prints the axiom dependencies of four main results and audits all 12 project modules. For this version, expect 794 declarations and only `propext`, `Classical.choice` and `Quot.sound`. The [negative tests](checks/Negative.lean) check that a changed witness entry, a changed coupling and a zeroed Gram factor are rejected. Success is silent.
 
 To replay the compiled declarations with Lean's checker, run `lake env leanchecker -v Kitaev`. The formal proof checks its integer arithmetic by kernel reduction. It has no dependency on Python, numerical optimization or an external arithmetic oracle.
