@@ -39,7 +39,8 @@ def main : IO Unit := do
   IO.println s!"Distinct constants {constants.size}. Unsafe or partial entries {skipped}."
   let base ← importModules #[{module := `Mathlib}] {} (trustLevel := 0)
   let required := #[`Theory.Kitaev457.positive, `Theory.KitaevStrict.ring_rate,
-    `Theory.KitaevStrict.restoration, `Theory.KitaevStrict.first_zero_strict,
+    `Theory.KitaevStrict.zero_before_upper, `Theory.KitaevStrict.restoration,
+    `Theory.KitaevStrict.first_zero_strict,
     `Theory.KitaevStrict.first_zero_target, `Theory.KitaevStrict.critical_strict]
   for name in required do
     let some (.thmInfo _) := constants[name]? | throw <| IO.userError s!"Missing input theorem {name}"

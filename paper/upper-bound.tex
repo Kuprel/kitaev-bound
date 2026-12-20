@@ -83,7 +83,7 @@ supersymmetric Kitaev chain\par}
 {\sffamily\color{ink}\bfseries Brett Kuprel}\quad
 {\sffamily\small\color{muted}Independent researcher\quad\textcolor{ruleline}{/}\quad
 \href{mailto:kuprel@cs.stanford.edu}{kuprel@cs.stanford.edu}}\hfill
-{\sffamily\small\href{https://github.com/Kuprel/kitaev-bound/tree/v1.1.0}{Lean proof v1.1.0}}\par
+{\sffamily\small\href{https://github.com/Kuprel/kitaev-bound/tree/v1.1.1}{Lean proof v1.1.1}}\par
 \vspace{4pt}
 \lead{Abstract}In the periodic interacting Kitaev chain, the ground energy
 per site vanishes at the exactly solvable coupling $\alpha=1/2$. We prove that
@@ -91,7 +91,7 @@ it also vanishes on an interval to the left. For the fixed value
 $\eps=\epsdef$, the first zero $\alpha_*$ satisfies
 \begin{center}
 \setlength{\fboxsep}{11pt}\colorbox{tint}{\makebox[.89\linewidth]{\large
-$\displaystyle 0.457<\alpha_*\le \frac12-\eps < \frac12.$}}
+$\displaystyle 0.457<\alpha_*<\frac12-\eps.$}}
 \end{center}
 We follow the two ground states from the solvable point by a unitary
 evolution. Squaring a weighted sum of local supercharges controls the
@@ -118,8 +118,10 @@ limit $e(\alpha)=\lim_{N\to\infty}E_N(\alpha)/N$ exists and is continuous
 \begin{equation}\label{eq:rate}
              0\le E_N(\alpha)\le \frac{2^{-49}}{N^2}.
 \end{equation}
-In particular, $e(\alpha)=0$ throughout this closed interval. Strict positivity
-on $[0,0.457]$ \cite{lower} then gives the bound in the abstract.
+Thus $e(\alpha)=0$ throughout this closed interval. The estimate also holds
+at a coupling strictly below $\upper$, as shown in Section~\ref{sec:cancel}.
+Together with strict positivity on $[0,0.457]$ \cite{lower}, this proves
+both strict inequalities in the abstract.
 
 \lead{Why a positive width matters}Continuity and $e(1/2)=0$
 alone would allow $e(\alpha)>0$ at every smaller coupling.
@@ -140,9 +142,9 @@ the possibility of positive density after the first zero.
 \partline
 \section{Two vacua at the solvable point}
 
-Put $s=(1-2\alpha)/(2\alpha)$ for $\alpha>0$. The interval in the theorem
-corresponds to $0\le s\le s_0=2\eps/(1-2\eps)$, with $s=0$ at the right
-endpoint. Define site and bond projections
+Put $s=(1-2\alpha)/(2\alpha)$, so $\alpha=1/[2(1+s)]$ and $s=0$ at
+$\alpha=1/2$. To prove the strict upper bound, we extend the path past
+$s=2\eps/(1-2\eps)$ to $s_0=2\eps/(1-3\eps)$. Define site and bond projections
 \[
  p_j=\tfrac12(\one+i b_j c_j),\qquad
  q_j=\tfrac12(\one-i b_{j+1}c_j).
@@ -997,7 +999,7 @@ $128rb=0.23552$. Combining \eqref{eq:ysum} and \eqref{eq:strong} yields
  \ge \frac{1-128rb}{30\sigma(s_0)}(\one-P)
  \ge \frac{23}{2}\gamma(\one-P).
 \end{equation}
-The last inequality uses $s_0=2/(10^6-2)$ and $\gamma=1/512$.
+The last inequality uses $s_0=2\eps/(1-3\eps)$ and $\gamma=1/512$.
 This leaves a margin above the separation needed by the frequency cutoff.
 
 \partline
@@ -1100,25 +1102,31 @@ of~\eqref{eq:sep}. Invariance on this separated interval propagates
 $[P,F_t]=0$ from $s$ to all nearby points on its right. Thus $J$ extends
 to the right at every point smaller than $s_0$, and $J=[0,s_0]$.
 
-The common energy $c_s$ is now the least eigenvalue of $K_s$. Multiplying
-by $(2\alpha)^2\le1$ proves~\eqref{eq:rate}. Dividing by $N$ and passing
-to the limit proves the zero-density assertion.\hfill$\square$
+\subsection{Why the upper inequality is strict}
+The common energy $c_s$ is the least eigenvalue of $K_s$. Multiplying
+by $(2\alpha)^2\le1$ proves~\eqref{eq:rate} along the entire path.
+At its leftmost coupling we have
+\[
+ \alpha_-=\frac{1}{2(1+s_0)}
+ =\frac12-\frac{\eps}{1-\eps}
+ <\frac12-\eps ,
+\]
+since $0<\eps<1$. Dividing~\eqref{eq:rate} by $N$ and passing to the limit
+gives $e(\alpha)=0$ for every $\alpha\in[\alpha_-,1/2]$. In particular,
+$\alpha_*\le\alpha_-<\upper$.\hfill$\square$
 
 \partline
 \section{Formal verification}
 
-The \href{https://github.com/Kuprel/kitaev-bound/tree/v1.1.0}{standalone Lean project, version 1.1.0},
-contains both bounds. The periodic Jordan--Wigner matrices are in
-\code{Kitaev/Model.lean}. The predicate \code{ground} requires a nonzero
-eigenvector with energy $E$ and a proof that $H_N-E\one$ is positive
-semidefinite. The zero-density theorem applies to every sequence satisfying
-that predicate on rings of sizes $3,4,\ldots$.
+\href{https://github.com/Kuprel/kitaev-bound/tree/v1.1.1}{Version 1.1.1 of the standalone Lean project}
+contains both proofs. In \code{Kitaev/Model.lean}, \code{ground} requires
+a nonzero eigenvector of energy $E$ and $H_N-E\one\ge0$. The limit theorem
+covers every ground-energy sequence on rings of sizes $3,4,\ldots$.
 
 \subsection{Where to find the proofs}
-In the namespace \code{Theory.KitaevStrict}, under \code{Kitaev/Upper/},
-the main declarations are as follows.
+The files in \code{Kitaev/Upper/} use the namespace \code{Theory.KitaevStrict}.
 \begin{center}
-\renewcommand{\arraystretch}{1.10}
+\renewcommand{\arraystretch}{1.065}
 \begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
 File & Declaration & Conclusion\\
@@ -1132,14 +1140,15 @@ File & Declaration & Conclusion\\
 \code{Continuation} & \code{JW.gap\_above} & Gap above the common energy\\
 \code{Restoration} & \code{ring\_rate} & Finite-ring bound \eqref{eq:rate}\\
  & \code{restoration} & Zero limiting density\\
+ & \code{zero\_before\_upper} & A zero strictly below $\upper$\\
 \code{Result} & \code{first\_zero\_strict} & Two bounds on the first zero\\
  & \code{critical\_strict} & Conditional transition bound\\
 \bottomrule
 \end{tabular*}
 \end{center}
 The lower bound is in \code{Kitaev/Result.lean} \cite{lower}.
-The theorem \code{first\_zero\_target} states the combined result directly
-in terms of finite-ring ground energies and limits.
+The theorem \code{first\_zero\_target} combines both bounds in terms of finite-ring
+ground energies and limits.
 
 \subsection{Reproduction and attribution}
 Use Lean 4.33.0 and the pinned Mathlib revision. Run
@@ -1150,8 +1159,8 @@ and rejects any axiom dependency outside \code{propext},
 pass through Lean's kernel and the integer certificates.
 
 Brett Kuprel directed the project. OpenAI Codex developed the upper-bound
-argument, wrote its Lean proofs and drafted this paper. The formal check
-covers the Lean statements. This working paper has not been peer reviewed.
+argument, wrote the Lean proofs and drafted this paper. The paper has not
+been peer reviewed.
 \begingroup
 \small
 \renewcommand{\refname}{References}
@@ -1177,4 +1186,3 @@ Lieb--Robinson bounds, the spectral flow, and stability of the spectral gap for 
 \end{thebibliography}
 \endgroup
 \end{document}
-

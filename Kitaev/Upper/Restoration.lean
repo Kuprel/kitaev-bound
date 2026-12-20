@@ -55,30 +55,37 @@ theorem exact_ground (hN : 1073741824 ≤ N) (hs : s ∈ Icc 0 stepSize)
 
 end JW
 
-/-- Explicit upper endpoint for the first zero. -/
-def upper : ℝ := 1/(2*(1+JW.stepSize))
+/-- The width used in the statement of the theorem. -/
+def epsilonWidth : ℝ := 1/10^6
 
-theorem upper_pos : 0 < upper := by
-  unfold upper
-  have := JW.step_pos
-  positivity
+/-- Left endpoint of the interval stated in the paper. -/
+def upper : ℝ := 1/2 - epsilonWidth
 
-theorem upper_lt : upper < 1/2 := by
-  have := JW.step_pos
-  rw [upper,div_lt_div_iff₀ (by positivity) (by norm_num)]
-  linarith
+theorem upper_pos : 0 < upper := by norm_num [upper,epsilonWidth]
+theorem upper_lt : upper < 1/2 := by norm_num [upper,epsilonWidth]
+theorem upper_exact : upper = 1/2 - 1/10^6 := rfl
+theorem upper_decimal : upper = 0.499999 := by norm_num [upper,epsilonWidth]
 
-theorem upper_exact : upper = 1/2 - 1/10^6 := by norm_num [upper,JW.stepSize]
+/-- The proof continues to a coupling strictly smaller than the stated endpoint. -/
+def pathLeft : ℝ := 1/(2*(1+JW.stepSize))
 
-theorem upper_decimal : upper = 0.499999 := by norm_num [upper,JW.stepSize]
+theorem path_exact : pathLeft = 1/2 - epsilonWidth/(1-epsilonWidth) := by
+  norm_num [pathLeft,JW.stepSize,epsilonWidth]
+
+theorem path_pos : 0 < pathLeft := by norm_num [pathLeft,JW.stepSize]
+
+theorem path_lt_upper : pathLeft < upper := by
+  norm_num [pathLeft,JW.stepSize,upper,epsilonWidth]
+
+theorem path_lt_half : pathLeft < 1/2 := path_lt_upper.trans upper_lt
 
 variable {α : ℝ}
-theorem upper_mem (ha : α ∈ Icc upper (1/2:ℝ)) : α ∈ Icc 0 (1/2:ℝ) :=
-  ⟨upper_pos.le.trans ha.1,ha.2⟩
+theorem path_mem (ha : α ∈ Icc pathLeft (1/2:ℝ)) : α ∈ Icc 0 (1/2:ℝ) :=
+  ⟨path_pos.le.trans ha.1,ha.2⟩
 
-theorem parametrization (ha : α ∈ Icc upper (1/2:ℝ)) :
+theorem path_parametrization (ha : α ∈ Icc pathLeft (1/2:ℝ)) :
     ∃ s ∈ Icc 0 JW.stepSize, 2*(1+s)*α = 1 := by
-  have p := lt_of_lt_of_le upper_pos ha.1
+  have p := lt_of_lt_of_le path_pos ha.1
   have a := (div_le_iff₀ (by have := JW.step_pos; positivity)).mp ha.1
   refine ⟨(1-2*α)/(2*α),⟨div_nonneg (by linarith [ha.2]) (by positivity),
     (div_le_iff₀ (by positivity)).mpr (by linarith)⟩,?_⟩
@@ -86,36 +93,65 @@ theorem parametrization (ha : α ∈ Icc upper (1/2:ℝ)) :
   ring
 
 /-- On the entire interval the unscaled ring energy decays at least quadratically. -/
-theorem ring_rate {N : ℕ} [NeZero N] (hN : 1073741824 ≤ N)
-    (ha : α ∈ Icc upper (1/2:ℝ)) {E : ℝ} (g : ground N α E) :
+theorem path_rate {N : ℕ} [NeZero N] (hN : 1073741824 ≤ N)
+    (ha : α ∈ Icc pathLeft (1/2:ℝ)) {E : ℝ} (g : ground N α E) :
     0 ≤ E ∧ (N:ℝ)^2 * E ≤ (1/2:ℝ)^49 := by
-  obtain ⟨s,hs,e⟩ := parametrization ha
+  obtain ⟨s,hs,e⟩ := path_parametrization ha
   rw [ground_unique g (JW.exact_ground hN hs e)]
   refine ⟨mul_nonneg (sq_nonneg _) JW.level_nonneg,?_⟩
-  have t : (2*α)^2 ≤ 1 := pow_le_one₀ (by linarith [(upper_mem ha).1]) (by linarith [ha.2])
+  have t : (2*α)^2 ≤ 1 := pow_le_one₀ (by linarith [(path_mem ha).1]) (by linarith [ha.2])
   exact (mul_le_mul_of_nonneg_left (mul_le_of_le_one_left JW.level_nonneg t)
     (sq_nonneg _)).trans (JW.level_rate hN hs)
 
 /-- Zero limiting density for every α in a nontrivial left neighborhood of 1/2. -/
-theorem zero_interval (ha : α ∈ Icc upper (1/2:ℝ)) : densityE α = 0 := by
+theorem path_zero (ha : α ∈ Icc pathLeft (1/2:ℝ)) : densityE α = 0 := by
   have v : Tendsto (fun n : ℕ => (1:ℝ) / ((n+3:ℕ):ℝ)) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 3))
-  refine le_antisymm (le_of_tendsto_of_tendsto (ring_limit (upper_mem ha)) v ?_)
-    (density_nonneg (upper_mem ha))
+  refine le_antisymm (le_of_tendsto_of_tendsto (ring_limit (path_mem ha)) v ?_)
+    (density_nonneg (path_mem ha))
   filter_upwards [eventually_ge_atTop 1073741824] with n hn
-  obtain ⟨e,h⟩ := ring_rate (by omega) ha (ring_ground α n)
+  obtain ⟨e,h⟩ := path_rate (by omega) ha (ring_ground α n)
   have k : (1:ℝ) ≤ ((n+3:ℕ):ℝ) := by exact_mod_cast (show 1 ≤ n+3 by omega)
   exact div_le_div_of_nonneg_right
     ((le_mul_of_one_le_left e (one_le_pow₀ k)).trans
       (h.trans (by norm_num))) (by positivity)
 
 /-- The limiting statement directly for any target ground-energy sequence. -/
-theorem restoration (ha : α ∈ Icc upper (1/2:ℝ)) {E : ℕ → ℝ}
+theorem path_restoration (ha : α ∈ Icc pathLeft (1/2:ℝ)) {E : ℕ → ℝ}
     (g : ∀ n, ground (n+3) α (E n)) :
     Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 0) := by
   have h : E = ringE α := funext fun n => ground_unique (g n) (ring_ground _ _)
-  rw [h,← zero_interval ha]
-  exact ring_limit (upper_mem ha)
+  rw [h,← path_zero ha]
+  exact ring_limit (path_mem ha)
+
+/-- Restrict the extended path to the interval in the theorem. -/
+theorem in_path (ha : α ∈ Icc upper (1/2:ℝ)) : α ∈ Icc pathLeft (1/2:ℝ) :=
+  ⟨path_lt_upper.le.trans ha.1,ha.2⟩
+
+theorem upper_mem (ha : α ∈ Icc upper (1/2:ℝ)) : α ∈ Icc 0 (1/2:ℝ) :=
+  path_mem (in_path ha)
+
+theorem parametrization (ha : α ∈ Icc upper (1/2:ℝ)) :
+    ∃ s ∈ Icc 0 JW.stepSize, 2*(1+s)*α = 1 :=
+  path_parametrization (in_path ha)
+
+theorem ring_rate {N : ℕ} [NeZero N] (hN : 1073741824 ≤ N)
+    (ha : α ∈ Icc upper (1/2:ℝ)) {E : ℝ} (g : ground N α E) :
+    0 ≤ E ∧ (N:ℝ)^2 * E ≤ (1/2:ℝ)^49 :=
+  path_rate hN (in_path ha) g
+
+theorem zero_interval (ha : α ∈ Icc upper (1/2:ℝ)) : densityE α = 0 :=
+  path_zero (in_path ha)
+
+theorem restoration (ha : α ∈ Icc upper (1/2:ℝ)) {E : ℕ → ℝ}
+    (g : ∀ n, ground (n+3) α (E n)) :
+    Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 0) :=
+  path_restoration (in_path ha) g
+
+/-- A zero strictly to the left of the displayed cutoff. -/
+theorem zero_before_upper :
+    ∃ α : ℝ, 0 ≤ α ∧ α < 1/2 - 1/10^6 ∧ densityE α = 0 :=
+  ⟨pathLeft,path_pos.le,path_lt_upper,path_zero ⟨le_rfl,path_lt_half.le⟩⟩
 
 theorem first_zero_le :
     ∃ a : ℝ, π/(π+4) ≤ a ∧ a ≤ upper ∧ densityE a = 0 ∧

@@ -30,14 +30,19 @@ example (E : ℕ → ℝ) (hE : ∀ n, ground (n+3) (457/1000) (E n)) :
 #print axioms Theory.KitaevStrict.restoration
 #print axioms Theory.KitaevStrict.zero_interval
 #print axioms Theory.KitaevStrict.upper_exact
-#print axioms Theory.KitaevStrict.upper_decimal
+#print axioms Theory.KitaevStrict.path_exact
+#print axioms Theory.KitaevStrict.path_lt_upper
+#print axioms Theory.KitaevStrict.path_rate
+#print axioms Theory.KitaevStrict.path_zero
+#print axioms Theory.KitaevStrict.path_restoration
+#print axioms Theory.KitaevStrict.zero_before_upper
 #print axioms Theory.KitaevStrict.JW.gap_above
 #print axioms Theory.KitaevStrict.first_zero_strict
 #print axioms Theory.KitaevStrict.first_zero_target
 #print axioms Theory.KitaevStrict.critical_strict
 
 -- This statement only uses the catalogue's ground predicate and explicit constants.
-example : ∃ a : ℝ, 0.457 < a ∧ a ≤ 1/2-1/10^6 ∧ a < 1/2 ∧
+example : ∃ a : ℝ, 0.457 < a ∧ a < 1/2-1/10^6 ∧
     ∀ α : ℝ, α ∈ Icc 0 (1/2 : ℝ) →
       ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, ground (n+3) α (E n)) ∧
         Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 e) ∧
@@ -64,12 +69,16 @@ example (α : ℝ) (ha : α ∈ Icc (1/2-1/10^6) (1/2:ℝ)) (E : ℕ → ℝ)
 #print axioms Theory.KitaevStrict.JW.site_cancellation
 #print axioms Theory.KitaevStrict.JW.history
 
--- Check the decimal endpoint as well as the formula with epsilon.
-example : 1/2 - 1/(10:ℝ)^6 = 0.499999 := upper_exact.symm.trans upper_decimal
+-- Strictness requires an actual zero below the nominal left endpoint.
+example : ∃ x : ℝ, 0 ≤ x ∧ x < 1/2-1/10^6 ∧
+    ∀ E : ℕ → ℝ, (∀ n, ground (n+3) x (E n)) →
+      Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 0) := by
+  exact ⟨pathLeft,path_pos.le,path_lt_upper,
+    fun _ g => path_restoration ⟨le_rfl,path_lt_half.le⟩ g⟩
 
 #check first_zero_strict
 #check ring_rate
-#check upper_decimal
+#check zero_before_upper
 #check restoration
 
 -- Explicit finite-size threshold, normalization and upper endpoint of the paper.

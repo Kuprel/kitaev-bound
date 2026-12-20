@@ -22,7 +22,8 @@ variable {N : ℕ} [NeZero N] {s : ℝ}
 
 /-! ### Small changes of parameter and the relative estimate on the transported Hamiltonian -/
 
-def stepSize : ℝ := 2/(10^6 - 2)
+/-- Extend the path past the parameter for ε = 10⁻⁶ to prove a strict inequality. -/
+def stepSize : ℝ := 2/(10^6 - 3)
 def cost : ℝ := 23/10^12
 def radius : ℕ := 80000000
 
@@ -211,4 +212,3 @@ end JW
 
 end
 end Theory.KitaevStrict
-
