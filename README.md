@@ -1,6 +1,6 @@
 # Bounds on supersymmetry restoration in the interacting Kitaev chain
 
-**Brett Kuprel** · Working papers and Lean 4 proofs · Version 1.1.1
+**Brett Kuprel** · Stanford University · Working papers and Lean 4 proofs · Version 1.1.1
 
 [Upper-bound paper (PDF)](output/pdf/upper-bound.pdf) · [Lower-bound paper (PDF)](output/pdf/kitaev-bound.pdf) · [Combined theorem](Kitaev/Upper/Result.lean#L17) · [Verification logs](verification/)
 
@@ -22,7 +22,7 @@ $$
 
 The size threshold is sufficient for this finite-ring estimate. The [lower bound](Kitaev/Result.lean) gives strict positivity of the limiting density on all of $[0,0.457]$, including the endpoint.
 
-In [Eq. (10) and Fig. 3](https://arxiv.org/pdf/2410.13354v2#page=4), Miura and Totsuka report $\pi/8\le\alpha_c<1/2$ and estimate the transition numerically near $0.463$. The explicit width and the finite-ring estimate use no simulation data and require no assumption of a single transition. The [original conjecture](Kitaev/Model.lean#L148), called **U6** in the originating project, asks for a single transition in $(0.46,0.47)$. Both that sharper window and the absence of a return to positive density above the first zero remain open here.
+In [Eq. (10) and Fig. 3](https://arxiv.org/pdf/2410.13354v2#page=4), Miura and Totsuka report $\pi/8\le\alpha_c<1/2$ and estimate the transition numerically near $0.463$. The explicit width and the finite-ring estimate use no simulation data and require no assumption of a single transition. The [original conjecture](Kitaev/Model.lean#L148) asks for a single transition in $(0.46,0.47)$. Both that sharper window and the absence of a return to positive density above the first zero remain open here.
 
 ## Main Lean statements
 
@@ -126,8 +126,8 @@ tectonic --outdir ../output/pdf upper-bound.tex
 tectonic --outdir ../output/pdf kitaev-bound.tex
 ```
 
-The lower-bound paper includes two vector figures. To regenerate them from the project root, run `python3 paper/figures.py` with ReportLab 4.4.4. The [eleven lower-bound modules](https://github.com/Kuprel/kitaev-bound/tree/v1.0.1/Kitaev) and the lower-bound paper are unchanged from version 1.0.1.
+The lower-bound paper includes two vector figures. To regenerate them from the project root, run `python3 paper/figures.py` with ReportLab 4.4.4. The [eleven lower-bound modules](https://github.com/Kuprel/kitaev-bound/tree/v1.0.1/Kitaev) are unchanged from version 1.0.1. Both papers now name the three standard Lean axioms used in the proofs.
 
-Brett Kuprel directed the project. Anthropic Claude assisted with the initial analytic lower bound and its Lean formalization. OpenAI Codex developed the thermodynamic-limit and local-witness arguments, searched for certificates, developed the upper-bound proof, wrote Lean and Python code, checked references and drafted the papers. The Lean checks apply to the formal statements. The working papers have not been peer reviewed.
+Brett Kuprel directed the project. Anthropic Claude Fable 5.2 assisted with the initial analytic lower bound and its Lean formalization. OpenAI Codex Astra 6.3 developed the thermodynamic-limit and local-witness arguments, searched for certificates, developed the upper-bound proof, wrote Lean and Python code, checked references and drafted the papers. The Lean checks apply to the formal statements. The working papers have not been peer reviewed.
 
 See [CITATION.cff](CITATION.cff) for the upper-bound paper and [version 1.0.1](https://github.com/Kuprel/kitaev-bound/tree/v1.0.1) for the lower-bound paper. When citing the combined formalization, include [version 1.1.1](https://github.com/Kuprel/kitaev-bound/tree/v1.1.1).
