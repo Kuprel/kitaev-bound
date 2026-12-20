@@ -1,0 +1,39 @@
+'Theory.Kitaev457.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.Kitaev457.first_zero_gt_457' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.Kitaev457.first_zero_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.Kitaev457.critical_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.ring_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.zero_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.upper_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.upper_decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.gap_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.first_zero_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.first_zero_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.critical_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.reference_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.physical_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Taper.test_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Taper.local_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.increment_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.upgraded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.Pair.directed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.System.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.System.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.site_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+Theory.KitaevStrict.first_zero_strict :
+  ∃ a,
+    0.457 < a ∧
+      a ≤ 1 / 2 - 1 / 10 ^ 6 ∧
+        a < 1 / 2 ∧ KitaevLimit.densityE a = 0 ∧ ∀ (α : ℝ), 0 ≤ α → α < a → 0 < KitaevLimit.densityE α
+Theory.KitaevStrict.ring_rate {α : ℝ} {N : ℕ} [NeZero N] (hN : 1073741824 ≤ N) (ha : α ∈ Icc upper (1 / 2)) {E : ℝ}
+  (g : ground N α E) : 0 ≤ E ∧ ↑N ^ 2 * E ≤ (1 / 2) ^ 49
+Theory.KitaevStrict.upper_decimal : upper = 0.499999
+Theory.KitaevStrict.restoration {α : ℝ} (ha : α ∈ Icc upper (1 / 2)) {E : ℕ → ℝ}
+  (g : ∀ (n : ℕ), ground (n + 3) α (E n)) : Tendsto (fun n => E n / ↑(n + 3)) atTop (𝓝 0)
+Audited 2976 declarations in 72 Kitaev modules
+real 77.27
+user 2.59
+sys 8.20

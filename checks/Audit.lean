@@ -1,17 +1,17 @@
 import Kitaev
 
 /-!
-# Check the U6 lower bound in isolation
+# Check both bounds for the first zero in isolation
 
 Run `lake env lean checks/Audit.lean` after `lake build`.
-Check the endpoint using the target's ground predicate, then audit every
+Check the endpoints using the original ground predicate, then audit every
 declaration in the mathematical modules imported by the proof.
 -/
 
 set_option autoImplicit false
 
-open Theory UnsolvedTargets.Kitaev Filter
-open scoped Topology
+open Theory Theory.KitaevStrict UnsolvedTargets.Kitaev Filter Set
+open scoped Topology MatrixOrder Matrix.Norms.L2Operator
 
 -- This includes the endpoint even for a sequence supplied independently.
 example (E : ℕ → ℝ) (hE : ∀ n, ground (n+3) (457/1000) (E n)) :
@@ -25,6 +25,65 @@ example (E : ℕ → ℝ) (hE : ∀ n, ground (n+3) (457/1000) (E n)) :
 #print axioms Theory.Kitaev457.first_zero_gt_457
 #print axioms Theory.Kitaev457.first_zero_ring
 #print axioms Theory.Kitaev457.critical_window
+
+#print axioms Theory.KitaevStrict.ring_rate
+#print axioms Theory.KitaevStrict.restoration
+#print axioms Theory.KitaevStrict.zero_interval
+#print axioms Theory.KitaevStrict.upper_exact
+#print axioms Theory.KitaevStrict.upper_decimal
+#print axioms Theory.KitaevStrict.JW.gap_above
+#print axioms Theory.KitaevStrict.first_zero_strict
+#print axioms Theory.KitaevStrict.first_zero_target
+#print axioms Theory.KitaevStrict.critical_strict
+
+-- This statement only uses the catalogue's ground predicate and explicit constants.
+example : ∃ a : ℝ, 0.457 < a ∧ a ≤ 1/2-1/10^6 ∧ a < 1/2 ∧
+    ∀ α : ℝ, α ∈ Icc 0 (1/2 : ℝ) →
+      ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, ground (n+3) α (E n)) ∧
+        Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 e) ∧
+        (α < a → 0 < e) ∧ (α = a ∨ 1/2-1/10^6 ≤ α → e = 0) := by
+  rw [← upper_exact]
+  exact first_zero_target
+
+example (α : ℝ) (ha : α ∈ Icc (1/2-1/10^6) (1/2:ℝ)) (E : ℕ → ℝ)
+    (g : ∀ n, ground (n+3) α (E n)) :
+    Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 0) := by
+  rw [← upper_exact] at ha
+  exact restoration ha g
+
+#print axioms Theory.KitaevStrict.JW.reference
+#print axioms Theory.KitaevStrict.JW.reference_long
+#print axioms Theory.KitaevStrict.JW.physical_light
+#print axioms Theory.KitaevStrict.JW.Taper.test_nonneg
+#print axioms Theory.KitaevStrict.JW.Taper.local_total
+#print axioms Theory.KitaevStrict.JW.increment_sum
+#print axioms Theory.KitaevStrict.JW.upgraded
+#print axioms Theory.KitaevStrict.Pair.directed_gap
+#print axioms Theory.KitaevStrict.System.relative
+#print axioms Theory.KitaevStrict.System.pointwise
+#print axioms Theory.KitaevStrict.JW.site_cancellation
+#print axioms Theory.KitaevStrict.JW.history
+
+-- Check the decimal endpoint as well as the formula with epsilon.
+example : 1/2 - 1/(10:ℝ)^6 = 0.499999 := upper_exact.symm.trans upper_decimal
+
+#check first_zero_strict
+#check ring_rate
+#check upper_decimal
+#check restoration
+
+-- Explicit finite-size threshold, normalization and upper endpoint of the paper.
+example {N : ℕ} [NeZero N] (hn : 2^30 ≤ N) {α E : ℝ}
+    (ha : α ∈ Icc (1/2-1/10^6) (1/2:ℝ)) (g : ground N α E) :
+    0 ≤ E ∧ (N:ℝ)^2 * E ≤ (1/2:ℝ)^49 := by
+  rw [← upper_exact] at ha
+  exact ring_rate (by norm_num at hn; exact hn) ha g
+
+example {N : ℕ} [NeZero N] (hn : 512 < N) :
+    (1/60:ℝ) • (1-JW.P N) ≤ JW.H N 0 := JW.reference hn
+
+example {N : ℕ} [NeZero N] (hn : 65536 ≤ N) :
+    (1/30:ℝ) • (1-JW.P N) ≤ JW.H N 0 := JW.reference_long hn
 
 open Lean Elab Command in
 run_cmd do
@@ -44,10 +103,12 @@ run_cmd do
         unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
           throwError "{name} depends on {ax}"
       decls := decls + 1
-  for entry in ← System.FilePath.readDir "Kitaev" do
-    if entry.path.extension != some "lean" then continue
-    let some stem := entry.path.fileStem | throwError "Invalid path {entry.path}"
-    unless modules.contains (Name.str `Kitaev stem) do
-      throwError "Missing import for {entry.path}"
+  for dir in ["Kitaev", "Kitaev/Upper"] do
+    let modPrefix := if dir == "Kitaev" then `Kitaev else `Kitaev.Upper
+    for entry in ← _root_.System.FilePath.readDir dir do
+      if entry.path.extension != some "lean" then continue
+      let some stem := entry.path.fileStem | throwError "Invalid path {entry.path}"
+      unless modules.contains (Name.str modPrefix stem) do
+        throwError "Missing import for {entry.path}"
   if decls == 0 then throwError "Missing Kitaev proofs"
   logInfo m!"Audited {decls} declarations in {count} Kitaev modules"

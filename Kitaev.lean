@@ -1,9 +1,10 @@
-import Kitaev.Result
+import Kitaev.Upper.Result
 
 /-!
-# A lower bound for supersymmetry restoration in the interacting Kitaev chain
+# Supersymmetry restoration in the periodic interacting Kitaev chain
 
-The main results are `Theory.Kitaev457.positive` and
-`Theory.Kitaev457.first_zero_ring`. The latter is stated entirely in terms
-of periodic finite rings and their limiting ground energy per site.
+The main two-sided bound is `Theory.KitaevStrict.first_zero_strict`.
+`Theory.KitaevStrict.first_zero_target` uses finite-ring ground energies.
+`Theory.KitaevStrict.zero_interval` proves vanishing on the entire terminal interval.
+`Theory.Kitaev457.positive` proves positivity through 0.457.
 -/
