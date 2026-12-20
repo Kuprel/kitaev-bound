@@ -1,0 +1,6 @@
+'Theory.KitaevSpin.ten_first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Theory.KitaevSpin.ten_first_zero :
+  ∃ a,
+    0.4586 < a ∧
+      a < 1 / 2 - Theory.KitaevStrict.epsilonWidth ∧
+        Theory.KitaevLimit.densityE a = 0 ∧ ∀ (α : ℝ), 0 ≤ α → α < a → 0 < Theory.KitaevLimit.densityE α

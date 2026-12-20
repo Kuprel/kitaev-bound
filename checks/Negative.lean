@@ -4,7 +4,7 @@ set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 -- A single entry in the forward representation no longer matches the reverse.
 private def corruptA : Rows := { witness with
-  fwd := fun i => if i = 127 then witness.fwd i + (1 <<< (127*112)) else witness.fwd i }
+  fwd := fun i => if i = 127 then witness.fwd i + radix^127 else witness.fwd i }
 example : testA 6 corruptA = false := by decide +kernel
 -- A different coupling gives a different charge.
 example : testData 6 45701 hi = false := by decide +kernel

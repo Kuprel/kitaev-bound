@@ -269,7 +269,7 @@ theorem read_correction (B : Code) :
   simp only [Fin.val_inj, matrix_apply, Int.cast_sub]
   split_ifs <;> simp <;> rfl
 
-theorem mul_entry {b : Code} (hd : 2^n ≤ 128)
+theorem mul_entry {b : Code} (hd : 2^n ≤ 2048)
     (hb : ∀ i < 2^n, ∀ j < 2^n, digit (b i) j < 2*bias)
     (ha : A.Valid (2^n)) (x y : Bits n) :
     (matrix n b * (matrix n A.fwd)ᴴ) x y =
@@ -284,7 +284,7 @@ theorem mul_entry {b : Code} (hd : 2^n ≤ 128)
   rw [conjTranspose_apply, matrix_apply, matrix_apply, Int.cast_mul, number_val]
   simp only [star_intCast, value, (ha _ (idx_lt y) _ (idx_lt z)).2]
 
-theorem read_target (hd : dim k ≤ 128) (ha : testA k A = true) (hc : testData k t C = true)
+theorem read_target (hd : dim k ≤ 2048) (ha : testA k A = true) (hc : testData k t C = true)
     {α : ℝ} (ht : 100000 * α = t) :
     readout (k+1) (target k A C) =
       (100000 : ℝ) • (bracket (block k α) (matrix (k+1) A.fwd) +
@@ -335,29 +335,34 @@ theorem entry_lower {H : Register n} (hh : Hᴴ = H) {c : ℝ} (hc : 0 ≤ c)
   rw [Complex.coe_smul, ← nonneg_iff_posSemidef, sub_nonneg] at hp
   exact (smul_le_smul_of_nonneg_right he' PosSemidef.one.nonneg).trans hp
 
-theorem gram_lower {P G : Register n} (hp : Pᴴ = P) (hd : 2^n ≤ 128)
-    (herr : ∀ x y,
-      ‖((scale : ℝ) • (P - (scale : ℝ) • (1 : Register n)) - G*Gᴴ) x y‖ ≤ (tolerance : ℝ)) :
-    0 ≤ P := by
-  let E := (scale : ℝ) • (P - (scale : ℝ) • (1 : Register n)) - G*Gᴴ
+/-- A diagonal reserve covers the entrywise error of a Gram approximation.
+The scale, reserve and tolerance can differ between the two integer encodings. -/
+theorem gram_lower_of_error {P G : Register n} {s r t : ℝ} (hp : Pᴴ = P)
+    (hs : 0 < s) (ht : 0 ≤ t) (hc : ((2^n : ℕ) : ℝ) * t ≤ s*r)
+    (herr : ∀ x y, ‖(s • (P - r • (1 : Register n)) - G*Gᴴ) x y‖ ≤ t) : 0 ≤ P := by
+  let E := s • (P - r • (1 : Register n)) - G*Gᴴ
   have hh : Eᴴ = E := by
     unfold E
     rw [conjTranspose_sub, conjTranspose_mul, conjTranspose_conjTranspose,
       conjTranspose_smul, conjTranspose_sub, conjTranspose_smul, conjTranspose_one,
-      star_trivial, hp]
-  have hb := entry_lower hh (Nat.cast_nonneg tolerance) herr
-  have hc : ((2^n : ℕ) : ℝ) * (tolerance : ℝ) ≤ (scale : ℝ) * (scale : ℝ) := by
-    apply le_trans (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hd) (Nat.cast_nonneg _))
-    norm_num [scale, tolerance]
-  have h₁ : -((scale : ℝ) * (scale : ℝ)) • (1 : Register n) ≤ E :=
-    le_trans (smul_le_smul_of_nonneg_right (neg_le_neg hc) PosSemidef.one.nonneg) hb
+      star_trivial, star_trivial, hp]
+  have h₁ : -(s*r) • (1 : Register n) ≤ E :=
+    (smul_le_smul_of_nonneg_right (neg_le_neg hc) PosSemidef.one.nonneg).trans
+      (entry_lower hh ht herr)
   have h₂ := add_le_add h₁ (posSemidef_self_mul_conjTranspose G).nonneg
-  rw [add_zero, neg_smul, show E + G*Gᴴ = (scale : ℝ) • (P - (scale : ℝ) • 1) from
-      sub_add_cancel _ _, smul_sub, smul_smul, le_sub_iff_add_le, neg_add_cancel] at h₂
-  exact le_of_smul_le_smul_left (by rw [smul_zero]; exact h₂) (show (0 : ℝ) < scale by
-    norm_num [scale])
+  rw [add_zero, neg_smul, show E + G*Gᴴ = s • (P - r • 1) from sub_add_cancel _ _,
+    smul_sub, smul_smul, le_sub_iff_add_le, neg_add_cancel] at h₂
+  exact le_of_smul_le_smul_left (by rw [smul_zero]; exact h₂) hs
 
-theorem testGram_correct (hd : dim k ≤ 128) (hc : testData k t C = true)
+theorem gram_lower {P G : Register n} (hp : Pᴴ = P) (hd : 2^n ≤ 2048)
+    (herr : ∀ x y,
+      ‖((scale : ℝ) • (P - (scale : ℝ) • (1 : Register n)) - G*Gᴴ) x y‖ ≤ (tolerance : ℝ)) :
+    0 ≤ P := by
+  refine gram_lower_of_error hp (by norm_num [scale]) (Nat.cast_nonneg tolerance) ?_ herr
+  apply le_trans (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hd) (Nat.cast_nonneg _))
+  norm_num [scale, tolerance]
+
+theorem testGram_correct (hd : dim k ≤ 2048) (hc : testData k t C = true)
     (hg : testGram k A C = true)
     (hp : (readout (k+1) (target k A C))ᴴ = readout (k+1) (target k A C)) :
     0 ≤ readout (k+1) (target k A C) := by
@@ -380,7 +385,7 @@ theorem testGram_correct (hd : dim k ≤ 128) (hc : testData k t C = true)
   split_ifs at hz ⊢ <;> simpa [dim] using hz
 
 /-- Soundness of the integer checks at a single endpoint. -/
-theorem endpoint_test (hd : dim k ≤ 128) (ha : testA k A = true)
+theorem endpoint_test (hd : dim k ≤ 2048) (ha : testA k A = true)
     (hc : testData k t C = true) (hg : testGram k A C = true)
     {α : ℝ} (ht : 100000 * α = t) :
     Test α (matrix (k+1) A.fwd) (matrix k C.b) := by
@@ -426,10 +431,11 @@ theorem interpolate {x y α u v : ℝ} {W : Register (n+1)} {X Y : Register n}
     back_add, front_add, back_smul, back_smul, front_smul, front_smul]
   module
 
-theorem interval_positive {x y α : ℝ} {W : Register (n+1)} {X Y : Register n}
-    (hw : Admissible W) (hX : Xᴴ = X) (hY : Yᴴ = Y)
+/-- Interpolate the two boundary corrections while keeping the witness fixed. -/
+theorem interval_test {x y α : ℝ} {W : Register (n+1)} {X Y : Register n}
+    (hX : Xᴴ = X) (hY : Yᴴ = Y)
     (hx : Test x W X) (hy : Test y W Y) (hxy : x < y)
-    (hα : α ∈ Icc 0 (1/2 : ℝ)) (h : α ∈ Icc x y) : 0 < densityE α := by
+    (h : α ∈ Icc x y) : ∃ B, Bᴴ = B ∧ Test α W B := by
   let u := (y-α) / (y-x)
   let v := (α-x) / (y-x)
   have hd := sub_pos.mpr hxy
@@ -443,12 +449,19 @@ theorem interval_positive {x y α : ℝ} {W : Register (n+1)} {X Y : Register n}
     unfold u v
     field_simp
     ring
-  exact (interpolate hx hy hu hv hs he).positive hα hw (by
-    rw [conjTranspose_add, conjTranspose_smul, conjTranspose_smul, star_trivial, star_trivial,
-      hX, hY])
+  refine ⟨_, ?_, interpolate hx hy hu hv hs he⟩
+  rw [conjTranspose_add, conjTranspose_smul, conjTranspose_smul, star_trivial, star_trivial,
+    hX, hY]
+
+theorem interval_positive {x y α : ℝ} {W : Register (n+1)} {X Y : Register n}
+    (hw : Admissible W) (hX : Xᴴ = X) (hY : Yᴴ = Y)
+    (hx : Test x W X) (hy : Test y W Y) (hxy : x < y)
+    (hα : α ∈ Icc 0 (1/2 : ℝ)) (h : α ∈ Icc x y) : 0 < densityE α := by
+  obtain ⟨_, hb, ht⟩ := interval_test hX hY hx hy hxy h
+  exact ht.positive hα hw hb
 
 theorem certificate {lo hi : Endpoint} {p q : ℤ} {x y α : ℝ}
-    (hd : dim k ≤ 128) (ha : testA k A = true)
+    (hd : dim k ≤ 2048) (ha : testA k A = true)
     (hl : testData k p lo = true) (hl' : testGram k A lo = true)
     (hh : testData k q hi = true) (hh' : testGram k A hi = true)
     (hx : 100000 * x = p) (hy : 100000 * y = q) (hxy : x < y)

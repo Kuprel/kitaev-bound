@@ -1,0 +1,36 @@
+Checked Theory.KitaevPaper.epsilon_value with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevPaper.epsilon_value : Theory.KitaevPaper.ε = 1 / 10 ^ 6
+Checked Theory.KitaevPaper.toCertificateEndpoint with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevPaper.toCertificateEndpoint : Theory.KitaevSpin.DensityBound 0 0.46001
+Checked Theory.KitaevPaper.uniform with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevPaper.uniform {α : ℝ} (h : α ∈ Set.Icc 0 0.46) : 1 / 10 ^ 55 < Theory.KitaevLimit.densityE α
+Checked Theory.KitaevPaper.pauli with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevPaper.pauli {α : ℝ} (h : α ∈ Set.Icc 0 0.46) {E : ℕ → ℝ}
+  (g : ∀ (n : ℕ), Theory.KitaevPauli.sumGround (n + 3) α (E n)) :
+  ∃ e, Filter.Tendsto (fun n => E n / ↑(n + 3)) Filter.atTop (nhds e) ∧ 1 / 10 ^ 55 < e
+Checked Theory.KitaevPaper.pauli_zero_gt_46 with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevPaper.pauli_zero_gt_46 {p : ℝ} (hp : 0 ≤ p) (hz : Theory.KitaevPauli.restored p) : p > 0.46
+Checked Theory.KitaevPaper.first_zero_pauli with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevPaper.first_zero_pauli :
+  ∃ p > 0.46,
+    p < 1 / 2 - Theory.KitaevPaper.ε ∧
+      IsLeast {α | α ∈ Set.Icc 0 (1 / 2) ∧ Theory.KitaevPauli.restored α} p ∧
+        ∀ α ∈ Set.Icc (1 / 2 - Theory.KitaevPaper.ε / (1 - Theory.KitaevPaper.ε)) (1 / 2), Theory.KitaevPauli.restored α
+Checked Theory.KitaevPaper.paper with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevPaper.paper :
+  ∃ e,
+    ∃ p > 0.46,
+      p < 1 / 2 - Theory.KitaevPaper.ε ∧
+        IsLeast {α | α ∈ Set.Icc 0 (1 / 2) ∧ e α = 0} p ∧
+          ContinuousOn e (Set.Icc 0 (1 / 2)) ∧
+            (∀ α ∈ Set.Icc 0 0.46, 1 / 10 ^ 55 < e α) ∧
+              (∀ α ∈ Set.Icc 0 (1 / 2),
+                  (∃ E, ∀ (n : ℕ), Theory.KitaevPauli.sumGround (n + 3) α (E n)) ∧
+                    ∀ (E : ℕ → ℝ),
+                      (∀ (n : ℕ), Theory.KitaevPauli.sumGround (n + 3) α (E n)) →
+                        Filter.Tendsto (fun n => E n / ↑(n + 3)) Filter.atTop (nhds (e α)) ∧
+                          ∀ (n : ℕ), |E n / ↑(n + 3) - e α| ≤ √2 * α / ↑(n + 3)) ∧
+                ∀ α ∈ Set.Icc (1 / 2 - Theory.KitaevPaper.ε / (1 - Theory.KitaevPaper.ε)) (1 / 2),
+                  e α = 0 ∧
+                    ∀ (N : ℕ) [inst : NeZero N],
+                      2 ^ 30 ≤ N → ∀ (E : ℝ), Theory.KitaevPauli.sumGround N α E → 0 ≤ E ∧ E ≤ (1 / 2) ^ 49 / ↑N ^ 2

@@ -44,15 +44,15 @@ def line(c, x, y, u, v, color, width=1):
     c.line(x, y, u, v)
 
 
-def bounds():
-    c = figure('bounds', 85, 'Coupling values on a common linear scale')
+def bounds(file='bounds', lower=.457):
+    c = figure(file, 85, 'Coupling values on a common linear scale')
 
     def pos(a):
         return 13 + (a - 0.385) * (415 / 0.115)
 
     y = 41
     line(c, 11, y, pos(.5), y, GREY, 4)
-    line(c, 11, y, pos(.457), y, GREEN, 4)
+    line(c, 11, y, pos(lower), y, GREEN, 4)
     path = c.beginPath()
     path.moveTo(3, y)
     path.lineTo(13, y+5)
@@ -63,7 +63,7 @@ def bounds():
     for value, number, label, color, up, adjust in [
         (pi/8, '0.3927', 'Prior bound', INK, True, 0),
         (pi/(pi+4), '0.4399', 'Linear charge', INK, False, -11),
-        (.457, '0.457', 'Proved here', GREEN, True, -12),
+        (lower, str(lower), 'Proved here', GREEN, True, -12),
         (.463, '0.463', 'Numerical estimate', RUST, False, 18),
         (.5, '0.500', 'Exact zero', INK, True, -13),
     ]:
@@ -74,8 +74,8 @@ def bounds():
         line(c, x, y, x, y+sign*13, color, 1)
         c.setDash()
         c.setStrokeColor(color)
-        c.setFillColor(color if value in (.457, .5) else HexColor('#FFFFFF'))
-        c.circle(x, y, 3.6 if value in (.457, .5) else 2.9, fill=1, stroke=1)
+        c.setFillColor(color if value in (lower, .5) else HexColor('#FFFFFF'))
+        c.circle(x, y, 3.6 if value in (lower, .5) else 2.9, fill=1, stroke=1)
         text(c, x+adjust, 58 if up else 17, number, 10, color, True)
         text(c, x+adjust, 71 if up else 5, label, 8.3, color)
     c.save()

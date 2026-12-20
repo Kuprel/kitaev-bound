@@ -1,32 +1,50 @@
 # Bounds on supersymmetry restoration in the interacting Kitaev chain
 
-**Brett Kuprel** · Stanford University · Working papers and Lean 4 proofs · Version 1.1.1
+**Brett Kuprel** · Stanford University · Working papers, spin certificates and Lean 4 proofs
 
-[Upper-bound paper (PDF)](output/pdf/upper-bound.pdf) · [Lower-bound paper (PDF)](output/pdf/kitaev-bound.pdf) · [Combined theorem](Kitaev/Upper/Result.lean#L17) · [Verification logs](verification/)
+[Spin proof (PDF)](output/pdf/kitaev-bound.pdf) · [Upper bound (PDF)](output/pdf/upper-bound.pdf) · [Lean theorem](checks/spin/Paper.lean) · [Certificates](checks/spin/) · [Verification logs](verification/)
 
-For the periodic supersymmetric Kitaev chain of [Miura, Shimomura and Totsuka](https://doi.org/10.1103/PhysRevB.109.085141), let $E_N(\alpha)$ be the least energy on a ring of $N$ sites and $e(\alpha)=\lim_{N\to\infty}E_N(\alpha)/N$. The limit exists and is continuous on $[0,1/2]$. Its first zero satisfies
+For the periodic supersymmetric Kitaev chain of [Miura, Shimomura and Totsuka](https://doi.org/10.1103/PhysRevB.109.085141), let $E_N(\alpha)$ be the ground energy on $N$ sites and $e(\alpha)=\lim_{N\to\infty}E_N(\alpha)/N$. The limit exists and is continuous on $[0,1/2]$. Its first zero satisfies
 
 $$
-0.457 < \alpha_{\ast} < \frac12-\varepsilon,\qquad \varepsilon=10^{-6}.
+0.46 < \alpha_{\ast} < \tfrac12-\varepsilon, \qquad \varepsilon=10^{-6}.
 $$
 
-**Why a positive width matters.** Knowing that $e(1/2)=0$ would still allow $1/2$ to be an isolated zero. The proof gives $e(\alpha)=0$ on the entire interval $[\tfrac12-\varepsilon,1/2]$, with a width independent of the ring size. Under the energy-density criterion, supersymmetry remains unbroken as the coupling moves left from the solvable point by more than $\varepsilon$. How far this interval extends to the left remains open.
+**Lower bound.** The [spin proof](paper/kitaev-bound.tex) improves the bound of $0.457$ in [version 1.1.1](https://github.com/Kuprel/kitaev-bound/tree/v1.1.1). A boundary correction and a symmetry reduce the largest test in the paper from order 16,384 to 4,096. Blocks of at most fourteen sites suffice. On each interval we keep the witness fixed and interpolate the two boundary corrections. This proves positivity all the way through $0.46$, including the endpoint.
 
-**Why the upper bound is strict.** Section 20 of the upper-bound paper proves that the density vanishes down to $\alpha_-=\tfrac12-\varepsilon/(1-\varepsilon)$. Since $0<\varepsilon<1$, this gives a zero strictly below $\tfrac12-\varepsilon$.
+The [Lean theorem](verification/Paper.log) gives $e(\alpha)>10^{-55}$ on $[0,0.46]$ using only the allowed coefficient ranges. A separate [integer check](verification/PaperInteger.log) uses the actual row sums and larger local margins to give $e(\alpha)>10^{-33}$ on the same interval. To run the integer check with Python 3.10 or later and a C++17 compiler supporting signed 128-bit integers, use
 
-For every coupling in $[\alpha_-,1/2]$, the **total** ground energy obeys
+```sh
+python3 -B checks/spin/verify.py --paper
+```
+
+Add `--python` for the slower calculation with unbounded integers. Neither verification needs an optimizer or a GPU.
+
+**Upper bound.** Section 20 of the [upper-bound paper](output/pdf/upper-bound.pdf) proves that $e(\alpha)=0$ on the entire interval $[\alpha_-,1/2]$, where $\alpha_-=\tfrac12-\varepsilon/(1-\varepsilon)$. Since $0<\varepsilon<1$, this gives a zero strictly below $\tfrac12-\varepsilon$. The width is independent of the ring size. Throughout this interval the **total** ground energy obeys
 
 $$
 0\le E_N(\alpha)\le\frac{2^{-49}}{N^2}\qquad (N\ge 2^{30}).
 $$
 
-The size threshold is sufficient for this finite-ring estimate. The [lower bound](Kitaev/Result.lean) gives strict positivity of the limiting density on all of $[0,0.457]$, including the endpoint.
-
-In [Eq. (10) and Fig. 3](https://arxiv.org/pdf/2410.13354v2#page=4), Miura and Totsuka report $\pi/8\le\alpha_c<1/2$ and estimate the transition numerically near $0.463$. The explicit width and the finite-ring estimate use no simulation data and require no assumption of a single transition. The [original conjecture](Kitaev/Model.lean#L148) asks for a single transition in $(0.46,0.47)$. Both that sharper window and the absence of a return to positive density above the first zero remain open here.
+In [Eq. (10) and Fig. 3](https://arxiv.org/pdf/2410.13354v2#page=4), Miura and Totsuka report $\pi/8\le\alpha_c<1/2$ and estimate the transition numerically near $0.463$. The explicit width and the finite-ring estimate use no simulation data and require no assumption of a single transition. The [original conjecture](Kitaev/Model.lean#L148) asks for a single transition in $(0.46,0.47)$. The lower side of this proposed window now follows. Whether the first zero is below $0.47$, and whether the density ever becomes positive again, remain open.
 
 ## Main Lean statements
 
-The [model](Kitaev/Model.lean) defines the Majorana matrices, periodic supercharge, Hamiltonian and finite-ring ground-state predicate. These results are in `Theory.KitaevStrict`.
+[SpinModel](Kitaev/SpinModel.lean) expresses the charge, Hamiltonian and ground-state predicate using only Pauli spin matrices. It proves equivalence with the [original periodic model](Kitaev/Model.lean) at each finite length. [SpinTests](Kitaev/SpinTests.lean) identifies the explicit Pauli Hamiltonian, including the parity sign on the closing bond. [SpinEstimate](Kitaev/SpinEstimate.lean) proves the uniform error bound $\sqrt{2}\,\alpha/N$ per site. [Reduced](Kitaev/Reduced.lean) and [Sound](checks/spin/lean/Sound.lean) prove that the reduced integer tests imply positivity throughout a closed interval.
+
+Each finite test gives the same [lower bound on a closed interval](Kitaev/SpinInterval.lean#L19). In [SpinBase](Kitaev/SpinBase.lean#L40), `start` joins the first four intervals. [Paper](checks/spin/Paper.lean#L27) joins four more, restricts the result to $[0,0.46]$ and applies the upper bound. The [driver](checks/spin/kernel.py) builds the finite inequalities and runs the [axiom audit](verification/Paper.log). The following declarations are in `Theory.KitaevPaper`.
+
+| Declaration | What it proves |
+| --- | --- |
+| `paper` | Both strict bounds, the least zero, continuity, the uniform density bound, the two finite-size estimates and the whole interval of zero density. |
+| `first_zero_pauli` | The first zero $p$ for the Pauli Hamiltonian exists and satisfies $0.46 < p < \tfrac12-\varepsilon$. |
+| `pauli_zero_gt_46` | Every nonnegative $p$ at which the limiting energy per site vanishes satisfies $p > 0.46$. |
+| `uniform` | The density exceeds $10^{-55}$ on $[0,0.46]$. |
+| `pauli` | Every sequence of Pauli ground energies on rings of lengths $3,4,\ldots$ gives the same density bound on that interval. |
+| `toCertificateEndpoint` | The eight intervals cover the full range up to the right endpoint of the first fourteen-site certificate. |
+| `epsilon_value` | The width parameter is $\varepsilon=10^{-6}$. |
+
+The following declarations in `Theory.KitaevStrict` are the earlier results, with lower endpoint $0.457$.
 
 | Declaration | What it proves |
 | --- | --- |
@@ -41,48 +59,67 @@ The [model](Kitaev/Model.lean) defines the Majorana matrices, periodic superchar
 
 ## Verify the proofs
 
-Install [Elan](https://github.com/leanprover/elan) and Git. This standalone project pins Lean 4.33.0 and [Mathlib v4.33.0](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d) with its dependencies. The initial download takes several gigabytes. A single thread helps limit memory use.
+Install [Elan](https://github.com/leanprover/elan) and Git. The project pins Lean 4.33.0 and [Mathlib v4.33.0](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d). The full verification also uses Python 3.10 or newer and, by default, a C++17 compiler with 128-bit integer support. The initial Mathlib download takes several gigabytes.
+
+### Full Lean proof of both strict bounds
+
+Run these commands from the project root. The first command checks the [source manifest](verification/sources.sha256) and can also be run as `sha256sum -c verification/sources.sha256` on Linux.
 
 ```sh
-git clone --branch v1.1.1 https://github.com/Kuprel/kitaev-bound.git
-cd kitaev-bound
 shasum -a 256 -c verification/sources.sha256
 lake exe cache get
 export LEAN_NUM_THREADS=1
+lake build
+lake env python3 -B checks/spin/kernel.py --paper --jobs 4
+```
+
+The last command generates and checks the finite proofs in `.lake/spin/` and audits the final theorems. The paper's theorem and its printed type appear in `.lake/spin/Paper.log`. Allow several hours. Each worker runs a single Lean thread. Reduce `--jobs` to 1 on a machine with limited memory. The root spin calculation alone can use about 10 GiB. For a single worker we recommend 24 GiB of RAM or more. Add `--resume` to reuse unchanged results from your own local run.
+
+The [certificate guide](checks/spin/README.md#checking-the-full-result-with-lean) explains the inputs, reduction, optional larger calculations and pure Python factor generator. The supplementary proofs include a second fourteen-site interval and a fifteen-site test. The main theorem uses the shorter calculation above.
+
+### Root library and replay
+
+The ordinary root build checks the spin identities, thermodynamic arguments, [quantitative local estimate](Kitaev/Quantitative.lean), reduction, upper bound and smaller witnesses through $0.4584$. [SpinResult](Kitaev/SpinResult.lean) assembles these results. The paper proof continues from nine to eleven sites and then to larger blocks. The large generated modules have their own audit.
+
+```sh
 lake build
 lake env lean checks/Audit.lean
 lake env lean checks/Negative.lean
 lake env lean --run checks/Replay.lean
 ```
 
-The [audit](checks/Audit.lean) checks explicitly stated bounds using the original ground predicate. It inspects every declaration in all **72** project modules and rejects dependencies outside `propext`, `Classical.choice` and `Quot.sound`. The [audit log](verification/Audit.log) records **2,993** declarations. The [negative tests](checks/Negative.lean) reject a changed witness entry, a changed coupling and a zeroed Gram factor. Success is silent.
+The [root audit](checks/Audit.lean) checks the statements against the ground-state predicates and examines every declaration in the project modules for dependencies outside `propext`, `Classical.choice` and `Quot.sound`. The [negative tests](checks/Negative.lean) reject a changed witness entry, a changed coupling and a zeroed Gram factor. Success is silent. [Replay](checks/Replay.lean) loads the root declarations into a fresh Mathlib environment for a second pass through the same Lean kernel.
 
-[Replay](checks/Replay.lean) loads the compiled project declarations into a fresh Mathlib environment using Lean’s kernel replay API. The [second pass](verification/Replay.log) checked **2,983** safe, nonpartial declarations and confirmed the seven named theorems. It uses the same Lean kernel. The log lists the 10 compiler-generated `._unsafe_rec` helpers outside kernel replay. The axiom audit covers all entries.
+If the Mathlib cache reports “No file descriptors available,” inspect `ulimit -Sn` and `ulimit -Hn`. If the hard limit permits, try `ulimit -Sn 32768` and `RAYON_NUM_THREADS=4 lake exe cache get`.
 
-Local verification compiled the project modules with the pinned Lean toolchain and dependency cache. It reused previously checked modules whose sources and dependencies matched. The [SHA-256 file](verification/sources.sha256) records the Lean sources, check programs, toolchain file, Lake configuration and dependency manifest. The repository includes no compiled objects.
-
-If Mathlib reports “No file descriptors available” while unpacking the cache, check your shell’s soft and hard limits with `ulimit -Sn` and `ulimit -Hn`. On a Linux host with 128 logical CPUs and a soft limit of 1024, the following worked in the build shell. Use the first line only if the hard limit allows it, then continue with `lake build`.
+### Independent checks of the matrices
 
 ```sh
-ulimit -Sn 32768
-RAYON_NUM_THREADS=4 lake exe cache get
-```
-
-### Check the matrices separately
-
-```sh
+python3 -B checks/spin/verify.py --paper
+python3 -B checks/spin/test_block.py
+python3 -B checks/spin/make_lean.py --check
 python3 -B checks/kitaev/make_lean.py --check
 ```
 
-With Python 3.10 or later, this uses only the standard library. It checks all four endpoints by integer elimination, then verifies that both generated Lean files agree byte for byte with the committed versions. See the [integer check log](verification/Integer.log). The [certificate guide](checks/kitaev/README.md) explains the format and the optional search.
+The first two programs check the intervals and run regression tests. The last two regenerate the smaller Lean data modules in memory and compare them byte for byte with the committed sources. The fourth command also checks the six- and seven-site inequalities by integer elimination in the original encoding. See the [spin certificates](checks/spin/README.md), the [original certificates](checks/kitaev/README.md) and the [verification logs](verification/).
 
 ## How the proofs work
 
-The model uses periodic **fermionic** indexing, with $b_N=b_0$ and Majorana operators $b_j,c_j$ in the Jordan–Wigner representation. Its normalization is
+Let $Z_{<j}$ denote a product of Pauli $Z$ operators on sites strictly before $j$. Number the sites from zero. In the [spin formulation](Kitaev/SpinModel.lean) the periodic charge and Hamiltonian are
 
 $$
-Q_N=\sum_{j=0}^{N-1}\left((1-\alpha)b_j+i\alpha b_j b_{j+1}c_j\right),
-\qquad H_N=\tfrac12 Q_N^2.
+Q_N=(1-\alpha)\sum_{j=0}^{N-1} Z_{<j}X_j+
+\alpha\sum_{j=1}^{N-1} Z_{<j-1}X_j+\alpha X_0Z_{N-1},
+\qquad H_N=Q_N^2/2.
+$$
+
+The last term implements the periodic fermionic boundary condition. Deleting just this link retains both end linear terms. The earlier auxiliary open charge retained only the left one. The different cut conventions have the same limiting energy per site.
+
+Equivalently put $J_j=-X_jX_{j+1}$ for $j<N-1$ and $J_{N-1}=Z_{<N}X_{N-1}X_0$. With $j+1$ read modulo $N$, [the Pauli Hamiltonian](Kitaev/SpinTests.lean) for $N\ge3$ is
+
+$$
+H_N=\sum_{j=0}^{N-1}\left[\frac{(1-\alpha)^2+\alpha^2}{2}I+
+\alpha(1-\alpha)(Z_j-J_{j+1})-\alpha^2 Z_j J_{j+1}\right].
 $$
 
 ### Upper bound
@@ -93,9 +130,9 @@ At $\alpha=1/2$ two vacua of opposite fermion parity span the ground space on la
 
 ### Lower bound
 
-Removing a charge summand changes the minimum energy by a bounded amount. Cutting and joining chains gives a uniform estimate $|E_N/N-e|\le 9/N$. This step makes the passage to infinitely many sites explicit.
+A four-site spin test proves positivity on $[0,0.44]$. Larger blocks extend the interval by pairing the charge with an odd operator. A difference of two translates of a boundary operator improves the local inequality and cancels in the sum over blocks. For the longest blocks this correction removes a site from the test. The remaining operator commutes with the last spin flip and parity. These symmetries exchange the two sectors of the last flip, halving the matrix order once more. The [certificate guide](checks/spin/README.md) gives the complete list of intervals.
 
-On the first interval a square completion and a Fourier estimate suffice. Above it, an odd operator on a short block pairs with the charge. A difference of two translates of a boundary operator improves the local inequality and cancels in the sum over blocks. Holding the odd operator fixed makes endpoint checks sufficient for the entire interval.
+The [earlier lower-bound paper](output/pdf/kitaev-bound-457.pdf) used the following three steps. Its analytic estimate remains an independent check on the beginning of the interval.
 
 | Couplings covered | Argument | Lean sources |
 | --- | --- | --- |
@@ -118,16 +155,17 @@ The first three results require no assumption of a single transition. The [stron
 
 ## Papers and attribution
 
-To build both papers with [Tectonic](https://tectonic-typesetting.github.io/), run
+To build the spin note and the two earlier papers with [Tectonic](https://tectonic-typesetting.github.io/), run
 
 ```sh
 cd paper
-tectonic --outdir ../output/pdf upper-bound.tex
 tectonic --outdir ../output/pdf kitaev-bound.tex
+tectonic --outdir ../output/pdf upper-bound.tex
+tectonic --outdir ../output/pdf kitaev-bound-457.tex
 ```
 
-The lower-bound paper includes two vector figures. To regenerate them from the project root, run `python3 paper/figures.py` with ReportLab 4.4.4. The [eleven lower-bound modules](https://github.com/Kuprel/kitaev-bound/tree/v1.0.1/Kitaev) are unchanged from version 1.0.1. Both papers now name the three standard Lean axioms used in the proofs.
+The archived lower-bound paper includes two vector figures. To regenerate them from the project root, run `python3 paper/figures.py` with ReportLab 4.4.4. Regenerate the two spin figures with `python3 paper/spin_figure.py` from the project root.
 
-Brett Kuprel directed the project. Anthropic Claude Fable 5.2 assisted with the initial analytic lower bound and its Lean formalization. OpenAI Codex Astra 6.3 developed the thermodynamic-limit and local-witness arguments, searched for certificates, developed the upper-bound proof, wrote Lean and Python code, checked references and drafted the papers. The Lean checks apply to the formal statements. The working papers have not been peer reviewed.
+Brett Kuprel directed the project. Anthropic Claude Fable 5.2 assisted with the initial analytic lower bound and its Lean formalization. OpenAI Codex Astra 6.3 developed the thermodynamic-limit and local-witness arguments, searched for certificates, developed the upper-bound proof, wrote Lean and Python code, checked references and drafted the papers. OpenAI Codex (GPT-6) assisted with this spin extension, the search, verification and writing. The Lean checks apply to the formal statements. The working papers have not been peer reviewed.
 
-See [CITATION.cff](CITATION.cff) for the upper-bound paper and [version 1.0.1](https://github.com/Kuprel/kitaev-bound/tree/v1.0.1) for the lower-bound paper. When citing the combined formalization, include [version 1.1.1](https://github.com/Kuprel/kitaev-bound/tree/v1.1.1).
+See [CITATION.cff](CITATION.cff) for the spin note, [the upper-bound paper](paper/upper-bound.tex) for the continuation argument and [the original lower-bound paper](paper/kitaev-bound-457.tex) for the analytic estimate and the initial certificates.

@@ -1,15 +1,15 @@
 cff-version: 1.2.0
-message: "Please cite the relevant paper and include the version of the Lean proof used. The README links both papers."
+message: "Please cite the relevant paper and include the version of the Lean proof used. The README links the papers."
 type: software
 title: "Bounds on supersymmetry restoration in the interacting Kitaev chain"
 authors:
   - family-names: Kuprel
     given-names: Brett
     affiliation: Stanford University
-version: "1.1.1"
-date-released: "2026-12-19"
+version: "1.2.0"
+date-released: "2026-12-20"
 repository-code: "https://github.com/Kuprel/kitaev-bound"
-url: "https://github.com/Kuprel/kitaev-bound/tree/v1.1.1"
+url: "https://github.com/Kuprel/kitaev-bound/tree/v1.2.0"
 keywords:
   - Kitaev chain
   - supersymmetry
@@ -19,12 +19,12 @@ keywords:
 preferred-citation:
   type: unpublished
   status: preprint
-  title: "An interval of zero energy density in the supersymmetric Kitaev chain"
+  title: "Spin certificates for supersymmetry restoration in the interacting Kitaev chain"
   authors:
     - family-names: Kuprel
       given-names: Brett
       affiliation: Stanford University
   year: 2026
   month: 12
-  version: "1.1.1"
-  url: "https://github.com/Kuprel/kitaev-bound/blob/v1.1.1/output/pdf/upper-bound.pdf"
+  version: "1.2.0"
+  url: "https://github.com/Kuprel/kitaev-bound/blob/v1.2.0/output/pdf/kitaev-bound.pdf"

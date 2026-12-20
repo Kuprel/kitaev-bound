@@ -35,7 +35,7 @@
 \fancyfoot[L]{\sffamily\footnotesize\color{muted}Brett Kuprel\quad\textcolor{ruleline}{/}\quad Periodic Kitaev chain}
 \fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
 \fancypagestyle{opening}{\fancyhead[L]{\sffamily\small\bfseries\color{sea}SUPERSYMMETRY IN ONE DIMENSION}
-\fancyhead[R]{\sffamily\small\color{muted}19 December 2026}}
+\fancyhead[R]{\sffamily\small\color{muted}20 December 2026}}
 \raggedbottom
 \linespread{1.026}
 \newcommand{\partline}{\clearpage{\color{ruleline}\hrule height .55pt}\vspace{8pt}}
@@ -83,7 +83,7 @@ supersymmetric Kitaev chain\par}
 {\sffamily\color{ink}\bfseries Brett Kuprel}\quad
 {\sffamily\small\color{muted}Stanford University\quad\textcolor{ruleline}{/}\quad
 \href{mailto:kuprel@cs.stanford.edu}{kuprel@cs.stanford.edu}}\hfill
-{\sffamily\small\href{https://github.com/Kuprel/kitaev-bound/tree/v1.1.1}{Lean proof v1.1.1}}\par
+{\sffamily\small\href{https://github.com/Kuprel/kitaev-bound/tree/v1.2.0}{Lean proof v1.2.0}}\par
 \vspace{4pt}
 \lead{Abstract}In the periodic interacting Kitaev chain, the ground energy
 per site vanishes at the exactly solvable coupling $\alpha=1/2$. We prove that
@@ -91,7 +91,7 @@ it also vanishes on an interval to the left. For the fixed value
 $\eps=\epsdef$, the first zero $\alpha_*$ satisfies
 \begin{center}
 \setlength{\fboxsep}{11pt}\colorbox{tint}{\makebox[.89\linewidth]{\large
-$\displaystyle 0.457<\alpha_*<\frac12-\eps.$}}
+$\displaystyle 0.46<\alpha_*<\frac12-\eps.$}}
 \end{center}
 We follow the two ground states from the solvable point by a unitary
 evolution. Squaring a weighted sum of local supercharges controls the
@@ -101,14 +101,13 @@ of both bounds, including the finite-size estimate and the thermodynamic
 limit, use only Lean's three standard axioms.
 
 \section{The result on periodic rings}
-For the model of Miura, Shimomura and Totsuka \cite{mst}, take Hermitian
-Majoranas $b_j,c_j$ in the Jordan--Wigner representation on $N\ge3$ qubits.
-They satisfy $\{b_i,b_j\}=\{c_i,c_j\}=2\delta_{ij}\one$ and
-$\{b_i,c_j\}=0$, where $\one$ is the identity. With fermion indices
-periodic modulo $N$, put
+On $N\ge3$ spins let $X_j,Y_j,Z_j$ be the Pauli matrices at site $j$ and
+$Z_{<j}=\prod_{k=0}^{j-1}Z_k$. Put $b_j=Z_{<j}X_j$ and $c_j=Z_{<j}Y_j$.
+These Hermitian strings satisfy $\{b_i,b_j\}=\{c_i,c_j\}=2\delta_{ij}\one$
+and $\{b_i,c_j\}=0$. The periodic model of Miura, Shimomura and Totsuka
+\cite{mst,lower} has $b_N=b_0$ and
 \begin{equation}\label{eq:model}
- Q_N(\alpha)=\sum_{j=0}^{N-1}
- \left[(1-\alpha)b_j+i\alpha b_jb_{j+1}c_j\right],
+ Q_N(\alpha)=\sum_{j=0}^{N-1}\big[(1-\alpha)b_j+\alpha Z_j b_{j+1}\big],
  \qquad H_N(\alpha)=\tfrac12 Q_N(\alpha)^2 .
 \end{equation}
 Let $E_N(\alpha)$ be the least eigenvalue of $H_N(\alpha)$. On $[0,1/2]$ the
@@ -121,7 +120,7 @@ limit $e(\alpha)=\lim_{N\to\infty}E_N(\alpha)/N$ exists and is continuous
 \end{equation}
 Thus $e(\alpha)=0$ throughout this closed interval. The estimate also holds
 at a coupling strictly below $\upper$, as shown in Section~\ref{sec:cancel}.
-Together with strict positivity on $[0,0.457]$ \cite{lower}, this proves
+Together with strict positivity on $[0,0.46]$ \cite{lower}, this proves
 both strict inequalities in the abstract.
 
 \lead{Why a positive width matters}Continuity and $e(1/2)=0$
@@ -137,18 +136,19 @@ report $\pi/8\le\alpha_c<1/2$ for the transition and estimate
 $\alpha_c\approx0.463$ numerically \cite[Fig.~3]{mt}. Our bound gives
 an explicit distance from $1/2$ and the finite-ring estimate~\eqref{eq:rate}
 without assuming a single transition. If there is one, its coupling equals
-$\alpha_*$. We leave open both the proposed window $(0.46,0.47)$ and
-the possibility of positive density after the first zero.
+$\alpha_*$. Whether $\alpha_*<0.47$ and whether positive density can
+return after the first zero remain open.
 
 \partline
 \section{Two vacua at the solvable point}
 
 Put $s=(1-2\alpha)/(2\alpha)$, so $\alpha=1/[2(1+s)]$ and $s=0$ at
 $\alpha=1/2$. To prove the strict upper bound, we extend the path past
-$s=2\eps/(1-2\eps)$ to $s_0=2\eps/(1-3\eps)$. Define site and bond projections
+$s=2\eps/(1-2\eps)$ to $s_0=2\eps/(1-3\eps)$. For $j<N-1$ put
+$J_j=-X_jX_{j+1}$, and put $J_{N-1}=Z_{<N}X_{N-1}X_0$. Define projections
 \[
- p_j=\tfrac12(\one+i b_j c_j),\qquad
- q_j=\tfrac12(\one-i b_{j+1}c_j).
+ p_j=\tfrac12(\one-Z_j)=\tfrac12(\one+i b_j c_j),\qquad
+ q_j=\tfrac12(\one+J_j)=\tfrac12(\one-i b_{j+1}c_j).
 \]
 The $p_j$ commute with one another, and the same holds for the $q_j$.
 The reflection $2p_j-\one$ interchanges $q_i$ and $\one-q_i$ for
@@ -156,7 +156,7 @@ $i=j-1,j$ and commutes with all other $q_i$. We write $\bar x=\one-x$
 for the complement of a projection.
 
 \subsection{Local form of the square}
-Reordering the Majoranas in \eqref{eq:model} gives $Q_N=2\alpha R_s$ and
+Reordering the strings in \eqref{eq:model} gives $Q_N=2\alpha R_s$ and
 $H_N=(2\alpha)^2K_s$, where
 \begin{align}
  R_s&=\sum_j r_j(s),\qquad r_j(s)=(\bar p_j+s\one)b_{j+1}, \nonumber\\
@@ -166,8 +166,10 @@ $H_N=(2\alpha)^2K_s$, where
 \end{align}
 In the square, disjoint odd terms anticommute. The diagonal terms and
 the two orders of each adjacent pair give \eqref{eq:normal}. Each $h_j$
-is a projection. Write $\tau_i$ for translation by $i$ sites and
-$\cT(x)=\sum_{i=0}^{N-1}\tau_i(x)$. Thus $K_0=\cT(h_0)$ and $V=\cT(v_0)$.
+is a projection. Translation $\tau_i$ shifts the indices of the strings
+$b_j,c_j$ cyclically. It preserves their relations and includes the
+parity sign at the seam. With $\cT(x)=\sum_{i=0}^{N-1}\tau_i(x)$,
+we have $K_0=\cT(h_0)$ and $V=\cT(v_0)$.
 
 \subsection{Parity and overlap}
 Write $p[a,n]=\prod_{j=0}^{n-1}p_{a+j}$ and similarly for $q$. The empty
@@ -659,8 +661,8 @@ at most $2/(1+t^2)$. Integrating gives at most $5\pi/2<8$.
 \partline
 \section{Propagation in operator norm}\label{sec:propagate}
 
-Let $\mathcal A_m$ be the operators commuting with both Majoranas at each
-site of cyclic distance greater than $m$ from the origin. Write
+Let $\mathcal A_m$ be the operators commuting with both $b_j,c_j$ at each
+site $j$ of cyclic distance greater than $m$ from the origin. Write
 $d_m(x)=\dist(x,\mathcal A_m)$ in operator norm. For a nondecreasing
 submultiplicative weight $w\ge1$, use
 \[
@@ -1119,7 +1121,7 @@ $\alpha_*\le\alpha_-<\upper$.\hfill$\square$
 \partline
 \section{Formal verification}
 
-\href{https://github.com/Kuprel/kitaev-bound/tree/v1.1.1}{Version 1.1.1 of the standalone Lean project}
+\href{https://github.com/Kuprel/kitaev-bound/tree/v1.2.0}{Version 1.2.0 of the standalone Lean project}
 contains both proofs. In \code{Kitaev/Model.lean}, \code{ground} requires
 a nonzero eigenvector of energy $E$ and $H_N-E\one\ge0$. The limit theorem
 covers every ground-energy sequence on rings of sizes $3,4,\ldots$.
@@ -1142,29 +1144,28 @@ File & Declaration & Conclusion\\
 \code{Restoration} & \code{ring\_rate} & Finite-ring bound \eqref{eq:rate}\\
  & \code{restoration} & Zero limiting density\\
  & \code{zero\_before\_upper} & A zero strictly below $\upper$\\
-\code{Result} & \code{first\_zero\_strict} & Two bounds on the first zero\\
- & \code{critical\_strict} & Conditional transition bound\\
 \bottomrule
 \end{tabular*}
 \end{center}
-The lower bound is in \code{Kitaev/Result.lean} \cite{lower}.
-The theorem \code{first\_zero\_target} combines both bounds in terms of finite-ring
-ground energies and limits.
+The theorem \code{Theory.KitaevPaper.paper} in \code{checks/spin/Paper.lean}
+combines the fourteen-site lower bound \cite{lower} with the upper estimate.
 
 \subsection{Reproduction and attribution}
-Use Lean 4.33.0 and the pinned Mathlib revision. Run
-\code{lake exe cache get}, \code{lake build} and
-\code{lake env lean checks/Audit.lean}. The audit confirms that both
-bounds were proved entirely with Lean's three standard axioms,
-\code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
-See the README for a second
-pass through Lean's kernel and the integer certificates.
+Use Lean 4.33.0 and the pinned Mathlib revision. From the project root run
+\begin{quote}\small\ttfamily
+lake exe cache get\\
+export LEAN\_NUM\_THREADS=1\\
+lake build\\
+lake env python3 -B checks/spin/kernel.py -{}-paper -{}-jobs 4
+\end{quote}
+The audit permits only \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
 
 Brett Kuprel directed the project. OpenAI Codex Astra 6.3 developed
 the upper-bound argument, wrote the Lean proofs and drafted this paper.
+OpenAI Codex (GPT-6) assisted with the spin formulation and the revised bounds.
 The paper has not been peer reviewed.
 \begingroup
-\small
+\footnotesize
 \renewcommand{\refname}{References}
 \setlength{\parskip}{1pt}
 \begin{thebibliography}{9}
@@ -1178,7 +1179,7 @@ Emergent spacetime supersymmetry in an interacting Kitaev chain with explicit su
 \href{https://doi.org/10.1103/PhysRevB.111.075136}{Phys. Rev. B \textbf{111}, 075136 (2025)}.
 \href{https://arxiv.org/abs/2410.13354v2}{arXiv:2410.13354v2}.
 \bibitem{lower} B. Kuprel,
-\href{https://github.com/Kuprel/kitaev-bound/tree/v1.0.1}{A rigorous lower bound for supersymmetry restoration in the interacting Kitaev chain}, version 1.0.1 (2026).
+\href{https://github.com/Kuprel/kitaev-bound/blob/v1.2.0/output/pdf/kitaev-bound.pdf}{Spin certificates for supersymmetry restoration in the interacting Kitaev chain}, version 1.2.0 (2026).
 \bibitem{bmns} S. Bachmann, S. Michalakis, B. Nachtergaele and R. Sims,
 Automorphic equivalence within gapped phases of quantum lattice systems,
 \href{https://arxiv.org/abs/1102.0842}{arXiv:1102.0842}.

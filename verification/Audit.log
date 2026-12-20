@@ -1,3 +1,22 @@
+'Theory.KitaevCheck.gram_lower_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.DensityBound.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.DensityBound.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevReduced.interval_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.density_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.periodic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.spin_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.spinGround_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.spinSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.spinH_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.restored_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.first_zero_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.first_zero_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.first_zero_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.first_zero_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.critical_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.Kitaev457.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.Kitaev457.first_zero_gt_457' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.Kitaev457.first_zero_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -28,16 +47,13 @@
 'Theory.KitaevStrict.System.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevStrict.JW.site_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevStrict.JW.history' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.first_zero_strict :
+Theory.KitaevSpin.first_zero_strict :
   ∃ a,
-    0.457 < a ∧
-      a < 1 / 2 - 1 / 10 ^ 6 ∧ KitaevLimit.densityE a = 0 ∧ ∀ (α : ℝ), 0 ≤ α → α < a → 0 < KitaevLimit.densityE α
+    0.4584 < a ∧
+      a < 1 / 2 - epsilonWidth ∧ KitaevLimit.densityE a = 0 ∧ ∀ (α : ℝ), 0 ≤ α → α < a → 0 < KitaevLimit.densityE α
 Theory.KitaevStrict.ring_rate {α : ℝ} {N : ℕ} [NeZero N] (hN : 1073741824 ≤ N) (ha : α ∈ Icc upper (1 / 2)) {E : ℝ}
   (g : ground N α E) : 0 ≤ E ∧ ↑N ^ 2 * E ≤ (1 / 2) ^ 49
 Theory.KitaevStrict.zero_before_upper : ∃ α, 0 ≤ α ∧ α < 1 / 2 - 1 / 10 ^ 6 ∧ KitaevLimit.densityE α = 0
 Theory.KitaevStrict.restoration {α : ℝ} (ha : α ∈ Icc upper (1 / 2)) {E : ℕ → ℝ}
   (g : ∀ (n : ℕ), ground (n + 3) α (E n)) : Tendsto (fun n => E n / ↑(n + 3)) atTop (𝓝 0)
-Audited 2993 declarations in 72 Kitaev modules
-real 14.38
-user 2.31
-sys 2.97
+Audited 3486 declarations in 83 Kitaev modules

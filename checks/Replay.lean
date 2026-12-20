@@ -38,7 +38,15 @@ def main : IO Unit := do
   IO.println s!"Read {input} declarations from {modules.size} project modules."
   IO.println s!"Distinct constants {constants.size}. Unsafe or partial entries {skipped}."
   let base ← importModules #[{module := `Mathlib}] {} (trustLevel := 0)
-  let required := #[`Theory.Kitaev457.positive, `Theory.KitaevStrict.ring_rate,
+  let required := #[`Theory.KitaevPauli.density_margin,
+    `Theory.KitaevPauli.spinSum_eq, `Theory.KitaevPauli.spinH_pauli,
+    `Theory.KitaevPauli.restored_iff, `Theory.KitaevSpin.first_zero_pauli,
+    `Theory.KitaevPauli.spin_error, `Theory.KitaevPauli.spinGround_iff, `Theory.KitaevSpin.first_zero_spin,
+    `Theory.KitaevCheck.gram_lower_of_error, `Theory.KitaevSpin.of_tests,
+    `Theory.KitaevSpin.DensityBound.join, `Theory.KitaevSpin.DensityBound.least,
+    `Theory.KitaevReduced.interval_positive, `Theory.KitaevSpin.positive,
+    `Theory.KitaevSpin.first_zero_strict, `Theory.KitaevSpin.first_zero_target,
+    `Theory.KitaevSpin.critical_strict, `Theory.Kitaev457.positive, `Theory.KitaevStrict.ring_rate,
     `Theory.KitaevStrict.zero_before_upper, `Theory.KitaevStrict.restoration,
     `Theory.KitaevStrict.first_zero_strict,
     `Theory.KitaevStrict.first_zero_target, `Theory.KitaevStrict.critical_strict]

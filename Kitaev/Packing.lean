@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Dot products of packed integer rows
 
-Read a base-2^112 digit of the product of two integers, one with its digits
+Read a base-2^116 digit of the product of two integers, one with its digits
 reversed. The bounds below exclude carries from all lower powers and overflow
 of the desired digit. This lets the kernel check a Gram matrix using its
 built-in natural-number multiplication.
@@ -113,8 +113,8 @@ end
 
 /-- Each signed entry is shifted by 2^51 before being stored. -/
 def bias : ℕ := 2251799813685248
-def radix : ℕ := 5192296858534827628530496329220096
-def digit (x i : ℕ) : ℕ := (x >>> (112*i)) % radix
+def radix : ℕ := 83076749736557242056487941267521536
+def digit (x i : ℕ) : ℕ := (x >>> (116*i)) % radix
 def value (x i : ℕ) : ℤ := (digit x i : ℤ) - (bias : ℤ)
 
 /-- A row and its reversal. Data in both directions are checked before use. -/
@@ -137,15 +137,15 @@ def dot (d x y : ℕ) : ℤ :=
     (d : ℤ) * (bias : ℤ) * (bias : ℤ)
 
 theorem digit_eq (x k : ℕ) : digit x k = x / radix^k % radix := by
-  rw [digit, Nat.shiftRight_eq_div_pow, pow_mul, show 2^112 = radix by decide]
+  rw [digit, Nat.shiftRight_eq_div_pow, pow_mul, show 2^116 = radix by decide]
 
-theorem checksum_eq {d x : ℕ} (hd : d ≤ 128) (hx : ∀ j < d, digit x j < 2*bias) :
+theorem checksum_eq {d x : ℕ} (hd : d ≤ 2048) (hx : ∀ j < d, digit x j < 2*bias) :
     checksum d x = ∑ j ∈ range d, digit x j := by
   simp only [digit_eq] at hx ⊢
   exact total x (by decide)
     (lt_of_le_of_lt (Nat.mul_le_mul_right (2*bias) hd) (by decide)) hx
 
-theorem dot_eq {d x y : ℕ} (hd : 0 < d) (hu : d ≤ 128)
+theorem dot_eq {d x y : ℕ} (hd : 0 < d) (hu : d ≤ 2048)
     (hx : ∀ j < d, digit x j < 2*bias) (hy : ∀ j < d, digit y j < 2*bias) :
     dot d x y = ∑ j ∈ range d, value x j * value y (d-1-j) := by
   have hp : digit (x*y) (d-1) = ∑ j ∈ range d, digit x j * digit y (d-1-j) := by
@@ -182,7 +182,7 @@ private def expand (d x : ℕ) (rev : Bool) : ℕ := Id.run do
       e := digits % (2*bias)
       digits := digits >>> 52
     let k := if rev then d-1-j else j
-    row := row ||| (e <<< (112*k))
+    row := row ||| (e <<< (116*k))
   return row
 
 /-- A balanced tree of boolean conditionals indexed by the row number. -/

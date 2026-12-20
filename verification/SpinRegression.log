@@ -1,0 +1,4 @@
+Both checkers accepted the positive control and rejected all invalid examples.
+Signed input limits and split gzip checks passed.
+All 16 full spin matrices agree with their reductions.
+Pauli Hamiltonian equals the squared periodic charge divided by two on all 25 rings.

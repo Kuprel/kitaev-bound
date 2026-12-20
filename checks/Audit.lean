@@ -14,12 +14,29 @@ open Theory Theory.KitaevStrict UnsolvedTargets.Kitaev Filter Set
 open scoped Topology MatrixOrder Matrix.Norms.L2Operator
 
 -- This includes the endpoint even for a sequence supplied independently.
-example (E : ℕ → ℝ) (hE : ∀ n, ground (n+3) (457/1000) (E n)) :
+example (E : ℕ → ℝ) (hE : ∀ n, ground (n+3) (4584/10000) (E n)) :
     ∃ e : ℝ, Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) ∧ 0 < e := by
-  obtain ⟨F, e, hF, hlim, hp⟩ := Kitaev457.positive (457/1000) ⟨by norm_num, le_rfl⟩
-  have h : E = F := funext fun n => KitaevBound.ground_unique (hE n) (hF n)
-  rw [h]
-  exact ⟨e, hlim, hp⟩
+  exact KitaevSpin.positive ⟨by norm_num, by norm_num⟩ hE
+
+#print axioms Theory.KitaevCheck.gram_lower_of_error
+#print axioms Theory.KitaevSpin.of_tests
+#print axioms Theory.KitaevSpin.DensityBound.join
+#print axioms Theory.KitaevSpin.DensityBound.least
+#print axioms Theory.KitaevReduced.interval_positive
+#print axioms Theory.KitaevPauli.density_margin
+#print axioms Theory.KitaevPauli.periodic_eq
+#print axioms Theory.KitaevPauli.spin_error
+#print axioms Theory.KitaevPauli.spinGround_iff
+#print axioms Theory.KitaevPauli.spinSum_eq
+#print axioms Theory.KitaevPauli.spinH_pauli
+#print axioms Theory.KitaevPauli.restored_iff
+#print axioms Theory.KitaevSpin.first_zero_pauli
+#print axioms Theory.KitaevSpin.first_zero_spin
+#print axioms Theory.KitaevSpin.four
+#print axioms Theory.KitaevSpin.positive
+#print axioms Theory.KitaevSpin.first_zero_strict
+#print axioms Theory.KitaevSpin.first_zero_target
+#print axioms Theory.KitaevSpin.critical_strict
 
 #print axioms Theory.Kitaev457.positive
 #print axioms Theory.Kitaev457.first_zero_gt_457
@@ -42,13 +59,12 @@ example (E : ℕ → ℝ) (hE : ∀ n, ground (n+3) (457/1000) (E n)) :
 #print axioms Theory.KitaevStrict.critical_strict
 
 -- This statement only uses the catalogue's ground predicate and explicit constants.
-example : ∃ a : ℝ, 0.457 < a ∧ a < 1/2-1/10^6 ∧
+example : ∃ a : ℝ, 0.4584 < a ∧ a < 1/2-1/10^6 ∧
     ∀ α : ℝ, α ∈ Icc 0 (1/2 : ℝ) →
       ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, ground (n+3) α (E n)) ∧
         Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 e) ∧
         (α < a → 0 < e) ∧ (α = a ∨ 1/2-1/10^6 ≤ α → e = 0) := by
-  rw [← upper_exact]
-  exact first_zero_target
+  exact KitaevSpin.first_zero_target
 
 example (α : ℝ) (ha : α ∈ Icc (1/2-1/10^6) (1/2:ℝ)) (E : ℕ → ℝ)
     (g : ∀ n, ground (n+3) α (E n)) :
@@ -76,7 +92,7 @@ example : ∃ x : ℝ, 0 ≤ x ∧ x < 1/2-1/10^6 ∧
   exact ⟨pathLeft,path_pos.le,path_lt_upper,
     fun _ g => path_restoration ⟨le_rfl,path_lt_half.le⟩ g⟩
 
-#check first_zero_strict
+#check KitaevSpin.first_zero_strict
 #check ring_rate
 #check zero_before_upper
 #check restoration

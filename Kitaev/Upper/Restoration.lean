@@ -64,7 +64,7 @@ def upper : ℝ := 1/2 - epsilonWidth
 theorem upper_pos : 0 < upper := by norm_num [upper,epsilonWidth]
 theorem upper_lt : upper < 1/2 := by norm_num [upper,epsilonWidth]
 theorem upper_exact : upper = 1/2 - 1/10^6 := rfl
-theorem upper_decimal : upper = 0.499999 := by norm_num [upper,epsilonWidth]
+theorem upper_width : 1/2 - upper = epsilonWidth := sub_sub_cancel _ _
 
 /-- The proof continues to a coupling strictly smaller than the stated endpoint. -/
 def pathLeft : ℝ := 1/(2*(1+JW.stepSize))

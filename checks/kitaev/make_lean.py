@@ -11,7 +11,7 @@ from pathlib import Path
 from check_kitaev import DEN, add_word, check, zero
 
 SCALE = 1 << 32
-TOLERANCE = 1 << 56
+TOLERANCE = 1 << 53
 BIAS = 1 << 51
 HERE = Path(__file__).resolve().parent
 

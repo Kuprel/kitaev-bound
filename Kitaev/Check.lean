@@ -96,7 +96,7 @@ def target (k : ℕ) (A : Rows) (C : Endpoint) (i j : ℕ) : ℤ :=
     200000 * (correction k C.b i j - (if i = j then 1 else 0))
 
 def scale : ℤ := 4294967296
-def tolerance : ℕ := 72057594037927936
+def tolerance : ℕ := 9007199254740992
 
 def testGram (k : ℕ) (A : Rows) (C : Endpoint) : Bool :=
   square (dim k) fun i j =>
