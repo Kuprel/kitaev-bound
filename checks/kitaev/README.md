@@ -1,6 +1,6 @@
 # Checking the finite inequalities
 
-The two text files contain integer coefficients for the block test in Eq. (11) of the [paper](../../output/pdf/kitaev-bound-457.pdf). The same witness $A$ works at both ends of each interval. The correction $B$ is allowed to differ and is interpolated linearly.
+The two text files contain integer coefficients for the block test in Eq. (11) of the [paper](https://github.com/Kuprel/kitaev-bound/blob/v1.1.1/output/pdf/kitaev-bound.pdf). The same witness $A$ works at both ends of each interval. The correction $B$ is allowed to differ and is interpolated linearly.
 
 | Coefficients | Interval | Block size | Independent margin $m$ |
 | --- | --- | --- | --- |

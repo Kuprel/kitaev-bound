@@ -84,14 +84,14 @@ The estimate uses only the range of the stored coefficients. In the reduced test
 
 ## From the local matrix to a strict bound
 
-Number the sites from zero. The first site is the least significant bit. Tensor products below are written in site order. Let $X$ flip a bit, $Z=\operatorname{diag}(1,-1)$, $P_n=Z^{\otimes n}$, $D_n=P_{n-1}\otimes I$ and $Z_{<j}=\prod_{i<j} Z_i$. The charge on the block is
+Number the sites from zero. The first site is the least significant bit. Tensor products below are written in site order. Let $X$ flip a bit, $Z=\operatorname{diag}(1,-1)$, $P_n=Z^{\otimes n}$, $D_n=P_{n-1}\otimes I$ and $Z_{\lt j}=\prod_{i<j} Z_i$. The charge on the block is
 
 $$
- R_n=(1-\alpha)\sum_{j=0}^{n-1}Z_{<j}X_j
-       +\alpha\sum_{j=1}^{n-1} Z_{<j-1}X_j.
+ R_n=(1-\alpha)\sum_{j=0}^{n-1}Z_{\lt j}X_j
+       +\alpha\sum_{j=1}^{n-1} Z_{\lt j-1}X_j.
 $$
 
-This formula includes both end linear terms. The auxiliary open charge in Section 2 of [the earlier lower-bound paper](../../output/pdf/kitaev-bound-457.pdf) omits the right one. The open convention of [Miura, Shimomura and Totsuka, Eq. (5)](https://arxiv.org/pdf/2310.19493#page=2) omits both. The periodic charge is $Q_n=R_n+\alpha X_0 Z_{n-1}$, with $H=Q_n^2/2$. [SpinModel](../../Kitaev/SpinModel.lean) checks the equality at every length.
+This formula includes both end linear terms. The auxiliary open charge in Section 2 of [the earlier lower-bound paper](https://github.com/Kuprel/kitaev-bound/blob/v1.1.1/output/pdf/kitaev-bound.pdf) omits the right one. The open convention of [Miura, Shimomura and Totsuka, Eq. (5)](https://arxiv.org/pdf/2310.19493#page=2) omits both. The periodic charge is $Q_n=R_n+\alpha X_0 Z_{n-1}$, with $H=Q_n^2/2$. [SpinModel](../../Kitaev/SpinModel.lean) checks the equality at every length.
 
 For $M,N\ge1$, joining two cut chains gives
 $R_{M+N}=R_M\otimes I+P_M\otimes R_N+\alpha D_M\otimes X_0$.
@@ -101,13 +101,13 @@ $$
  a+\alpha^2/2-\sqrt{2}\,\alpha\le a'\le a+\alpha^2/2.
 $$
 
-Here is the spin argument behind both inequalities, also proved in [SpinEstimate](../../Kitaev/SpinEstimate.lean). Write $[W,V]_+=(WV+VW)/2$, $F_j=Z_{<j}X_j$, $G_j=Z_{<j}X_{j+1}$ for $j<L-1$ and $G_{L-1}=X_0Z_{L-1}$. If the added link is $V=G_x$, the Pauli signs give
+Here is the spin argument behind both inequalities, also proved in [SpinEstimate](../../Kitaev/SpinEstimate.lean). Write $[W,V]_+=(WV+VW)/2$, $F_j=Z_{\lt j}X_j$, $G_j=Z_{\lt j}X_{j+1}$ for $j<L-1$ and $G_{L-1}=X_0Z_{L-1}$. If the added link is $V=G_x$, the Pauli signs give
 
 $$
  [W,V]_+=\big((1-\alpha)(F_x+F_{x+1})+\alpha(G_{x-1}+G_{x+1})\big)V .
 $$
 
-Indices are cyclic. Omit absent links and count each term once. The linear pair has norm $\sqrt2$ by anticommutation. The same holds for two neighboring links when both are present on at least four sites. On a three-site ring write $A,B,C,D$ for the four terms in order. Then $AC,BD,CD$ are pairwise anticommuting Hermitian involutions, giving $\|(A+B+C+D)^2\|\le4+2\sqrt{3}\le8$. Thus the bracket norm is at most $\sqrt{2}$ at $\alpha=0$ and $1/2$, and hence on the whole interval by convexity. Expanding the square gives the lower estimate since $V^2=I$. For the upper estimate, conjugate by $Z_{<x}Y_x$. This negates $W$ and fixes $V$. The two conjugate Hamiltonians have the same minimum, and their average is $W^2/2+\alpha^2I/2$.
+Indices are cyclic. Omit absent links and count each term once. The linear pair has norm $\sqrt2$ by anticommutation. The same holds for two neighboring links when both are present on at least four sites. On a three-site ring write $A,B,C,D$ for the four terms in order. Then $AC,BD,CD$ are pairwise anticommuting Hermitian involutions, giving $\|(A+B+C+D)^2\|\le4+2\sqrt{3}\le8$. Thus the bracket norm is at most $\sqrt{2}$ at $\alpha=0$ and $1/2$, and hence on the whole interval by convexity. Expanding the square gives the lower estimate since $V^2=I$. For the upper estimate, conjugate by $Z_{\lt x}Y_x$. This negates $W$ and fixes $V$. The two conjugate Hamiltonians have the same minimum, and their average is $W^2/2+\alpha^2I/2$.
 
 Let $f_n$ be the least energy of $R_n^2/2$. For a join, $a=f_M+f_N$ and $a'=f_{M+N}$. Thus $f_n+\alpha^2/2$ is subadditive and $f_n+\alpha^2/2-\sqrt{2}\,\alpha$ is superadditive. Their quotients by $n$ have a common limit $e(\alpha)$. Both $ne(\alpha)$ and, by restoring the seam, $E_n$ lie between these quantities, giving $|E_n/n-e(\alpha)|\le \sqrt{2}\,\alpha/n$ for every $n\ge3$.
 
