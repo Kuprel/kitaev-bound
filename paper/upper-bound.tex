@@ -96,8 +96,9 @@ $\displaystyle 0.457<\alpha_*<\frac12-\eps.$}}
 We follow the two ground states from the solvable point by a unitary
 evolution. Squaring a weighted sum of local supercharges controls the
 change of the gap along this path. Parity reduces the ground energy to
-one matrix element, which we bound by locality. We formalize the argument
-in Lean~4, including the interval, a finite-size bound and the limit.
+one matrix element, which we bound by locality. The complete Lean~4 proofs
+of both bounds, including the finite-size estimate and the thermodynamic
+limit, use only Lean's three standard axioms.
 
 \section{The result on periodic rings}
 For the model of Miura, Shimomura and Totsuka \cite{mst}, take Hermitian
@@ -1153,9 +1154,10 @@ ground energies and limits.
 \subsection{Reproduction and attribution}
 Use Lean 4.33.0 and the pinned Mathlib revision. Run
 \code{lake exe cache get}, \code{lake build} and
-\code{lake env lean checks/Audit.lean}. The audit checks the constants
-and rejects any axiom dependency outside \code{propext},
-\code{Classical.choice} and \code{Quot.sound}. See the README for a second
+\code{lake env lean checks/Audit.lean}. The audit confirms that both
+bounds were proved entirely with Lean's three standard axioms,
+\code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+See the README for a second
 pass through Lean's kernel and the integer certificates.
 
 Brett Kuprel directed the project. OpenAI Codex developed the upper-bound

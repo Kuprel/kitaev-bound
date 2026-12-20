@@ -85,8 +85,9 @@ coupling $0\leq\alpha\leq0.457$. Its first zero therefore lies strictly
 above $0.457$. The argument combines a uniform finite-size estimate with a
 local operator inequality. A boundary correction makes this inequality
 stronger on a small block while cancelling in the bulk. Integer certificates
-on six and seven sites suffice. Lean~4 verifies the full implication from
-the finite matrices to the infinite-volume statement, including the endpoint.
+on six and seven sites suffice. The entire proof in Lean~4, from the
+finite matrices to the infinite-volume bound including the endpoint,
+uses only Lean's three standard axioms.
 
 \section{The first zero of the energy density}
 Consider the chain of Miura, Shimomura and Totsuka~\cite{mst}. On $L\geq3$
@@ -479,8 +480,9 @@ lake build\\
 lake env lean checks/Audit.lean\\
 python3 -B checks/kitaev/make\_lean.py -{}-check
 \end{quote}
-The audit reports only \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. The final command checks the principal minors and
+The audit confirms that only Lean's three standard axioms enter the proof.
+These are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The final command checks the principal minors and
 regenerates the two Lean data modules in memory for bytewise comparison.
 The Lean build checks the integer tests by kernel reduction and requires
 neither Python nor a numerical solver.
