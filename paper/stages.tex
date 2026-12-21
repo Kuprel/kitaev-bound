@@ -1,7 +1,7 @@
 \partline
 \section{How the gap changes along the path}\label{app:stages}
 
-We now prove the upper bound in Theorem~1. The aim is to continue
+We now complete the proof of the upper bound in Theorem~1. The aim is to continue
 from $s=0$ to $s>1/624$, where $\alpha=1/[2(1+s)]<0.4992$.
 Fix $N\ge2^{30}$. We keep the projections $P_p,P_q$ and $P=P_p+P_q$
 of Section~\ref{sec:vacua} fixed in a moving frame. We write
@@ -16,30 +16,30 @@ more separation. We narrow it in successive steps as the lower bound on
 the gap decreases. The transported frame at the end of each step is the
 initial frame for the next one.
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \small
 \renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
 \toprule
-Steps & $10^9s$ & Left endpoint $\alpha$ & Coefficient $k$ & Gap $>\delta$\\
+Steps & $10^9s$ & Certified from $\alpha$ & Coefficient $k$ & Gap $>\delta$\\
 \midrule
- 681 &  400250 & $2000000/4001601$ & 0.82092229 & 0.10160\\
-1055 &  600500 & $1000000/2001201$ & 0.72116541 & 0.08922\\
-1461 &  800750 & $2000000/4003203$ & 0.61438809 & 0.07598\\
-1912 & 1001250 & $400000/800801$ & 0.49946398 & 0.06174\\
-2429 & 1201500 & $1000000/2002403$ & 0.37449245 & 0.04627\\
-3066 & 1402050 & $10000000/20028041$ & 0.23374651 & 0.02887\\
-3477 & 1502350 & $10000000/20030047$ & 0.15281471 & 0.01887\\
-3505 & 1508350 & $10000000/20030167$ & 0.14759240 & 0.01822\\
-4073 & 1602600 & $2500000/5008013$ & 0.05315818 & 0.00656\\
+ 681 &  400250 & $0.4998$ & 0.82092229 & 0.10160\\
+1055 &  600500 & $0.4997$ & 0.72116541 & 0.08922\\
+1461 &  800750 & $0.4996$ & 0.61438809 & 0.07598\\
+1912 & 1001250 & $0.4995$ & 0.49946398 & 0.06174\\
+2429 & 1201500 & $0.4994$ & 0.37449245 & 0.04627\\
+3066 & 1402050 & $0.4993$ & 0.23374651 & 0.02887\\
+3477 & 1502350 & $0.49925$ & 0.15281471 & 0.01887\\
+3505 & 1508350 & $0.499247$ & 0.14759240 & 0.01822\\
+4073 & 1602600 & $0.4992$ & 0.05315818 & 0.00656\\
 \bottomrule
 \end{tabular*}
-\captionof{table}{Each row proves zero density on the closed interval
-from its left endpoint to $1/2$. Throughout the interval the energy
+\captionof{table}{Each row proves zero density from the displayed decimal to $1/2$.
+The exact endpoint $1/[2(1+s)]$ from column two lies strictly below that decimal. Throughout the interval the energy
 satisfies \eqref{eq:rate}, the ground space has dimension two and
 $\Delta_N>\delta$. The last column gives rigorous lower bounds in the physical
 normalization.}\label{tab:staged}
-\end{center}
+\end{minipage}\end{center}
 
 \subsection{What each step must preserve}
 For a unitary $U$ commuting with translation and parity write
@@ -51,11 +51,10 @@ $F_s=U^\dagger K_s U$. At the end of a step we require
 At $s=0$ take $U=\one$, $c=0$, $k=1$. The reference estimate below
 gives $K_0\ge0.123874(\one-P)$. Since $k$ can only decrease, the
 last column follows by checking $\delta<(2\alpha)^2\,0.123874\,k$
-at the left endpoint. The proof of each step applies to every partial
+at the exact left endpoint. The proof of each step applies to every partial
 step as well. This is why the rows bound entire intervals.
 
-The final endpoint is $2500000/5008013$. It lies below $0.4992$ by
-$56/3130008125$. Thus the last row proves the strict inequality for $p$.
+As shown in Section~\ref{sec:upper}, $624s_f>1$ in the last row, so $p<0.4992$.
 Here $\eps=1/1250$ is the width of the rounded interval
 $[1/2-\eps,1/2]$. The earlier rows retain stronger gap estimates on
 shorter intervals. For example, the seventh row gives
@@ -136,7 +135,7 @@ in increasing order of $j$, with $b_j$ before $z_j$. Each column in a
 group below gives one term $cM_{u,v}$. The first group sums to $w$ and
 the other two together sum to $\widetilde w$.
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \renewcommand{\arraystretch}{1.18}
 \begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
 \toprule
@@ -155,7 +154,7 @@ $\widetilde w$ & $u$ & $6$ & $5$ & $6$ & $10$ & $9$ & $15$ & $15$ & $9$\\
  & $c$ & $-1$ & $2$ & $3$ & $3$ & $-2$ & $-2$ & $2$ & $3$\\
 \bottomrule
 \end{tabular*}
-\end{center}
+\end{minipage}\end{center}
 
 The Majorana relations give $w^\dagger=-w$ and
 $\widetilde w^\dagger=-\widetilde w$. Both operators are even.
@@ -469,7 +468,7 @@ one-sided term grows by $\exp(\Lambda(a)/2)$, while a second term
 controlling the opposite end grows by $\exp(2\Lambda(a))$.
 The bounds \code{Step.dev\_local} use the following three choices.
 The support radius of $w$ is at most $r-65$.
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
@@ -480,7 +479,7 @@ $R+\lceil1170a\rceil$ & 70 & 0.001504 & 0.002132\\
 $R+\lceil2925a\rceil$ & 980 & 0.000233 & 0.000817\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{minipage}\end{center}
 Each row satisfies $\lambda(5.1\xi^2+4\cdot10^{-8})\le(1521/4000)\chi$.
 The factor $1521/4000$ comes from the lower bound on $\kappa$.
 
@@ -591,10 +590,10 @@ each of the nine successive lists against its own stated endpoint.
 After 4,073 steps, $s=1602600/10^9$ and $k=0.05315818$.
 Table~\ref{tab:staged} and \eqref{eq:normal} give $\Delta_N>0.00656$
 and $0\le E_N\le2^{-49}/N^2$ for $N\ge2^{30}$ throughout
-$[2500000/5008013,1/2]$. Division by $N$ gives zero density, including
+$[\alpha(s_f),1/2]$. Division by $N$ gives zero density, including
 at the left endpoint. Consequently
 \[
- p\le\frac{2500000}{5008013}<0.4992 .
+ p\le \alpha(s_f)<0.4992 .
 \]
 Compactness as in Appendix~\ref{app:exponential} gives the uniform
 gap for $N\ge3$. Together with Section~\ref{sec:certificates} this

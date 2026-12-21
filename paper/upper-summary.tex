@@ -1,0 +1,131 @@
+\section{Why the gap and the energy must be controlled together}\label{sec:upper}
+A gap above two states still allows both energies to rise together.
+We control both quantities by following the two states at $\alpha=1/2$.
+Write $N$ for the ring size and use the parameter
+\[
+  s=\frac{1-2\alpha}{2\alpha},\qquad
+  \alpha(s)=\frac{1}{2(1+s)},\qquad
+  H_N(\alpha(s))=(2\alpha(s))^2 K_s .
+\]
+For $N\ge2^{30}$ let $P=P_p+P_q$ project onto the two zero-energy
+states of $K_0$, one in each parity sector. In a moving basis defined by a
+unitary $U_s$, put $F_s=U_s^\dagger K_s U_s$. We maintain
+\begin{equation}\label{eq:maininvariant}
+ F_s P=c_s P,\qquad 0\le c_s\le 2^{-49}/N^2,\qquad
+ F_s-c_s\one\ge k_s K_0,\quad k_s>0 .
+\end{equation}
+At $s=0$ take $U_0=\one$, $c_0=0$ and $k_0=1$. The seven-bond
+estimate of Appendix~\ref{app:frame} gives
+$K_0\ge 0.123874(\one-P)$. Thus the first two conditions bound the
+energy on the doublet, while the last keeps every other state above it.
+
+\subsection{The energy of the doublet}
+The unitary $U_s$ commutes with translations and parity. While the
+doublet remains separated, the transformed supercharge
+$O_s=U_s^\dagger\mathcal R_s U_s$ of \eqref{eq:normal} preserves it.
+Parity forces its diagonal entries there to vanish. Because $O_s$ is
+self-adjoint and $O_s^2=2F_s$, its action on the doublet gives
+\[
+ P O_s P=\begin{pmatrix}0&z_s\\\overline{z_s}&0\end{pmatrix},
+ \qquad c_s=\tfrac12|z_s|^2 .
+\]
+This reduces the energy estimate to one matrix element. A local term
+in $O_s$ cannot efficiently connect the two vacua. On a distant block
+the site and bond tests defining them have overlap exponentially small
+in the block length. Approximating the transported term by an operator
+supported away from that block costs a second, controlled error.
+Summing over the $N$ translates gives $|z_s|\le 2^{-24}/N$
+(Appendix~\ref{app:increment}), which proves the bound on $c_s$.
+
+\subsection{The separation from all other states}
+A frequency filter suppresses matrix elements between the doublet
+and its complement. The narrower the gap, the longer the time over
+which the filter must average and the farther a local term can spread.
+We choose the cutoff anew at each step and carry the estimates for
+this spread forward.
+
+For a step of length $h$ from $b$, let $d$ be the multiplier in the
+local energy estimate. For $0\le t\le h$, the error is
+a sum of translates of a quasi-local operator $y_t$. The sum annihilates
+the doublet, and all translates have the same expectation in each
+vacuum. Thus both diagonal entries of $y_t$ on the doublet vanish.
+Parity forbids mixing, and the filter eliminates the matrix elements
+to the complement. Hence $y_tP=0$, which
+allows a bound relative to $K_0$ that is independent of ring size.
+In the notation of Appendix~\ref{app:increment}, this gives
+\[
+ (1+dt)(F_{b+t}-c_{b+t}\one)
+ \ \ge\ (k_b-\mathcal E_h)K_0,\qquad
+ \mathcal E_h=(33.370R+2714+12280a)C_h .
+\]
+Here $a$ controls the filter, $R$ is a spatial radius, and $C_h$ bounds
+the error of a single term. Any positive $k'\le k_b$ satisfying
+$(1+dh)k'+\mathcal E_h\le k_b$ works for the entire step. A strict
+margin in the spectral separation lets the argument continue to the
+right endpoint (Appendix~\ref{app:stepclose}).
+
+\subsection{The strict upper bound}
+The certificate in Appendix~\ref{app:certificate} verifies 4,073 such
+steps, ending at $s_f=0.0016026$ with $k_f=0.05315818$. The estimates
+hold at every intermediate time, and we choose the retained
+coefficients to be nonincreasing. Hence \eqref{eq:maininvariant} holds with $k_s\ge k_f$ for
+$0\le s\le s_f$. The two final comparisons are
+\[
+ 624\,s_f=1.0000224>1,\qquad
+ \frac{0.123874\,k_f}{(1+s_f)^2}>0.00656 .
+\]
+The first gives $\alpha(s_f)<\alpha(1/624)=0.4992$. The second bounds
+the gap after restoring the physical units of $H_N$. Dividing the
+energy estimate by $N$ gives $e=0$ through the entire closed interval
+$[\alpha(s_f),1/2]$, including its left endpoint. In particular
+$p\le\alpha(s_f)<0.4992$.
+
+For every smaller ring with $N\ge3$, the ground space has dimension
+two throughout the interval (Theorem~7). The third eigenvalue, counted
+with multiplicity, therefore exceeds the first by a continuous positive
+function. Compactness and the finite number of remaining sizes give a
+single positive lower bound for all $N\ge3$. Together with the estimates in the appendices,
+this proves Theorem~1.
+
+\section{What remains between the bounds}\label{sec:outlook}
+For any fixed $0<\alpha<1/2$ with $e(\alpha)>0$, Theorem~8 gives
+\[
+ 0<\Delta_N(\alpha)<\frac{8\pi}{N\sqrt{e(\alpha)}}
+ \qquad (N\ge4,\; N e(\alpha)\ge2).
+\]
+A positive lower bound on the gap as $N\to\infty$ at each fixed
+$\alpha\in(p,1/2]$ would therefore imply that the zero set is
+$[p,1/2]$. This argument allows the gap to decrease as $\alpha$
+approaches $p$. Extending the gap proof to those couplings is open,
+as is the quantitative target $p<0.47$ in
+\href{https://openquantumproblems.com/p/B28}{Open Quantum Problems B28}.
+
+\lead{A second chain}For the Majorana chain of Sannomiya and
+Katsura~\cite{sk}, with $H=Q^2$, comparison with the charge square
+at $g=4/\pi$ gives $e_{\rm M}(1.5)\ge(1.5-4/\pi)^2>0.0514$.
+Local witnesses extend the proof of breaking to $|g|\ge1.225$
+(Appendices~\ref{app:sk}--\ref{app:majorana-check}).
+
+\lead{Verification}The Lean 4 statement
+\href{\repo/blob/v1.4.1/checks/spin/lean/Bound46010.lean}{\code{Theory.KitaevSpin46010.paper}}
+combines the strict bounds with the thermodynamic limit, uniform gap
+and finite-size estimates. The audit reports only propositional
+extensionality, choice and quotient soundness. Appendix~\ref{sec:verification}
+explains how to repeat the checks. The extra digits of the lower bound in
+Theorem~5 and the Majorana result use separate integer checks.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+\multicolumn{4}{@{}l}{\sffamily\bfseries\color{ink}Guide to the appendices}\\[1pt]
+\midrule
+\ref{app:reference}--\ref{app:short} & Reference gap and transport &
+\ref{app:pairing}--\ref{app:exponential} & Doublet and gap closure\\
+\ref{app:wide}--\ref{app:close} & Fixed cutoff &
+\ref{app:stages}--\ref{app:certificate} & Proof up to $s_f$\\
+\ref{app:sk}--\ref{app:majorana-check} & Majorana chain &
+\ref{sec:verification} & Reproducing the checks\\
+\bottomrule
+\end{tabular*}
+\end{center}

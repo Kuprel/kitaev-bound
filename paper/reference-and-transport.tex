@@ -1,0 +1,975 @@
+\majorbreak
+\appendix
+\section{Reference vacua and the gap at one half}\label{app:reference}
+The proof of Section~\ref{sec:upper} needs a gap above two states at
+$s=0$, a bound on the spread of a transported operator and a way to
+compare errors with the reference energy. Appendices~\ref{app:reference}--\ref{app:short}
+establish these estimates first on a short interval.
+Appendices~\ref{app:wide}--\ref{app:close} improve the fixed cutoff.
+Appendices~\ref{app:stages}--\ref{app:certificate} give the variable
+cutoff used for the final bound.
+\subsection{Two vacua at the solvable point}\label{sec:vacua}
+
+Write $N$ for the ring size. Put $s=(1-2\alpha)/(2\alpha)$, so $\alpha=1/[2(1+s)]$ and $s=0$ at
+$\alpha=1/2$. We first give the argument for a short path with
+$\eps_0=10^{-6}$. We extend the path past $s=2\eps_0/(1-2\eps_0)$
+to $s_0=2\eps_0/(1-3\eps_0)$. Define site and bond projections
+\[
+ p_j=\tfrac12(\one-Z_j)=\tfrac12(\one+i b_j c_j),\qquad
+ q_j=\tfrac12(\one+J_j)=\tfrac12(\one-i b_{j+1}c_j).
+\]
+The $p_j$ commute with one another, and the same holds for the $q_j$.
+The reflection $2p_j-\one$ interchanges $q_i$ and $\one-q_i$ for
+$i=j-1,j$ and commutes with all other $q_i$. We write $\bar x=\one-x$
+for the complement of a projection.
+
+\lowerheading{Local form of the square}
+Reordering the strings in \eqref{eq:model} gives $Q_N=2\alpha \mathcal R_s$ and
+$H_N=(2\alpha)^2K_s$, where
+\begin{align}
+ \mathcal R_s&=\sum_j r_j(s),\qquad r_j(s)=(\bar p_j+s\one)b_{j+1}, \nonumber\\
+ K_s&=\tfrac12 \mathcal R_s^2=K_0+sV+\tfrac12 Ns^2\one, \label{eq:normal}\\
+ K_0&=\sum_j h_j,\qquad h_j=\bar p_j\bar q_{j+1},\qquad
+ V=\sum_j v_j,\qquad v_j=\bar p_j+\bar q_{j+1}-\tfrac12\one .\nonumber
+\end{align}
+In the square, disjoint odd terms anticommute. The diagonal terms and
+the two orders of each adjacent pair give \eqref{eq:normal}. Each $h_j$
+is a projection. Substituting $p_j,q_j$ gives~\eqref{eq:polynomial}.
+Translation $\tau_i$ shifts the indices of the strings $b_j,c_j$ cyclically.
+It preserves their relations and includes the parity sign at the seam.
+With $\cT(x)=\sum_{i=0}^{N-1}\tau_i(x)$, we have $K_0=\cT(h_0)$ and $V=\cT(v_0)$.
+
+\lowerheading{Parity and overlap}
+Write $p[a,n]=\prod_{j=0}^{n-1}p_{a+j}$ and similarly for $q$. The empty
+product is $\one$. Put $\vacp=p[0,N]$, $\vacq=q[0,N]$ and $P=\vacp+\vacq$.
+Both products have trace one. In fact, conjugating by $c_i$ flips exactly
+the $i$th test in either family. Each family therefore splits the $2^N$
+dimensional space into $2^N$ equal-dimensional joint eigenspaces.
+The periodic convention gives the sign
+\[
+ \Pi=\prod_j(2p_j-\one)=-\prod_j(2q_j-\one).
+\]
+The states have opposite parities, so $P$ is a rank-two projection. We
+have $K_0P=0$. Section~\ref{sec:ring} shows that these states exhaust the
+ground space for $N>512$.
+
+On an interval with $1\le n<N$, let $X=p[a,n+1]$ and $Y=q[a,n]$. Then
+\begin{equation}\label{eq:pinch}
+ XYX=2^{-n}X,\qquad
+ W_{a,n}=Y+\frac{(\one-Y)X(\one-Y)}{1-2^{-n}},\qquad
+ D_{a,n}=\one-W_{a,n}.
+\end{equation}
+To obtain the first identity, insert the last site test on both sides of
+the last bond. It commutes with earlier bonds, and
+$p_{i+1}q_i p_{i+1}=p_{i+1}/2$. Iteration proves the formula. Consequently
+$W_{a,n}$ projects onto the sum of the two local ranges and
+$\norm{XY}\le 2^{-n/2}$. Both global states lie in this sum.
+
+\subsection{An estimate from the first failed test}
+
+Let $H[a,m]=\sum_{i=0}^{m-1} h_{a+i}$ and add a single boundary term to
+form $A[a,n]=\bar q_a+H[a,n-1]$. We first prove
+\begin{equation}\label{eq:pinned}
+ A[a,n]\ \ge\ g\bigl(\one-q[a,n]\bigr),\qquad
+ g=\frac{23}{660},\quad 1\le n<N .
+\end{equation}
+Here and below all operator inequalities are in the positive semidefinite
+order. The estimate is uniform in the position and the length of the interval.
+
+\lowerheading{A weighted square}
+Suppose $U=2p-\one$ interchanges two projections $x,y$ under conjugation.
+For any $t>0$, expand $(tx-Uy)^\dagger(tx-Uy)\ge0$ to obtain
+\[
+ (\one-p)(x+y)\ \ge\
+ \frac{1-t}{2}x-\frac{t^{-1}-1}{2}y .
+\]
+Take $U=2p_{a+j+1}-\one$. It flips the two commuting tests
+$u=q_{a+j}$ and $v=q_{a+j+1}$. Use $t=42/55$ for the pair $uv,\bar u\bar v$
+and $t=6/7$ for $u\bar v,\bar u v$. Adding gives
+\[
+ \bar p_{a+j+1}\ \ge\
+ \tfrac{13}{110}uv+\tfrac1{14}u\bar v
+ -\tfrac1{12}\bar u-\tfrac1{14}\bar u\bar v .
+\]
+Multiply by the commuting projections $q[a,j]$ and $\bar q_{a+j+2}$.
+Dropping $\bar q_{a+j+2}$ from the negative terms weakens the bound. With
+\[
+ F_j=q[a,j]\bar q_{a+j},\qquad
+ B_j=\tfrac1{12}F_j+\tfrac1{14}F_j\bar q_{a+j+1}
+\]
+we obtain, for $j+2<N$,
+\[
+ h_{a+j+1}\ \ge\
+ \tfrac{13}{110}F_{j+2}+\tfrac1{14}F_{j+1}\bar q_{a+j+2}-B_j .
+\]
+The first bond uses only the pair $q_a,\bar q_a$ and gives
+$h_a\ge(13/110)F_1-(13/84)F_0$. The projections $F_j$ are orthogonal
+and sum to $\one-q[a,n]$ for $0\le j<n$. Since $13/110=g+1/12$,
+induction starting at $n=2$ gives
+\[
+ A[a,n]\ \ge\ g(\one-q[a,n])+\tfrac1{12}F_{n-1}+B_{n-2}.
+\]
+The first bond starts the induction because $1-13/84\ge g+13/84$.
+The last term cancels the negative contribution at the next step.
+For $n=1$, $A[a,1]=F_0$ gives~\eqref{eq:pinned} directly.
+
+\lowerheading{Removing the boundary term}
+For $k\ge0$, $n\ge1$ and $k+n<N$, we have
+\begin{equation}\label{eq:zone}
+ (\one-p[a,k])(\one-q[a+k,n])\ \le\ 29\,H[a,k+n-1].
+\end{equation}
+Split at the first failed site test in the prefix. On that branch the term
+$h_i$ at the failure becomes $\bar q_{i+1}$, which starts the pinned
+estimate on the suffix. On the passing branch continue one site to the right.
+At each split the tested projection commutes with the remaining terms.
+Adding the two compressions costs no factor of $k$, and $1/g\le29$.
+
+\subsection{A spectral gap on the ring}\label{sec:ring}
+
+For $N>512$, cut the ring into arcs of lengths $k=\lfloor N/2\rfloor$ and
+$\ell=N-k$. Retain all site tests and only the internal bond tests. Write
+\[
+ X=p[0,k],\quad Y=p[k,\ell],\qquad
+ A=q[0,k-1],\quad B=q[k,\ell-1].
+\]
+Every operator in $\{X,A\}$ commutes with every operator in $\{Y,B\}$.
+By \eqref{eq:pinch}, $\norm{XA},\norm{YB}\le2^{-11}$, using just 22 internal
+bonds of each arc. For projections $x,y$, the square of $x+y$ gives
+$\norm{x+y}\le1+2\norm{xy}$. Thus the two commuting operators
+$(1+\delta)\one-X-A$ and $(1+\delta)\one-Y-B$ are positive for
+$\delta=2^{-10}$. Expanding their product yields
+\begin{equation}\label{eq:arcs}
+ \bar X\bar B+\bar Y\bar A\ \ge\ \tfrac{997}{1000}\one-XY-AB .
+\end{equation}
+Each term on the left is covered by \eqref{eq:zone} in the corresponding
+orientation. Its translation sum is at most $29N K_0$.
+
+\lowerheading{Averaging the two missing bonds}
+We have $XY=\vacp$. To bound $AB-\vacq$, add back the two omitted tests
+one at a time. The cost is at most the sum of the corresponding first
+failures $F_{k-1}$ and $F_{\ell-1}$, based at $0$ and $k$ respectively.
+For either base, $\cT(F_j)$ decreases with $j$, since after aligning the
+failed bond a longer prefix adds commuting tests. Consequently
+\[
+ (j+1)\cT(F_j)\le \cT(\one-q[a,j+1])\le N\one ,
+ \qquad \cT(AB)\le N\vacq+6\one .
+\]
+Here $N/k+N/\ell\le 6$ since each arc contains at least $N/3$ sites.
+Summing \eqref{eq:arcs} over the cuts gives
+$58N K_0\ge (0.997 N-6)\one-NP$.
+Compress to $\one-P$ and use $K_0P=0$ to conclude
+\begin{equation}\label{eq:ring}
+ \boxed{\displaystyle K_0\ge\frac1{60}(\one-P)\qquad(N>512).}
+\end{equation}
+The number $1/60$ bounds the excitation energy at $s=0$. The extent of
+the interval in $\alpha$ will also depend on the perturbation estimates.
+
+\lowerheading{Why the gap alone does not give the interval}
+The norm bound $\norm{V}\le 3N/2$ in \eqref{eq:normal} grows with the
+circumference. A comparison by the operator norm alone would therefore
+give a shrinking interval. We will instead transport the low-energy space
+and estimate the change in the Hamiltonian relative to $K_0$.
+The gap in~\eqref{eq:ring} suffices for the comparison of local operators.
+For the evolution itself we first sharpen the gap on larger rings.
+
+\subsection{A stronger gap on long rings}\label{sec:strong}
+
+A single long arc can test for either of the two vacua. Let
+$N\ge65\,536$, $n=N-193$, and define
+\[
+ T_0=p[-64,64],\quad X=p[64,n],\quad Y=q[64,n],
+ \quad L=q[n+64,64],\quad R=p[0,64].
+\]
+We show that
+\begin{equation}\label{eq:strong}
+ \boxed{\displaystyle K_0\ge\frac1{30}(\one-P)\qquad(N\ge65\,536).}
+\end{equation}
+
+\lowerheading{Using the same arc twice}
+Put $H'=29H[0,n+127]$. By \eqref{eq:zone} and positivity of the omitted
+terms, $\bar X\bar L\le H'$ and $\bar R\bar Y\le H'$. The projection $T_0$
+commutes with $H'$ and with all four tests. Multiply the first inequality
+by $T_0$ and the second by $\bar T_0$. For instance,
+$T_0\le X+T_0 L+T_0 H'$ follows by expanding the first product. Thus
+\begin{equation}\label{eq:branch}
+ \one\le X+Y+T_0 L+\bar T_0 R+H'.
+\end{equation}
+The two contributions from $H'$ have complementary projections, so they
+sum to a single copy of $H'$.
+
+\lowerheading{Controlling the two ends}
+Take $B=p[n+64,65]$, $D=q[n+129,63]$ and $E=q[0,63]$. Each of
+$\norm{LB},\norm{T_0D},\norm{RE}$ is at most $2^{-11}$ by
+\eqref{eq:pinch}. Here $n+129$ and $-64$ coincide on the ring.
+The projection estimate used in \eqref{eq:arcs} gives, with $\delta=2^{-10}$,
+\begin{align*}
+ T_0L &\le T_0\bar B+\delta\one
+       \le\bar B\bar D+2\delta\one
+       \le29H[n+64,127]+2\delta\one,\\
+ \bar T_0R &\le\bar T_0\bar E+\delta\one
+       \le29H[-64,126]+\delta\one .
+\end{align*}
+Each multiplication here uses a projection commuting with both sides.
+The last steps use \eqref{eq:zone}.
+
+\lowerheading{Averaging the arc}
+For $X$ and $Y$, add the 193 missing tests one at a time. Each failure
+costs at most $3\one$ after summing translates, by the first-failure
+estimate of Section~\ref{sec:ring}. Consequently
+$\cT(X+Y)\le NP+1158\one$. Summing \eqref{eq:branch} gives
+\[
+ \bigl((1021/1024)N-1158\bigr)\one-NP
+ \ \le\ 29(N+187) K_0 .
+\]
+Indeed $n+127+127+126=N+187$. Compressing to $\one-P$ now gives
+\eqref{eq:strong}, since $30((1021/1024)N-1158)\ge29(N+187)$.
+
+\section{Local defects and the reference energy}\label{app:defects}
+\subsection{Comparing a local defect with the energy}
+
+For any $w\ge1$ with $w+256<N$ we will prove
+\begin{equation}\label{eq:cost}
+ \cT(D_{0,w})\ \le\ 58(w+255)K_0+\cT(d_w),
+ \quad \norm{d_w}\le2^{-54},\quad \cT(d_w)P=0 .
+\end{equation}
+Here $d_w$ is self-adjoint. The last identity is essential. Replacing $d_w$
+by a scalar norm bound alone would introduce an error proportional to $N$.
+
+\lowerheading{Two endpoint projections}
+Extend the interval by 128 bonds at each end and set
+\[
+ L=p[0,128],\quad Z=p[0,w+129],\quad R=p[w+129,128],
+ \qquad H'=H[0,w+255].
+\]
+The left test $L$ commutes with $D_{128,w}$. On its range, bound the defect
+by $\one-p[128,w+1]$. On its complement, use $\one-q[128,w]$ and apply
+\eqref{eq:zone}. This gives
+\[
+ D_{128,w}\le L-Z+29H'.
+\]
+On the right put $B=q[w+129,127]$. Equation~\eqref{eq:pinch} gives
+$\norm{RB}\le2^{-60}$ and hence $R\le \bar B+2^{-59}\one$.
+Since $Z$ commutes with both $R$ and $B$, split into its two ranges.
+The part $ZR$ is at most $Z$ and $\bar Z\bar B\le29H'$ by
+\eqref{eq:zone}. Combining the two bounds gives
+\begin{equation}\label{eq:uncomp}
+ D_{128,w}\le C+58H'+2^{-59}\one,\qquad C=L-R .
+\end{equation}
+We have $\cT(C)=0$ because $R$ is a translate of $L$.
+
+\lowerheading{Compressing before summation}
+Put $D=D_{0,w+256}$, so $D_{128,w}\le D$ and $H'D=DH'=H'$.
+Indeed, the two longer local ranges are contained in the corresponding
+shorter ones, and every term of $H'$ kills both longer ranges. Compress
+\eqref{eq:uncomp} by $D$. Define
+\[
+ d_w=2^{-59}D-(C-DCD).
+\]
+Summing translates now yields the first part of \eqref{eq:cost}.
+The terms with $D$ on the right kill $P$, and the remaining term $-C$
+sums to zero. Thus $\cT(d_w)P=0$.
+
+For the norm estimate, $C$ kills $p[0,w+257]$. Each endpoint has overlap at
+most $2^{-60}$ with $q[0,w+256]$, using 120 internal bonds in
+\eqref{eq:pinch}. The formula for $W=\one-D$ gives
+$\norm{CW}\le5\cdot2^{-59}$. Since $C-DCD=WC+DCW$,
+we have $\norm{C-DCD}\le2^{-55}$ and $\norm{d_w}\le2^{-54}$ as claimed.
+
+\subsection{A relative bound independent of ring size}\label{sec:relative}
+
+Say $x$ is local on an interval if it commutes with $p_i,q_i,c_i$ for
+all indices outside that interval. This convention allows us to treat both
+types of tests in the same way. All intervals of indices are read modulo $N$.
+
+\lead{Lemma}Let $N>512$, $r\ge1024$ be integers and $b\ge0$.
+Suppose $y=y^\dagger$, $\norm y\le b$ and $\cT(y)P=0$.
+For every integer $m\ge r$ suppose there is a self-adjoint $x_m$ local
+on $[-m,m)$ with
+\[
+ \norm{x_m-y}\le \eta_m=\frac{b r^7}{2^{16}m^8}.
+ \qquad\text{Then}\qquad
+ \boxed{\cT(y)\le 3500\,r b\, K_0.}
+\]
+If $N\le16r+256$, the sum vanishes on $P$ and has norm at most $Nb$.
+Equation~\eqref{eq:ring} gives the claim directly. For larger rings
+we reduce the problem to radius $16r$ and norm bound $b/128$.
+
+\lowerheading{Moving a first failure to a fixed site}
+Write $x=x_r$, $a=-r$, $n=2r$. Use either family $e=p,q$, with full
+product $P_e$. Set $M_j=e[a,j]\bar e_{a+j}$ and define
+\begin{align*}
+ A_e&=\sum_{j=0}^{n-1}\sum_{k=0}^{j-1}\tau_{-k-1}(M_jx)\\
+    &=\sum_{k=0}^{n-1}\tau_{-k-1}\bigl((e[a,k+1]-e[a,n])x\bigr).
+\end{align*}
+The second line shows $\norm{A_e}\le2r\norm{x}$. In the first line,
+$A_e-\tau_1(A_e)$ telescopes. Multiplying on the right by $P_e$ gives
+\begin{equation}\label{eq:anchor}
+ [x+A_e-\tau_1(A_e)]P_e
+ =P_e xP_e+ e[a-n,n]\bar e_a\,\cT(x)P_e .
+\end{equation}
+In fact the surviving terms $\tau_{-j}(M_jx)P_e$ all have their first
+failure at $a$. The tests preceding $a$ outside the shifted interval pass
+on $P_e$, and the translates whose intervals miss $a$ are killed by
+$\bar e_a$. This gives the second term in \eqref{eq:anchor}.
+
+Since $P_e$ has rank one and is translation invariant,
+$NP_eyP_e=P_e\cT(y)P_e=0$. The right side of \eqref{eq:anchor} has norm
+at most $(1+16r)\eta_r$. To see this, replace $x$ there by $x-y$. A term
+local on $m$ sites contributes at most $m$ times its norm to
+$\bar e_a\cT(\,\cdot\,)P_e$. Apply this to $x_r-x_{2r}$ on $4r$ sites and
+iterate. At each doubling the approximation error decreases by $2^8$.
+When $N\le16m$, use the direct bound $N\eta_m$ for the remaining error.
+The resulting sum for the second term is at most $16r\eta_r$.
+
+\subsection{Treating both ground states at once}
+
+The correction in \eqref{eq:anchor} concerns one family at a time. To
+combine them, put $J_e=e[2r,r]$ and use
+\[
+ B=\sum_{e=p,q}J_e(A_e+A_e^\dagger)J_e,\qquad
+ L=\frac1{8r}\sum_{j=-4r}^{4r-1}\tau_j\bigl(x+B-\tau_1(B)\bigr).
+\]
+Each $J_e$ commutes with $A_e$ and fixes $P_e$.
+Also $A_e^\dagger P_e=0$, since each first failure kills the vacuum on
+the left of $A_e$. Thus the $e$ summand acts as $A_e$ on $P_e$.
+For the other family $f$, the disjoint block gives
+$\norm{J_f P_e}\le2^{-\lfloor r/4\rfloor}$ by \eqref{eq:pinch}.
+
+We have $\cT(L)=\cT(x)$ and $L$ is local on $[-8r,8r)$.
+The average cancels all but two translates of $B$. Hence
+$\norm{L}\le\norm{x}+2\norm{B}/(8r)\le3\norm{x}$.
+Using \eqref{eq:anchor} and $\norm x\le1.01b$ gives, for each family,
+\[
+ \norm{LP_e}\le (1+16r)\eta_r+
+ 16r^2\norm{x}\,2^{-\lfloor r/4\rfloor}\le b/2048 .
+\]
+
+\lowerheading{Removing a local contribution}
+Set $D=D_{-8r,16r}$ and $X=DLD$. For a local operator, the norm of its
+product with the local tests of either family is bounded by the norm of
+its product with the corresponding full vacuum. Indeed each omitted test
+and its flip $c_i$ commute with the operator, and $c_i$ leaves the other
+tests unchanged. The two compressions of $L^\dagger L$ for that test
+therefore have equal norms. Adding all omitted tests proves the assertion.
+Using \eqref{eq:pinch} for $\one-D$ and the preceding estimate gives
+\[
+ \norm{L-X}\le 10b/2048,\qquad X\le 3.1 b D,\qquad XP=0 .
+\]
+By \eqref{eq:cost}, with $z=3.1 b\,\tau_{-8r}(d_{16r})$,
+\[
+ \cT(X)\le\cT(z)+3000rb K_0,\quad
+ \norm z\le b/2^{16},\quad\cT(z)P=0 .
+\]
+Here $3.1\cdot58(16r+255)\le3000r$ for $r\ge1024$.
+
+\lowerheading{Iteration}
+Take $y'=y-x+L-X+z$. Then $\norm{y'}\le b/128$ and
+$\cT(y')P=0$. All the added terms are local on $[-16r,16r)$,
+so replacing $y$ by $x_m$ gives approximations at the new scale,
+since $(b/128)(16r)^7\ge br^7$. Also
+$\cT(y)\le\cT(y')+3000rbK_0$. The recursion ends at the small-ring
+case of Section~\ref{sec:relative}. The inequality
+$3000+3500\cdot16/128\le3500$ completes the proof of the lemma.
+
+\subsection{A sharper estimate for a single summand}\label{sec:site}
+
+If the operator $y$ itself kills the two vacua, we can skip the first-failure
+correction for $y$. The preceding lemma is still needed to control the small
+defect $d_w$ in~\eqref{eq:cost}. This distinction will matter in the moving frame.
+
+\lead{Lemma}Let $N>512$, $r\ge65536$ be integers and $b\ge0$. Suppose
+$y=y^\dagger$, $y\le b\one$ and $yP=0$. For every integer $m\ge r$
+suppose there is a self-adjoint $x_m$ local on $[-m,m)$ satisfying
+\[
+ \norm{x_m-y}\le \frac{b}{512}\left(\frac{r}{m}\right)^8 .
+ \qquad\text{Then}\qquad
+ \boxed{\cT(y)\le128\,rb\,K_0.}
+\]
+If $N\le2r+256$, translation invariance of $P$ gives $\cT(y)P=0$,
+and $\cT(y)\le Nb(\one-P)$ by compression. By~\eqref{eq:ring}, $60Nb$ works as
+coefficient of $K_0$. This is at most $128rb$.
+
+\lowerheading{Cost of the shorter block}
+Otherwise set $D=D_{-r,2r}$. The error $d_{2r}$ is local on
+$[-1,2r+258)$ and hence on $[-4r,4r)$. Apply the lemma of
+Section~\ref{sec:relative} with radius $4r$, norm bound $2^{-54}$ and
+the constant approximants $d_{2r}$ at all scales. By~\eqref{eq:cost},
+\[
+ \cT(D)\le\left(58(2r+255)+3500\cdot4r\cdot 2^{-54}\right)K_0
+ \le118\,r K_0 .
+\]
+
+\lowerheading{Projection and iteration}
+Write $x=x_r$ and $X=DxD$. We have $x\le1.01b\one$ and
+$\norm{xP_e}\le b/512$ for $e=p,q$. The local compression argument
+of the previous section gives $\norm{x(\one-D)}\le5b/512$, using now
+only the block supporting $x$. Thus
+\[
+ XP=0,\qquad \norm{y-X}\le11b/512\le b/32,\qquad
+ \cT(X)\le1.01b\,\cT(D)\le120rb K_0 .
+\]
+Here $X$ is local on $[-2r,2r)$. For $m\ge2r$ use $x_m-X$ to approximate
+$y-X$. The same error suffices since $(b/32)(2r)^8\ge br^8$.
+The recursion at radius $2r$ ends on every finite ring. The coefficients
+satisfy $120+128\cdot2/32\le128$, proving the lemma.
+
+The power $r^8$ in the hypothesis allows a fixed relative error at the
+initial radius. The earlier proof required an additional factor $1/r$ to
+control the sum of translated errors. The next sections show why each
+summand can be treated separately for this Hamiltonian.
+
+\section{Spectral transport and locality}\label{app:transport}
+\subsection{Transporting a spectral subspace}\label{sec:transport}
+
+We use a finite-ring version of spectral flow \cite{bmns,nsy}. We construct
+the evolution on a fixed parameter interval before proving that it transports
+the ground space. No gap away from $s=0$ is assumed in the theorem.
+
+\lowerheading{An exact frequency cutoff}
+Let $\operatorname{sinc} t=\sin(t)/t$ with value one at zero, and put
+\[
+ f(t)=\frac{\operatorname{sinc}^{20}t}
+ {\int_{\mathbb R}\operatorname{sinc}^{20}u\,du},\qquad
+ T=1024,\qquad \gamma=1/512 .
+\]
+The integral of $f(t)e^{i\omega t}$ vanishes for $|\omega|\ge20$.
+For the square of sinc, the cosine integral at frequency $2a$ is proportional
+to $|a+1|+|a-1|-2|a|$ by the double-angle formula and a change of scale.
+Multiplication by sinc averages the cosine over frequency shifts in
+$[-1,1]$. Induction gives the cutoff for the twentieth power. The sine
+integral vanishes by oddness. The denominator is at least $4/5$. Indeed, on $|t|\le3/4$,
+$\operatorname{sinc}t\ge1-t^2/6$ and
+$\operatorname{sinc}^{10}t\ge1-5t^2/3\ge0$. The integral of
+$(1-5t^2/3)^2$ over this interval exceeds $4/5$.
+
+\lowerheading{The moving frame}
+For self-adjoint $K$ set $\Phi^K_u(x)=e^{iuK}x e^{-iuK}$ and define
+\begin{align*}
+ \mathcal L_K(x)&=\int_{\mathbb R}f(t)\,\Phi^K_{Tt}(x)\,dt,\\
+ \mathcal G_K(x)&=\int_{\mathbb R}f(t)\int_0^{Tt}\Phi^K_u(x)\,du\,dt .
+\end{align*}
+Integrating the time derivative gives
+$x+i[K,\mathcal G_K(x)]=\mathcal L_K(x)$.
+Let $U_0=\one$ and solve $U'_s=iG_s U_s$ with $G_s=\mathcal G_{K_s}(V)$.
+The Picard series gives a unitary commuting with parity and invariant
+under translation. With $F_s=U_s^\dagger K_sU_s$,
+\begin{equation}\label{eq:moving}
+ F'_s=\mathcal L_{F_s}(U_s^\dagger V U_s)+sN\one .
+\end{equation}
+In a spectral basis, $\mathcal L_K$ removes all entries with energy
+difference at least $10\gamma$ in absolute value, including equality,
+since $10\gamma T=20$.
+
+\lowerheading{A smaller local generator}
+For $s\ge0$ there is a useful choice of summand for $G_s$. Put
+\[
+ W=v_0-2h_0,\qquad
+ g_s=(1+2s)^{-1}\mathcal G_{K_s}(W).
+\]
+Since $\bar p_0$ and $\bar q_1$ commute, $W+\one/2$ is the projection
+onto the subspace where exactly one of these tests passes.
+Hence $\norm W\le1/2$. Also $\cT(W)=(1+2s)V-2K_s+Ns^2\one$.
+The drive $\mathcal G_{K_s}$ kills any operator commuting with $K_s$ by
+oddness of the time integral. Thus $\cT(g_s)=G_s$.
+
+\subsection{Time estimates for the filter}\label{sec:time}
+
+The width of the interval depends on the spatial range of $g_s$. Short
+physical times matter most for this estimate. We bound the part of the
+time integral beyond each of two cutoffs, as well as its total length.
+
+\lowerheading{Three integrals}
+Write $(z)_+=\max(0,z)$ and
+$I_a=\frac12\int_{\mathbb R}f(t)(|t|-a)_+\,dt$ for $a\ge0$. We use
+\begin{equation}\label{eq:times}
+ I_0\le0.206,\qquad I_{1/2}\le0.031,\qquad I_1\le0.00091 .
+\end{equation}
+In particular, $\norm{g_s}\le T I_0$. The following computation gives
+rational certificates for these bounds.
+
+Set $c=29/200$, $u(t)=1-ct^2$. On $0\le t\le3/2$ we have
+$0\le\operatorname{sinc}t\le u(t)$, since
+$\sin t\le t-t^3/6+t^5/120$. The sine bound follows by integrating
+$\sin t\ge t-t^3/6$ to get an upper bound on cosine and integrating once
+more. For $t\ge a$ and $b>0$,
+\[
+ t-a\le (1-3a/(2b))t+\frac{a}{2b^3}t^3.
+\]
+The difference is $a(t-b)^2(t+2b)/(2b^3)$. Multiplication by $u(t)^{20}$
+now gives an integrable polynomial majorant on $[a,3/2]$.
+
+Let $P(t)=-u(t)^{21}/(42c)$ and
+$Q(t)=-\bigl(u(t)^{21}/42-u(t)^{22}/44\bigr)/c^2$.
+Their derivatives are $tu(t)^{20}$ and $t^3u(t)^{20}$. By symmetry,
+the normalization bound of Section~\ref{sec:transport} and
+$|\operatorname{sinc}t|\le1/t$ on the remaining half-line give
+\[
+ I_a\le\frac54\left(
+ \left[(1-3a/(2b))P(t)+\frac{a}{2b^3}Q(t)\right]_{a}^{3/2}
+ +\frac{(2/3)^{18}}{18}\right).
+\]
+Inserting $(a,b)=(0,1),(1/2,3/4),(1,9/8)$ yields \eqref{eq:times}.
+All decimals in the estimates are exact rationals.
+
+\lowerheading{A higher moment}
+For the most distant sites we also need
+\begin{equation}\label{eq:moments}
+ \int_{\mathbb R}f(t)\max(1,|t|)^{17}\,dt\le8.
+\end{equation}
+Use $|\operatorname{sinc}t|\max(1,|t|)\le1$ on seventeen factors
+and $|\operatorname{sinc}t|\le1$ on one more. The last two contribute
+at most $2/(1+t^2)$. Integrating gives at most $5\pi/2<8$.
+
+\subsection{Propagation in operator norm}\label{sec:propagate}
+
+Let $\mathcal A_m$ be the operators commuting with both $b_j,c_j$ at each
+site $j$ of cyclic distance greater than $m$ from the origin. Write
+$d_m(x)=\dist(x,\mathcal A_m)$ in operator norm. For a nondecreasing
+submultiplicative weight $w\ge1$, use
+\[
+ \norm{x}_w=\max\{\norm{x},\ \sup_{m\ge0}w(m+1)d_m(x)\}.
+\]
+The distances vanish for $m\ge N$. Each distance is a quotient norm and
+is 1-Lipschitz. An operator in $\mathcal A_{m-1}$ is local on $[-m,m)$
+in the sense of Section~\ref{sec:relative} for $m\ge1$.
+
+\lowerheading{A bound counting only terms that cross the boundary}
+Consider an even self-adjoint $y\in\mathcal A_n$ and the generator
+$\cT(y)$. For a fixed $m$, split its translates according to the distance
+$\rho$ of their centers. Those with $\rho+n\le m$ belong to
+$\mathcal A_m$. Those with $\rho>m+n$ commute with $\mathcal A_m$ by
+evenness and disjointness. Both groups generate conjugations that preserve
+$d_m$. The remaining centers satisfy $m-n<\rho\le m+n$, at most $4n$ sites.
+
+For one such center $j$, approximate $x$ by an element of
+$\mathcal A_{m-2n}$ if $m\ge2n$, and by zero otherwise. This approximant
+commutes with $\tau_j(y)$ in the first case. Submultiplicativity then gives
+\[
+ w(m+1)\norm{[\tau_j(y),x]}\le 2\norm y\,w(2n)\norm x_w .
+\]
+Compare a short step of the full evolution with the two conjugations
+above. Their first-order difference is the commutator with the remaining
+terms. The upper right derivative of each weighted distance is therefore
+at most $J\norm x_w$, where
+\begin{equation}\label{eq:ratewt}
+ J=8n\,w(2n)\norm y .
+\end{equation}
+Rates add for sums of generators. By the scalar differential inequality,
+a uniform rate $J$ bounds the growth of the weighted norm by $e^{J|t|}$.
+The bound also applies to the inverse evolution by reversing the path.
+
+\lowerheading{A translated observable}
+We will also need the cost of changing centers. For an integer
+$j$ of cyclic distance at most $l$, we have
+\begin{equation}\label{eq:translate}
+ \norm{\tau_j(x)}_w\le w(l)\norm x_w .
+\end{equation}
+For $m<l$, use the ordinary norm and $w(m+1)\le w(l)$. Otherwise translate
+an optimal approximant from $\mathcal A_{m-l}$ and use
+$w(m+1)\le w(m-l+1)w(l)$. Such approximants exist in finite dimension.
+They can be chosen self-adjoint for self-adjoint $x$ by averaging with
+the adjoint. For even $x$, averaging further with conjugation by $\Pi$
+preserves the estimate and gives an even approximant.
+
+\subsection{Propagation in physical time}\label{sec:physical}
+
+Fix $0\le s\le1/96$. We need a separate bound for $\Phi^{K_s}_u$.
+Write $\widehat Z_i=2p_i-\one=-Z_i$ and $\widehat X_i=2q_i-\one=J_i$. Then $K_s$ is the sum over $i$ of
+\begin{align*}
+ A_i&=(1/4+s/2+s^2/2)\one-(1/4+s/2)\widehat Z_i,\\
+ B_i&=-(1/4+s/2)\widehat X_i,\qquad C_i=\tfrac14 \widehat Z_i \widehat X_{i+1}.
+\end{align*}
+The terms involve strings indexed by one, two and three sites starting at $i$.
+For a proper arc $[a,b)$ let $K[a,b)$ retain only terms contained in it.
+All intervals here are read on an unwrapped copy of the ring.
+
+\lowerheading{A recursion at one end}
+Take $x\in\mathcal A_2$ with $\norm x\le D$. Hold the left endpoint fixed
+at $a\le-2$ and set $K_d=K[a,3+d)$, $x_d(u)=\Phi^{K_d}_u(x)$. Denote
+$\norm{x_d(u)-x_{d+k}(u)}$ by $\Delta_{d,k}(u)$ for $k=1,2$.
+As long as the two extra sites fit in the ring, we have for $d\ge2$
+\[
+ \norm{[K_{d+k}-K_d,x_d(u)]}
+ \le \tfrac{51}{50}\Delta_{d-1,1}(u)+\tfrac12\Delta_{d-2,2}(u).
+\]
+Indeed only $B_{b-1},C_{b-2},C_{b-1}$ can cross the cut at $b=3+d$.
+The first and last commute with $x_{d-1}$, the middle term with $x_{d-2}$.
+Use $\norm{B_i}\le13/50$, $\norm{C_i}\le1/4$ and the commutator norm
+bound. The left endpoint has the same estimate, with crossing terms
+$B_{a-1},C_{a-1},C_{a-2}$.
+
+The Duhamel formula bounds $\Delta_{d,k}(u)$ by the integral of the
+commutator norm along the time interval between zero and $u$. Put $v=41/10$.
+Starting with $\Delta_{0,k},\Delta_{1,k}\le2D$, induction gives
+\[
+ \Delta_{d,k}(u)\le 4D\,2^{-d}e^{v|u|},
+ \qquad 2(51/50)+4(1/2)\le v .
+\]
+
+\lowerheading{Joining the two ends}
+For $m\ge6$, take $d=m-6$. Restrict the evolution to
+$[-4-d,5+d)$, which lies inside radius $m$. If $N>2m+1$ there is space
+at the two ends. Each end lies $d+2$ sites beyond the original block,
+so the crossing terms there contribute at most
+$[2(51/50)+4(1/2)]D\,2^{-d}e^{v|u|}$. Adding the two bounds and
+integrating $2vD\,2^{-d}e^{v|u|}$ gives
+\begin{equation}\label{eq:light}
+ d_m(\Phi^{K_s}_u(x))\le256D\,2^{-(m+1)}e^{v|u|}.
+\end{equation}
+If $N\le2m+1$ the distance on the left is zero.
+
+\subsection{Three scales for the generator}\label{sec:scales}
+
+We first convert the exponential bound \eqref{eq:light} into a polynomial
+one. This gives estimates for all distances, and the short-time integrals
+in \eqref{eq:times} will sharpen the estimates at two particular radii.
+
+\lowerheading{The long-distance estimate}
+For $x\in\mathcal A_2$, $\norm x\le D$ and $a\ge\max(T,|u|)$,
+\begin{equation}\label{eq:physical}
+ d_m(\Phi^{K_s}_u(x))\le D\left(\frac{25a}{4(m+1)}\right)^{16}.
+\end{equation}
+With $k=m+1$, this follows from the ordinary norm when $k\le25a/4$.
+Otherwise $v|u|+k/32\le0.69k<k\log2$ and
+$(k/32)^{16}\le16!\,e^{k/32}$. Apply \eqref{eq:light}, using
+$256\cdot32^{16}\cdot16!\le1024^{16}$ and $25a/4\ge1024$.
+
+Set $\ell=10\,800$. Use $a=T\max(1,|t|)$ inside the filter and bound
+the integration length in the drive by $T|t|$. From \eqref{eq:moments}
+and $\norm W\le1/2$ we obtain
+\begin{equation}\label{eq:gtail}
+ d_m(g_s)\le \frac{T}{1000}
+   \left(\frac{\ell}{m+1}\right)^{16},
+ \qquad 4(6400/\ell)^{16}\le1/1000 .
+\end{equation}
+For $x\in\mathcal A_2$ of norm at most six the same calculation gives
+$d_m(\mathcal L_{K_s}(x))\le(1/10)(\ell/(m+1))^{16}$.
+
+\lowerheading{Two smaller radii}
+Take $a=1/2$ or $1$ and $m=6400a$. For $|u|\le Ta$,
+$v|u|\le0.69(m+1-24)$, so \eqref{eq:light} bounds
+$d_m(\Phi^{K_s}_u(W))$ by $1/20\,000$.
+In the integral from $0$ to $Tt$ use this bound up to time $Ta$ in
+absolute value, then use $\norm W\le1/2$. Since $d_m$ is a quotient
+norm, integration gives
+\[
+ d_m(g_s)\le T\left(\frac1{20\,000}\int_{\mathbb R}|t|f(t)\,dt+I_a\right).
+\]
+The three estimates in \eqref{eq:times} now give
+\begin{equation}\label{eq:core}
+ \norm{g_s}\le0.206T,\quad d_{3200}(g_s)\le0.032T,\quad
+ d_{6400}(g_s)\le0.001T .
+\end{equation}
+All estimates hold for $0\le s\le1/96$ uniformly in the circumference.
+
+\subsection{Propagation as the coupling changes}
+
+Use the weight
+\[
+ \lambda=52\ell=561\,600,\qquad w(k)=(1+k/\lambda)^{14}.
+\]
+Its submultiplicativity follows by expanding the product before taking
+the power. By the last estimate of Section~\ref{sec:scales} for the filter,
+\begin{equation}\label{eq:six}
+ x\in\mathcal A_2,\quad\norm x\le6
+ \quad\Longrightarrow\quad \norm{\mathcal L_{K_s}(x)}_w\le16.
+\end{equation}
+For $m+1\le\ell$, the ordinary norm bound gives $6(53/52)^{14}\le16$.
+Otherwise put $z=(m+1)/\ell\ge1$. The product of the distance and the weight
+is at most $0.1z^{-16}(53z/52)^{14}$.
+
+\lowerheading{A finite decomposition}
+Approximate $g_s$ by closest even self-adjoint operators at radii $3200$,
+$6400$, $\ell$, $2\ell$, $4\ell,\ldots$ as in Section~\ref{sec:propagate}.
+Start with the first approximant and add successive differences. On a fixed
+ring the approximation is exact once the radius reaches $N$. We use
+\eqref{eq:ratewt} on the sum of translates of each piece.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Piece & Radius $n$ & Norm divided by $T$ & Rate divided by $T$\\
+\midrule
+First approximant & $3200$ & $\le0.238$ & $\le7141$\\
+First difference & $6400$ & $\le0.033$ & $\le2317$\\
+Second difference & $10\,800$ & $\le0.002$ & $\le294$\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+The norm bounds follow from \eqref{eq:gtail} and \eqref{eq:core} by the
+triangle inequality. The rates use $8n\,w(2n)$ times these bounds.
+
+For a doubling from $k\ell$ to $2k\ell$, $k=1,2,4,\ldots$, the difference
+has norm at most $T/(500k^{16})$. Since $w(4k\ell)\le(14k/13)^{14}$,
+its rate is at most $1000T/k$. The three initial rates sum to at most
+$10\,000T$, and the remaining ones sum to at most $2000T$.
+
+\lowerheading{Uniform bound for the full path}
+For $G_s=\cT(g_s)$ we may therefore take $J=12\,000T$.
+Since $Js_0\le25$, Section~\ref{sec:propagate} gives, for $0\le s\le s_0$,
+\begin{equation}\label{eq:travel}
+ \norm{U_s^\dagger xU_s}_w\le M\norm{x}_w,\qquad M=3^{25}.
+\end{equation}
+Here $e^{25}\le3^{25}$. The same bound holds for conjugation in the
+other direction.
+
+\section{Continuation on a short interval}\label{app:short}
+\subsection{A local square with a small boundary error}\label{sec:local-square}
+
+We now exploit the square of the supercharge a second time. We want a
+summand of $K_t$ that is almost positive and remains localized enough
+after transport. Take $2\le L<N$. For $0\le i\le L$ put
+$a_i=(i+1)(L-i)$, so $a_L=0$. Let
+\[
+ A=\sum_{i=0}^{L-1}a_i^2,\qquad
+ B=\sum_{i=0}^{L-1}a_i a_{i+1}.
+\]
+Writing $l=L+1$ and summing powers gives
+\begin{equation}\label{eq:taper}
+ A=\frac{l(l^2-1)(l^2+1)}{30},\qquad
+ B=\frac{l(l^2-1)(l^2-4)}{30},\qquad \frac{A-B}{B}=\frac5{l^2-4}.
+\end{equation}
+In particular $0<B\le A\le2B$. Define the local operator
+\begin{equation}\label{eq:local-square}
+ D_L(t)=\frac1{2B}\left[
+ \left(\sum_{i=0}^{L-1}a_i r_i(t)\right)^2-(A-B)r_0(t)^2
+ \right].
+\end{equation}
+It is self-adjoint and even. We use the subscript $L$ to distinguish it
+from the projections $D_{a,n}$ in~\eqref{eq:pinch}.
+
+\lowerheading{Exact sum of translates}
+Write $d_i=r_i(t)^2$, $c_i'=r_i(t)r_{i+1}(t)+r_{i+1}(t)r_i(t)$.
+The anticommutator vanishes for nonadjacent summands. Since $L<N$, the
+two ends introduce no extra pair across the periodic seam. Thus
+\[
+ 2B D_L(t)=\sum_{i=0}^{L-1}\left(a_i^2d_i+a_i a_{i+1}c_i'\right)
+             -(A-B)d_0.
+\]
+Summing translates gives $B\cT(d_0+c_0')=2BK_t$. Positivity of the
+square in~\eqref{eq:local-square} and $\norm{d_0}\le2$ for $0\le t\le1/96$
+therefore give
+\begin{equation}\label{eq:weighted}
+ \cT(D_L(t))=K_t,\qquad D_L(t)\ge-\frac{5}{(L+1)^2-4}\one .
+\end{equation}
+
+\lowerheading{After filtering}
+Both $d_0$ and $c_0'$ belong to $\mathcal A_2$ and have norm at most six.
+The filter commutes with translation. Apply \eqref{eq:six} and
+\eqref{eq:translate} to the expansion above. Since the absolute
+coefficients in its numerator sum to $A+B+(A-B)=2A$,
+\begin{equation}\label{eq:filtered}
+ \norm{\mathcal L_{K_s}(D_L(t))}_w\le48 w(L)
+ \qquad(0\le s,t\le1/96).
+\end{equation}
+
+\subsection{Controlling the change in the Hamiltonian}\label{sec:rescale}
+
+A scalar factor in front of $F_s$ lets us use the lower bound
+\eqref{eq:weighted} on the derivative of the transported operator. Choose
+\[
+ L=393\,216,\quad d=65\,536,\qquad
+ \sigma(s)=1+ds,\quad x(s)=2s+1/d,\quad
+ \beta(s)=\frac{s}{2d}+\frac{s^2}{2}+\frac{ds^3}{6}.
+\]
+For $s\in[0,s_0]$ we have $0\le x(s)\le1/96$. We assume $N\ge2^{30}$
+for the rest of the argument.
+
+\lowerheading{An exact identity for the derivative}
+Use the quadratic dependence of $K_s$ in \eqref{eq:normal} to obtain
+\[
+ d\,K_{x(s)}=d\,K_s+\sigma(s)(V+sN\one)+N\beta'(s)\one,
+ \qquad \beta'(s)=\frac{\sigma(s)^2}{2d}.
+\]
+The filter $\mathcal L_{K_s}$ fixes every operator commuting with $K_s$,
+including $K_s$ and the identity. It also commutes with translations and
+transforms covariantly under conjugation. Define
+\[
+ \xi_s=d\,U_s^\dagger\mathcal L_{K_s}\bigl(D_L(x(s))\bigr)U_s,
+ \qquad z_s=\int_0^s \xi_t\,dt .
+\]
+Equations \eqref{eq:moving} and \eqref{eq:weighted} give
+$\cT(\xi_s)=\frac{d}{ds}(\sigma(s)F_s+N\beta(s)\one)$, so
+\begin{equation}\label{eq:change}
+ \cT(z_s)=\sigma(s)F_s+N\beta(s)\one-K_0 .
+\end{equation}
+
+\lowerheading{Two estimates on a single summand}
+The filter is an average of unitary conjugations with nonnegative weights
+and total mass one. It preserves operator inequalities and scalar multiples
+of the identity. By \eqref{eq:weighted}, integration gives
+\begin{equation}\label{eq:small}
+ z_s\ge-\frac{5ds}{(L+1)^2-4}\one .
+\end{equation}
+For the spatial tail use \eqref{eq:filtered} and \eqref{eq:travel}. With
+$C=48d\,w(L)M$, where $M=3^{25}$, we have
+\begin{equation}\label{eq:far}
+ \norm{\xi_s}_w\le C,\qquad d_m(z_s)\le \frac{Cs}{w(m+1)}.
+\end{equation}
+The large value of $C$ enters only the approximation error. The much
+smaller coefficient in \eqref{eq:small} will bound the contribution of
+the local operator to the possible decrease of the energy gap.
+
+\subsection{A lower bound on the transported gap}\label{sec:improve}
+
+Fix $s\in[0,s_0]$. For a candidate energy $c_s$ define
+\[
+ y_s=\left(\frac{\sigma(s)c_s}{N}+\beta(s)\right)\one-z_s .
+\]
+Suppose for the moment that $|c_s|\le\gamma/2$ and $y_sP=0$.
+We will verify these assumptions during the continuation argument.
+By \eqref{eq:change},
+\begin{equation}\label{eq:ysum}
+ \cT(y_s)=K_0-\sigma(s)(F_s-c_s\one).
+\end{equation}
+
+\lowerheading{Checking the constants}
+We apply the lemma of Section~\ref{sec:site} with
+\[
+ r=80\,000\,000,\qquad b=23\cdot10^{-12}.
+\]
+The scalar terms and \eqref{eq:small} give $y_s\le b\one$ because
+\[
+ \frac{\sigma(s_0)\gamma}{2\cdot2^{30}}+\beta(s_0)
+ +\frac{5ds_0}{(L+1)^2-4}\ \le\ b .
+\]
+For $m\ge r$, choose a self-adjoint approximant to $z_s$ in
+$\mathcal A_{m-1}$ and use it to approximate $y_s$ on $[-m,m)$.
+Equation \eqref{eq:far} bounds the error by
+\[
+ \frac{Cs_0}{w(m)}\le \frac b{512}\left(\frac rm\right)^8 .
+\]
+Indeed $Cs_0\le(b/512)w(r)$ by direct substitution. Write $u=m/r-1\ge0$.
+Since $r/(\lambda+r)\ge4/7$,
+\[
+ \frac{w(m)}{w(r)}
+ =\left(1+\frac{r}{\lambda+r}u\right)^{14}
+ \ge(1+4u/7)^{14}\ge(1+u)^8.
+\]
+The last step follows by expanding $(1+4u/7)^7-(1+u)^4$ and squaring
+the resulting inequality between nonnegative quantities.
+
+\lowerheading{The improved separation}
+The relative estimate now gives $\cT(y_s)\le128rbK_0$, with
+$128rb=0.23552$. Combining \eqref{eq:ysum} and \eqref{eq:strong} yields
+\begin{equation}\label{eq:improve}
+ F_s-c_s\one\ge \frac{1-128rb}{\sigma(s)}K_0
+ \ge \frac{1-128rb}{30\sigma(s_0)}(\one-P)
+ \ge \frac{23}{2}\gamma(\one-P).
+\end{equation}
+The last inequality uses $s_0=2\eps_0/(1-3\eps_0)$ and $\gamma=1/512$.
+This leaves a margin above the separation needed by the frequency cutoff.
+
+\subsection{Transporting the two vacuum states}
+
+Fix $N\ge2^{30}$ and write $\bar P=\one-P$. Call $s$ separated if
+\begin{equation}\label{eq:sep}
+ PF_sP\le\gamma P,\qquad
+ \bar P F_s\bar P\ge11\gamma\bar P .
+\end{equation}
+Call it good if it is separated and $[P,F_s]=0$. The initial value is good
+by \eqref{eq:strong}. We show that goodness persists to $s_0$.
+
+\lowerheading{Invariance on a separated interval}
+For $E=F_s$ let $E_0=PEP+\bar P E\bar P$. The two blocks of $E_0$ are
+separated by at least $10\gamma$, so $[P,\mathcal L_{E_0}(x)]=0$.
+By comparing the two time evolutions in the filter integral we get
+\[
+ \norm{\mathcal L_E(x)-\mathcal L_{E_0}(x)}
+ \le 128T\norm x\,\norm{E-E_0}.
+\]
+We have $\norm{E-E_0}\le2\norm{[P,E]}$. Thus \eqref{eq:moving} implies
+$\norm{[P,F'_s]}\le512T\norm V\,\norm{[P,F_s]}$ under \eqref{eq:sep}.
+Grönwall's inequality propagates a zero commutator along any separated
+interval, even though this particular coefficient depends on $N$.
+
+\lowerheading{The common energy of the two states}
+At a good point, $B_s=U_s^\dagger \mathcal R_s U_s$ commutes with $F_s$ and
+preserves $P$ by spectral separation. Indeed a matrix
+element between spectral subspaces of $F_s$ with distinct eigenvalues must
+vanish for every operator commuting with $F_s$. The operator $B_s$ reverses
+parity and $B_s^2=2F_s$.
+Its compression to the two one-dimensional sectors is off-diagonal, so
+\[
+ F_sP=c_sP,\qquad c_s=\tfrac12\norm{\vacp B_s\vacq}^2 .
+\]
+The two entries are complex conjugates by self-adjointness of $B_s$.
+Squaring the compression gives its squared off-diagonal modulus on each
+sector. This identity uses the supercharge and the two parity eigenvalues.
+
+\lowerheading{Decay of the off-diagonal entry}
+To estimate the matrix element, multiply each odd summand $r_j(s)$ by
+$\Pi$. This changes only the sign on the right vacuum. The product
+$r_0(s)\Pi$ belongs to $\mathcal A_2$ and has norm at most two.
+With $m=\lfloor N/3\rfloor$, approximate its conjugate by $U_s$ in
+$\mathcal A_{m-1}$ with error at most $4M(\lambda/m)^{14}$.
+The approximant has norm at most four and commutes with $p[m,m]$.
+Insert that block next to $\vacp$ and move it to the right. Equation
+\eqref{eq:pinch} bounds $\norm{p[m,m]\vacq}$ by $2^{-(m-1)/2}$.
+Translation invariance gives the same estimate for each summand, hence
+\[
+ \norm{\vacp B_s\vacq}\le
+ N\left[4M(\lambda/m)^{14}+4\cdot2^{-\lfloor m/4\rfloor}\right]\le 2^{-24}/N .
+\]
+Here $m\ge357\,913\,941$ gives $4M\lambda^{14}/m^{12}\le2^{-31}$.
+Also $16m^2\,2^{-\lfloor m/4\rfloor}\le2^{-36}$ for $m\ge1024$.
+Together with $N\le4m$ these give the last inequality. Hence $N^2c_s\le2^{-49}$, and in particular $c_s\le\gamma/2$.
+
+\subsection{Cancellation and continuation}\label{sec:cancel}
+
+Fix $s\in[0,s_0]$ and suppose every $t\in[0,s]$ is good. The estimates
+above show $0\le c_s\le\gamma/2$. We now prove the other hypothesis of
+\eqref{eq:improve}, namely $y_sP=0$ for a single summand.
+
+\lowerheading{Using the frequency cutoff before summation}
+For $0\le t\le s$ on this path, covariance under conjugation gives
+\[
+ \xi_t=d\,\mathcal L_{F_t}\bigl(U_t^\dagger D_L(x(t)) U_t\bigr).
+\]
+By~\eqref{eq:sep} all matrix entries between the two blocks are removed
+by the frequency cutoff. The integrand therefore commutes with $P$. It also
+commutes with $\Pi$, since $D_L(x(t))$, $K_t$ and $U_t$ are even. Integration
+shows that $z_s$, and hence $y_s$, commutes with both operators. Thus it
+commutes with each of
+\[
+ \vacp=\tfrac12(P+\Pi P),\qquad \vacq=\tfrac12(P-\Pi P).
+\]
+On the other hand \eqref{eq:ysum} and $(F_s-c_s\one)P=0$ give $\cT(y_s)P=0$. Each sector
+$P_e$ is a rank-one projection fixed by translations. Consequently
+$P_e y_s P_e$ is a scalar multiple of $P_e$ fixed by every translation.
+Combining these facts gives
+\[
+ 0=P_e\cT(y_s)P_e=NP_e y_sP_e=Ny_s P_e\qquad(e=p,q).
+\]
+Summing over the sectors proves $y_sP=0$. The gain from
+Section~\ref{sec:site} is therefore available at every such $s$.
+
+\lowerheading{Extending the interval}
+Let $J$ be the set of $s\in[0,s_0]$ for which every $t\in[0,s]$ is
+good. It contains zero. It is closed by continuity, since the good
+conditions are closed and $s\mapsto\max(0,\min(x,s))$ is continuous for
+each fixed $x$.
+
+For $s\in J$, \eqref{eq:improve} puts the complementary block at
+least $(23/2)\gamma$ above $c_s$. The other block is at most $\gamma/2$.
+While $\norm{F_t-F_s}\le\gamma/2$, compression gives both inequalities
+of~\eqref{eq:sep}. Invariance on this separated interval propagates
+$[P,F_t]=0$ from $s$ to all nearby points on its right. Thus $J$ extends
+to the right at every point smaller than $s_0$, and $J=[0,s_0]$.
+
+\lowerheading{Why the upper inequality is strict}
+The common energy $c_s$ is the least eigenvalue of $K_s$. Multiplying
+by $(2\alpha)^2\le1$ proves~\eqref{eq:rate} along the entire path.
+At the leftmost coupling of this shorter path,
+\[
+ \alpha_{-,0}=\frac{1}{2(1+s_0)}
+ =\frac12-\frac{\eps_0}{1-\eps_0}
+ <\frac12-\eps_0 .
+\]
+Dividing~\eqref{eq:rate} by $N$ and passing to the limit gives
+$e(\alpha)=0$ for $\alpha\in[\alpha_{-,0},1/2]$. Thus
+$\alpha_*\le\alpha_{-,0}<\tfrac12-\eps_0$. Appendices~\ref{app:wide}--\ref{app:close}
+extend the path to $s_*=2/9997$. The variable scales in
+Appendices~\ref{app:stages}--\ref{app:certificate} take it past
+$s=1/624$, the value corresponding to $\alpha=0.4992$.

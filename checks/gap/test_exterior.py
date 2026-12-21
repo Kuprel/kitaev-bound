@@ -1,4 +1,4 @@
-"""Exact checks of the solvable exterior and the two cuts in Theorem 15."""
+"""Exact checks of the solvable exterior and the two cuts in Theorem 15 of v1.4.0."""
 
 from fractions import Fraction
 import unittest

@@ -2,7 +2,9 @@
 
 **Brett Kuprel** · Stanford University · Preprint, spin certificates and Lean 4 proofs
 
-[Paper (PDF)](output/pdf/kitaev-bound.pdf) · [LaTeX source](paper/kitaev-bound.tex) · [Lean theorem](checks/spin/lean/Bound46010.lean) · [Certificates](checks/spin/) · [Verification logs](verification/)
+[Paper (40 pages)](output/pdf/kitaev-bound.pdf) · [LaTeX source](paper/kitaev-bound.tex) · [Lean theorem](checks/spin/lean/Bound46010.lean) · [Certificates](checks/spin/) · [Verification logs](verification/)
+
+Pages 1–7 present both bounds and the argument for a uniform gap. Pages 8–37 give the detailed proofs. Appendix Y on pages 38–39 connects the estimates to Lean and explains how to verify them. The [longer paper at v1.4.0](https://github.com/Kuprel/kitaev-bound/blob/v1.4.0/output/pdf/kitaev-bound.pdf) retains the additional results on the interval between the bounds.
 
 For the periodic supersymmetric Kitaev chain of [Miura, Shimomura and Totsuka](https://doi.org/10.1103/PhysRevB.109.085141), let $E_N(\alpha)$ be the ground energy on $N$ sites. The density $e(\alpha)=\lim_{N\to\infty}E_N(\alpha)/N$ exists and is continuous on $[0,1/2]$. Theorem 1 gives the following bounds on its first zero $p$.
 
@@ -24,28 +26,11 @@ $$
 
 Thus the gap closes at every interior coupling with $e(\alpha)>0$. Even a subsequence on which $N\Delta_N$ is unbounded would prove $e(\alpha)=0$. A gap lower bound uniform in $N$ at every fixed $\alpha>\alpha_*$ would settle both questions.
 
-Theorems 10–12 give three ways to study the remaining interval. A formula for the finite energy uses the amplitudes of the one-spin configurations. At fixed coupling a uniform physical gap is equivalent to a uniform gap for single-site resampling on a twofold cover, including on odd rings. A persistent difference in the two ground states’ local measurement averages forces zero density. Conversely, if the gap stays open, a measurement on a bounded interval distinguishes the states uniformly in the ring size.
+The [additional tests](checks/gap/README.md#tests-for-the-remaining-interval) concern Theorems 10–17 and Appendices M–AE of v1.4.0. They include criteria for zero density, tests using the open chain and a sufficient condition for a uniform gap. The corresponding questions about the full interval remain open.
 
-The [local criterion in Appendix N](Kitaev/Response.lean) asks for an upper bound on the mean of $J_{j+1}-Z_j$ on arbitrarily large rings at a dense set of couplings. Lean checks that this test is equivalent to vanishing on the full interval. Establishing the required bound remains open.
+**Scope of verification.** [Theorem 1](checks/spin/lean/Bound46010.lean) combines the fifteen-site certificate with [nine successive intervals](Kitaev/Stages/Milestones.lean). The [root audit](verification/Audit.log) covers 11,381 declarations in 288 modules. The [combined theorem audit](verification/SpinAudit46010.log) lists only `propext`, `Classical.choice` and `Quot.sound`. Lean also checks Proposition 2, the fixed-cutoff gap estimate, Theorems 7 and 8 and the local criterion in Appendix N of v1.4.0. The extension to $0.46010005$ in Theorem 5 and the Majorana result in Theorem 6 combine integer checks with analytic arguments. The exponential energy estimate in Theorem 9 is analytic.
 
-Appendix N also gives a test on the cut chain. Normalize the positive ground vector in the sector with last spin $X_{N-1}=+1$ to have vacuum amplitude one. Zero density at a fixed interior coupling is equivalent to a uniform bound on the sum of its one-spin amplitudes.
-
-**Behavior at the first zero.** Theorem 13 shows that if $\Delta_N(\alpha)\ge\delta>0$ on a subsequence at a fixed interior coupling, with $\delta\le1$, then $e(\alpha)=0$ and
-
-$$
-e(\beta)\le C\exp\!\left(-\frac{c\delta^2}{|\beta-\alpha|^2}\right)
-\qquad (\beta\ne\alpha).
-$$
-
-In particular any power-law lower estimate for the density approaching the first zero from the left would imply $\Delta_N(\alpha_*)\to0$. That lower estimate remains open.
-
-Theorem 14 gives a second gap test for zero density on the remaining interval. Change only $m$ consecutive couplings in an otherwise uniform ring, starting at $0.4992$ and ending at $\alpha_*$. If the minimum separation between the lowest two states and the rest along the path, multiplied by $N/\log N$, is unbounded as $N$ grows for arbitrarily large fixed $m$, the density vanishes throughout. Theorem 15 gives a test at a single coupling. Keep $m$ consecutive charge terms at the chosen coupling $t$, and take $L$ terms at $1/2$ multiplied by $2t$. The smaller of the total energy and the gap is bounded by $C/L$, uniformly in both lengths. If $L$ times this gap grows without bound on any sequence with both lengths tending to infinity, then $e(t)=0$. Both tests remain open on the intervening interval.
-
-**An exact test for the zero set.** In Appendix Z, subtract $T_0+T_{m-1}$ from the cut charge divided by $\alpha$ to obtain a matrix $D_m(g)$, with $g=(1-\alpha)/\alpha$. Let $a_m,b_m$ be the smallest and largest real roots above one of $\det D_m(g)$. Theorem 16 proves that both decrease strictly, that $b_m$ converges to $(1-\alpha_*)/\alpha_*$, and that the density stays zero on $[\alpha_*,1/2]$ exactly when $b_m-a_m\to0$. These roots are exactly the zero energies of the [original open chain, Eq. (5)](https://arxiv.org/pdf/2310.19493#page=2) on $m+2$ sites, expressed as couplings. At fixed $0<\alpha<1/2$, zero bulk density is equivalent to strictly decreasing ground energies on that open chain from five sites onward. The proof compares consecutive lengths by retaining the sign of the ground eigenvalue of $D_m$. The cut used in Proposition 2 retains both outer linear terms. [Integer tests](checks/gap/test_roots.py) give a single root above one for $3\le m\le8$. The limit question remains open.
-
-**A sufficient test for both properties.** At fixed $0<\alpha<1/2$, take two copies of the lifted positive ground vector of Theorem 11. Exchange the spins in a segment between two configurations. If the product of their amplitudes can increase by at most a constant independent of the segment, configurations and ring size, [Theorem 17](paper/extensions.tex) gives a uniform positive gap and zero density. The condition includes configurations of very small probability. Whether it holds throughout the remaining interval is unknown.
-
-**Scope of verification.** [Theorem 1](checks/spin/lean/Bound46010.lean) combines the fifteen-site certificate with [nine successive intervals](Kitaev/Stages/Milestones.lean). The [root audit](verification/Audit.log) covers 11,369 declarations in 287 modules. The [combined theorem audit](verification/SpinAudit46010.log) lists only `propext`, `Classical.choice` and `Quot.sound`. Lean also checks Proposition 2, the fixed-cutoff gap estimate, Theorems 7 and 8 and the local criterion in Appendix N. The extension to $0.46010005$ in Theorem 5 and the Majorana result in Theorem 6 combine integer checks with analytic arguments. Theorems 9–17 are analytic.
+The [series generator](Kitaev/Stages/QuoteSeries.lean) reconstructs 40 sparse sums from the formulas in the proof. This removes 21,099 lines of Lean source. Lean [verified every sum](verification/CompareSeries.log) against the v1.4.0 literals by reflexivity. The kernel still checks the matrix calculations. See the [comparison instructions](verification/README.md#comparing-the-sparse-sums).
 
 These commands reproduce the separate finite checks.
 
@@ -70,7 +55,7 @@ These commands use Python 3.10 or later. The first also needs a C++17 compiler s
 
 **Lower bound.** A boundary correction leaves the last spin idle. Parity identifies the two sectors of the opposite end spin flip. This reduces the fifteen-site matrix from order 32,768 to 8,192. Lean proves $e(\alpha)>10^{-55}$ throughout $[0,0.4601]$. The [integer calculation](verification/SpinChain.log) uses the actual row sums and larger margins to give $e(\alpha)>10^{-36}$ there.
 
-**Upper bound.** The fixed cutoff in Appendices A–G gives $e(\alpha)=0$ and, for $N\ge 2^{30}$, $\Delta_N>0.051$ throughout $[1/2-1/9999,1/2]$. Appendices AF–AM vary the cutoff in 4,073 steps. Each step retains a lower bound on the gap and covers every intermediate coupling. The last three rows of [Table 1](paper/stages.tex) show how the guaranteed gap changes as the interval widens.
+**Upper bound.** The fixed cutoff in Appendices E–K gives $e(\alpha)=0$ and, for $N\ge 2^{30}$, $\Delta_N>0.051$ throughout $[1/2-1/9999,1/2]$. Appendices Q–X vary the cutoff in 4,073 steps. Each step retains a lower bound on the gap and covers every intermediate coupling. The last three rows of [Table 1](paper/stages.tex) show how the guaranteed gap changes as the interval widens.
 
 | Left endpoint | Rounded interval ending at $1/2$ | Gap for $N\ge2^{30}$ |
 | --- | --- | --- |
@@ -78,7 +63,7 @@ These commands use Python 3.10 or later. The first also needs a C++17 compiler s
 | $10000000/20030167$ | $[0.499247,1/2]$ | $>0.01822$ |
 | $2500000/5008013$ | $[0.4992,1/2]$ | $>0.00656$ |
 
-Each exact endpoint lies strictly below the displayed decimal. Here $\varepsilon=1/1250$ is the width of $[1/2-\varepsilon,1/2]$. The [proof of `staged_width_4992`](Kitaev/Stages/Result.lean) uses this width directly. The two four-site operators in Appendix AG control the energy inequality and the propagation estimate separately. Their [exact recombination](Kitaev/Stages/CorrectedDrive.lean) leaves the evolution unchanged.
+Each exact endpoint lies strictly below the displayed decimal. Here $\varepsilon=1/1250$ is the width of $[1/2-\varepsilon,1/2]$. The [proof of `staged_width_4992`](Kitaev/Stages/Result.lean) uses this width directly. The two four-site operators in Appendix R control the energy inequality and the propagation estimate separately. Their [exact recombination](Kitaev/Stages/CorrectedDrive.lean) leaves the evolution unchanged.
 
 In [Eq. (10) and Fig. 3](https://arxiv.org/pdf/2410.13354v2#page=4), Miura and Totsuka report $\pi/8\le\alpha_c<1/2$ and estimate the transition numerically near $0.463$. The explicit width and the finite-ring estimate use no simulation data and require no assumption of a single transition. The [original conjecture](Kitaev/Model.lean#L148) asks for a single transition in $(0.46,0.47)$. The lower side of this proposed window now follows. Whether the first zero is below $0.47$, and whether the density ever becomes positive again, remain open.
 
@@ -93,12 +78,12 @@ In [Eq. (10) and Fig. 3](https://arxiv.org/pdf/2410.13354v2#page=4), Miura and T
 | Theorem 1, positive density through $0.4601$ | [`covered` and `uniform`](checks/spin/lean/Bound46010.lean) |
 | Eq. (5), total energy, multiplicity and gap | [`restored_and_gapped_4992` and `all_sizes_gap_4992`](Kitaev/Stages/Result.lean) |
 | Eq. (6), uniform finite-size error | [`pauli_estimates`](Kitaev/SpinBase.lean) |
-| Appendices AF–AM, nine intervals | [`Step.covers`](Kitaev/Stages/Continue.lean), [`span_4992` and the eight shorter intervals](Kitaev/Stages/Milestones.lean) |
+| Appendices Q–X, nine intervals | [`Step.covers`](Kitaev/Stages/Continue.lean), [`span_4992` and the eight shorter intervals](Kitaev/Stages/Milestones.lean) |
 | Physical gap on the full interval in Theorem 5 | [`restored_and_gapped` and `all_sizes_gap`](Kitaev/SpinGap.lean) |
 | Theorem 7, finite energy, multiplicity and momentum | [`finite_doublet`](Kitaev/PeriodicDoublet.lean), [`endpoint_doublet`](Kitaev/Endpoint.lean) and [`rotation_ground`](Kitaev/GroundMomentum.lean) |
 | Removing the ring size cutoff | [`doublet_all` and `remove_cutoff`](Kitaev/CompactGap.lean) |
 | Theorem 8, excitation energy and density | [`periodic_gap_bound`, `excitation_below`, `scaled_gapless`, `gapless`, `restored_of_scaled_gap` and `restored_of_gap`](Kitaev/Gapless.lean) |
-| Appendix N, criterion for vanishing density | [`Response.interval_iff`](Kitaev/Response.lean) |
+| v1.4.0, Appendix N, criterion for vanishing density | [`Response.interval_iff`](Kitaev/Response.lean) |
 
 ## Main Lean statements
 
@@ -179,7 +164,7 @@ $$
 
 At $\alpha=1/2$ two vacua of opposite parity span the ground space. [PinLift](Kitaev/Upper/PinLift.lean) uses a seven-bond inequality to give a pinned gap of $991/8000$. For $N\ge 2^{30}$ the periodic reference gap is at least $0.123874$. A unitary evolution transports the two-dimensional subspace. A [weighted square of local supercharges](Kitaev/Upper/Taper.lean), a [local lower bound](Kitaev/Upper/LocalSquare.lean) and a [relative bound](Kitaev/Upper/Pointwise.lean) control how much the separation can decrease.
 
-[Parity](Kitaev/Upper/Doublet.lean) expresses the common energy of the rescaled Hamiltonian as half the squared modulus of one off-diagonal matrix element. [Locality](Kitaev/Upper/MatrixElement.lean) bounds that matrix element as the ring grows. [Continuation](Kitaev/Upper/Continuation.lean) then proves that the separation persists along the full path. [Restoration](Kitaev/Upper/Restoration.lean) returns to the original Hamiltonian and takes the limit. Section 28 gives a guide to the Lean declarations. The [gap notes](checks/gap/README.md) describe the time cutoff and the two separate propagation estimates in the formal proof.
+[Parity](Kitaev/Upper/Doublet.lean) expresses the common energy of the rescaled Hamiltonian as half the squared modulus of one off-diagonal matrix element. [Locality](Kitaev/Upper/MatrixElement.lean) bounds that matrix element as the ring grows. [Continuation](Kitaev/Upper/Continuation.lean) then proves that the separation persists along the full path. [Restoration](Kitaev/Upper/Restoration.lean) returns to the original Hamiltonian and takes the limit. Appendix Y gives a guide to the Lean declarations. The [gap notes](checks/gap/README.md) describe the time cutoff and the two separate propagation estimates in the formal proof.
 
 ### Lower bound
 
@@ -208,7 +193,19 @@ The first three results require no assumption of a single transition. The [stron
 
 ## Paper and attribution
 
-The canonical PDF uses three runs of pdfLaTeX on `kitaev-bound.tex` from `paper/`. To build the paper with [Tectonic](https://tectonic-typesetting.github.io/), run
+To reproduce the PDF with TeX Live, run these commands from the project root. The figures are already included.
+
+~~~sh
+mkdir -p output/pdf
+cd paper
+for pass in 1 2 3
+do
+  pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=../output/pdf kitaev-bound.tex || exit 1
+done
+cd ..
+~~~
+
+To build the paper with [Tectonic](https://tectonic-typesetting.github.io/), run
 
 ```sh
 cd paper

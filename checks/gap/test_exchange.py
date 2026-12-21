@@ -1,4 +1,4 @@
-"""Finite checks for the two-copy argument in Appendices AA–AE."""
+"""Finite checks for the two-copy argument in Appendices AA–AE of v1.4.0."""
 
 from collections import defaultdict
 from fractions import Fraction

@@ -169,7 +169,7 @@ def verify(data):
 def main():
     start = None
     end = 0
-    # Table in Appendix I. The entries are (n, margin, norm bound, density bound).
+    # Table in Appendix M. The entries are (n, margin, norm bound, density bound).
     rows = {
         (1225, 1230): (20, Fraction(39, 10000), Fraction(3139, 100), Fraction(4, 10**10)),
         (1230, 1245): (18, Fraction(7, 10000), Fraction(20), Fraction(3, 10**11)),

@@ -1,5 +1,6 @@
-$ lake env lean -j1 checks/Negative.lean
+Lean 4.33.0  -j1 -DwarningAsError=true checks/Negative.lean
 
-real	0m40.936s
-user	0m35.046s
-sys	0m5.797s
+real	0m28.133s
+user	0m20.900s
+sys	0m7.128s
+Exit status 0

@@ -2,22 +2,23 @@
 
 The [full proof instructions](../README.md#verify-the-proofs) start from a clean checkout. The original spin filenames use denominator 100,000. The [source manifest](sources.sha256) covers the Lean and Python files, C++ checkers, certificate data, search example and pinned build inputs. From the repository root, run `shasum -a 256 -c verification/sources.sha256` or `sha256sum -c verification/sources.sha256`.
 
-## Version 1.4.0
+## Version 1.4.1
 
 | Record | Scope | Where to reproduce |
 | --- | --- | --- |
 | [SpinExtended](SpinExtended.log) | Exact spin inequalities and overlaps through $0.46010005$, with $e>10^{-38}$. | [Spin verifier](../checks/spin/README.md), `--extend` |
-| [GapLean](GapLean.log) | Build, root axiom audit, and negative tests for the restored interval and gap. | [Gap proof](../checks/gap/README.md) |
+| [GapLean](GapLean.log) | Incremental root and theorem checks, axiom audit and negative tests. | [Gap proof](../checks/gap/README.md) |
+| [CompareSeries](CompareSeries.log) | Lean proves all 40 reconstructed sums equal to the v1.4.0 literals without axioms. | [Comparison instructions](#comparing-the-sparse-sums) |
 | [GapArithmetic](GapArithmetic.log) | Five- and seven-bond tests, nine Gram factors, 4,073 continuation steps, both exponential bounds and 25 regression tests. | [Gap checks](../checks/gap/README.md) |
-| [Majorana](Majorana.log) | All four interval certificates, the table bounds and periodic Pauli tests. | [Appendices H–I](../checks/majorana/README.md) |
+| [Majorana](Majorana.log) | All four interval certificates, the table bounds and periodic Pauli tests. | [Appendices L–M](../checks/majorana/README.md) |
 
-Lean verifies the upper bound and the physical gap in [Theorem 1](../Kitaev/Stages/Result.lean) and the fixed-cutoff estimates of [Theorem 5](../Kitaev/SpinGap.lean). The stronger lower bound in Theorem 5, the Majorana result and the analytic Theorems 9–17 have a different scope. The integer and small-size tests verify finite calculations associated with those arguments.
+Lean verifies the upper bound and the physical gap in [Theorem 1](../Kitaev/Stages/Result.lean) and the fixed-cutoff estimates of [Theorem 5](../Kitaev/SpinGap.lean). The stronger lower bound in Theorem 5, the Majorana result and the analytic Theorem 9 have a different scope. The integer and small-size tests verify finite calculations associated with those arguments.
 
 ## Lean 4
 
-The root audit checked 11,369 declarations in 287 modules. The optional replay command below rechecks the safe, nonpartial declarations with the Lean kernel. The root project and the generated spin modules have separate audits.
+The [root audit](Audit.log) checked 11,381 declarations in 288 modules. The root library and the generated spin modules have separate audits.
 
-The recorded root build is incremental. The final audit traversed all project modules. All 287 compiled modules matched the checked build byte for byte after removing a redundant section directive and tidying whitespace in `RowBound.lean` and an update to the package version. The fifteen-site lower certificates were rebuilt from scratch using the unchanged inputs of v1.3.0. Before combining them with the new upper bound we checked the 180 spin source and object pairs used by the proof and compared all 13 shared project modules in both source and compiled form. We then recompiled the three conclusion files, including the optional overlap, against the updated root library. The optional separate kernel replay is outside the checks reported here.
+Version 1.4.1 uses the same numerical certificates as [v1.4.0](https://github.com/Kuprel/kitaev-bound/tree/v1.4.0/verification). We compiled the new generator and the seven modules that use it. The [incremental check](GapLean.log) reused the unchanged compiled dependencies, including the fifteen-site calculation. We checked the source files against the audited inputs, recompiled the root import and the two conclusion files, and ran the root audit and negative tests. Both theorem audit logs match v1.4.0 byte for byte. The optional second kernel replay and a fresh rebuild of the full spin proof are separate from this run. Earlier records cover the unchanged certificate calculations and optional overlaps.
 
 The [definition of Bounds](Paper.log) covers both strict bounds, the density, the limit and finite-size error, the numerical gap and multiplicity for large rings and a positive gap uniform in all sizes from three onward. [SpinAudit46010](SpinAudit46010.log) applies this definition with lower endpoint $0.4601$.
 
@@ -36,6 +37,19 @@ The [spin audit](../checks/spin/lean/ProofAudit.lean) checks that the named decl
 | [Negative](Negative.log) | Lean rejects altered witnesses, pinning data and invalid continuation steps. | `lake env lean -j1 checks/Negative.lean` |
 
 The fifteen-site calculation goes from $0.4584$ directly to $0.459$ and from $0.46001$ directly to $0.4601$. The ten-site interval through $0.4586$ and the fourteen-site interval through $0.46004$ overlap these steps. The generated modules in `.lake/spin/` have their own audits and are outside the root replay.
+
+## Comparing the sparse sums
+
+[QuoteSeries](../Kitaev/Stages/QuoteSeries.lean) builds a balanced tree of coefficients from each local formula during elaboration. The kernel checks the resulting terms with the existing proofs. The seven affected files and their helper now contain 692 lines, down from 21,791.
+
+The optional [comparison script](../checks/gap/compare_series.py) reads the old literals from the Git commit tagged v1.4.0 and the current expressions from the working tree. It emits 40 equalities, each proved by `rfl`. Run the following after `lake build` in a checkout that includes the v1.4.0 commit. The main proof needs no Git history.
+
+```sh
+python3 -B checks/gap/compare_series.py > .lake/Compare.lean
+lake env lean -j1 .lake/Compare.lean
+```
+
+The [recorded output](CompareSeries.log) lists all 40 theorems and their axiom dependencies.
 
 ## Integer checks
 

@@ -1,4 +1,3 @@
-$ lake env lean -j1 checks/Audit.lean
 'Theory.KitaevCheck.gram_lower_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevSpin.of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevSpin.DensityBound.join' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -565,8 +564,4 @@ Theory.KitaevSpin.first_zero_staged_4992 :
       p < 0.4992 ∧
         IsLeast {α | α ∈ Icc 0 (1 / 2) ∧ KitaevPauli.restored α} p ∧
           ∀ α ∈ Icc (2500000 / 5008013) (1 / 2), KitaevPauli.restored α
-Audited 11369 declarations in 287 Kitaev modules
-
-real	0m11.845s
-user	0m7.639s
-sys	0m4.666s
+Audited 11381 declarations in 288 Kitaev modules

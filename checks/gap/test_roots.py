@@ -1,4 +1,4 @@
-"""Exact checks for Appendix Z, with zero-based indices and X[n-1] = 1.
+"""Exact checks for Appendix Z of v1.4.0, with zero-based indices and X[n-1] = 1.
 
 Use dictionaries of integer rows. No numerical eigenvectors are needed.
 """

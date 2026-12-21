@@ -1,6 +1,6 @@
 # Integer certificates for the Majorana chain
 
-The [Sannomiya–Katsura model](https://arxiv.org/abs/1712.01148) has one Majorana per site. Here $N$ is even, $Q=\sum_j (g\gamma_j+i\gamma_{j-1}\gamma_j\gamma_{j+1})$ is periodic and $H=Q^2$. Theorem 6 in [the draft](../../paper/extensions.tex) proves positive energy per site for $|g|\ge 1.225$. Four interval certificates join the elementary estimate $e_{\rm M}(g)\ge (|g|-4/\pi)_+^2$. The actual transition is undetermined.
+The [Sannomiya–Katsura model](https://arxiv.org/abs/1712.01148) has one Majorana per site. Here $N$ is even, $Q=\sum_j (g\gamma_j+i\gamma_{j-1}\gamma_j\gamma_{j+1})$ is periodic and $H=Q^2$. Theorem 6 in [Appendices L–M](../../paper/extensions.tex) proves positive energy per site for $|g|\ge 1.225$. Four interval certificates join the elementary estimate $e_{\rm M}(g)\ge (|g|-4/\pi)_+^2$. The actual transition is undetermined.
 
 Use Python 3.10 or later with the standard library. Run from the repository root.
 
