@@ -8,6 +8,6 @@ test_periodic_identity_and_rejection (__main__.CertificateTests.test_periodic_id
 test_walsh_assembly (__main__.CertificateTests.test_walsh_assembly) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 192.451s
+Ran 3 tests in 61.376s
 
 OK

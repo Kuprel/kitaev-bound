@@ -12,18 +12,19 @@ Verified the credit table and all 9 Gram factors in PinData.lean.
 $ python3.12 -B checks/gap/constants.py
 Crossing rate < 284,785 <= 285,000
 Left endpoint 9997/19998 < 0.4999. Physical gap > 0.051.
-Exponential bound E_N <= 2^(-N/2615) for N >= 2^30.
+Exponential bound E_N <= 2^(-N/2504) for N >= 2^30.
 Exponential bound E_N <= 2^(-N/325) for N >= 2^30.
 All rational inequalities passed.
 $ python3.12 -B checks/gap/check_stages.py
- 663 steps   left =   2000000/4001601   gap > 0.10014
-1034 steps   left =   1000000/2001201   gap > 0.08682
-1444 steps   left =   2000000/4003203   gap > 0.07246
-1908 steps   left =     400000/800801   gap > 0.05689
-2462 steps   left =   1000000/2002403   gap > 0.03969
-3219 steps   left = 10000000/20028041   gap > 0.01955
-3914 steps   left = 10000000/20030047   gap > 0.00628
-4002 steps   left = 10000000/20030167   gap > 0.00501
+ 681 steps   left =   2000000/4001601   gap > 0.10160
+1055 steps   left =   1000000/2001201   gap > 0.08922
+1461 steps   left =   2000000/4003203   gap > 0.07598
+1912 steps   left =     400000/800801   gap > 0.06174
+2429 steps   left =   1000000/2002403   gap > 0.04627
+3066 steps   left = 10000000/20028041   gap > 0.02887
+3477 steps   left = 10000000/20030047   gap > 0.01887
+3505 steps   left = 10000000/20030167   gap > 0.01822
+4073 steps   left =   2500000/5008013   gap > 0.00656
 $ python3.12 -B checks/gap/test_pin.py -v
 test_integer_rounding_and_encoding (__main__.PinTests.test_integer_rounding_and_encoding) ... ok
 test_lean_grams (__main__.PinTests.test_lean_grams) ... ok
@@ -31,7 +32,7 @@ test_negative_controls (__main__.PinTests.test_negative_controls) ... ok
 test_tensor_products (__main__.PinTests.test_tensor_products) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 60.210s
+Ran 4 tests in 37.603s
 
 OK
 $ python3.12 -B checks/gap/test_duality.py -v
@@ -51,7 +52,7 @@ test_rounded_observables (__main__.RingDuality.test_rounded_observables) ... ok
 test_transform (__main__.RingDuality.test_transform) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 2.545s
+Ran 11 tests in 1.411s
 
 OK
 $ python3.12 -B checks/gap/test_exterior.py -v
@@ -60,7 +61,7 @@ test_moving_sites (__main__.Exterior.test_moving_sites)
 Vacuum cuts, an ordered bond window and both removed parities. ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.013s
+Ran 2 tests in 0.667s
 
 OK
 $ python3.12 -B checks/gap/test_roots.py -v
@@ -73,7 +74,7 @@ test_original_open_chain (__main__.EndTerms.test_original_open_chain)
 Reduce the open charge in Miura et al., Eq. (5), in all eight sectors. ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 8.303s
+Ran 5 tests in 5.046s
 
 OK
 $ python3.12 -B checks/gap/test_exchange.py -v
@@ -82,6 +83,6 @@ test_hybrid_split (__main__.Exchange.test_hybrid_split) ... ok
 test_locality (__main__.Exchange.test_locality) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 1.082s
+Ran 3 tests in 0.796s
 
 OK

@@ -25,8 +25,8 @@ variable {s : ℝ}
 
 structure Certified (N : ℕ) [NeZero N] (s : ℝ) (y : Register N) : Prop where
   nonneg : 0 ≤ y
-  size : ‖y‖ ≤ 270
-  localOp : Off 0 6 y
+  size : ‖y‖ ≤ 180
+  localOp : Off 0 8 y
   identity : (shift N).S y = target N s
 
 structure Ends (N : ℕ) [NeZero N] where
@@ -67,17 +67,16 @@ theorem Ends.Valid.inside (h : p.Valid) (hs : s ∈ Icc 0 (1/125)) :
   exact ((h.left.localOp i g hg hi).smul_right _).add_right
     ((h.right.localOp i g hg hi).smul_right _)
 
-theorem certificate {x : Formula} {e : ℕ} (hn : 7 ≤ N)
-    (hw : (Formula.panel e 9344000 x).width ≤ 7)
-    (hm : (Formula.panel e 9344000 x).mass ≤ 34560000000)
-    (he : (Formula.panel e 9344000 x).homogeneous = true ∧ (Formula.panel e 9344000 x).degree = 1)
-    (pos : 0 ≤ (Formula.panel e 9344000 x).op N 0) :
+theorem certificate {x : Formula} {e : ℕ} (hn : 9 ≤ N)
+    (hw : (Formula.panel e 15728640 x).width ≤ 9)
+    (hm : ‖(Formula.panel e 15728640 x).op N 0‖ ≤ 23592960000)
+    (he : (Formula.panel e 15728640 x).homogeneous = true ∧ (Formula.panel e 15728640 x).degree = 1)
+    (pos : 0 ≤ (Formula.panel e 15728640 x).op N 0) :
     Certified N (e/1000) (Formula.localCorrection N e x) := by
-  refine ⟨smul_nonneg (by norm_num : (0:ℝ) ≤ 1/128000000) pos,?_,?_,Formula.correction_total hn e x⟩
+  refine ⟨smul_nonneg (by norm_num : (0:ℝ) ≤ 1/131072000) pos,?_,?_,Formula.correction_total hn e x⟩
   · rw [Formula.localCorrection,norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num)]
-    have m : ((Formula.panel e 9344000 x).mass:ℝ) ≤ 34560000000 := by exact_mod_cast hm
-    linarith [((Formula.panel e 9344000 x).size (N:=N) 0).trans m]
-  exact (((Formula.panel e 9344000 x).here (n:=7) (a:=0) (N:=N) (by omega) he.1 he.2).real _).off
+    linarith only [hm]
+  exact (((Formula.panel e 15728640 x).here (n:=9) (a:=0) (N:=N) (by omega) he.1 he.2).real _).off
     (by omega) (by omega)
 
 end Rotor

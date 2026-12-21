@@ -23,7 +23,7 @@ noncomputable section
 variable {N : ℕ} [NeZero N] {u x : Register N} {a a₀ b t q l r D M J K U V : ℝ} {m : ℕ}
 
 /-- The accumulated scale is bounded by completing the square in the base cost. -/
-def exposure (b J : ℝ) := 3*b/4+J/115000
+def exposure (b J : ℝ) := 3*b/4+J/100000
 
 theorem exposure_mono {b b' J J' : ℝ} (e : b ≤ b') (h : J ≤ J') :
     exposure b J ≤ exposure b' J' := by unfold exposure;linarith
@@ -31,7 +31,7 @@ theorem exposure_mono {b b' J J' : ℝ} (e : b ≤ b') (h : J ≤ J') :
 theorem exposure_next (b J a : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     a*t + exposure b J ≤ exposure (b+t) (J+baseCost a t) := by
   unfold exposure baseCost transportJ
-  linarith [mul_nonneg (sq_nonneg (73840*a-112017)) ht]
+  linarith [mul_nonneg (sq_nonneg (66456*a-97200)) ht]
 
 def loss (D q t : ℝ) := Choice.long.lossRate q*D*t
 
@@ -59,7 +59,7 @@ theorem Travel.initial : Travel (1:Register N) (411/1000) 0 0 0 0 0 := by
   exact ⟨x,dx,by simpa [c.zero] using hx,by simpa [c.zero] using s,by simp [exposure]⟩
 
 theorem cutEstimate (c : Choice) (hN : 18 < N) (w : Window a q l) (valid : c.valid q) (hb : 0 ≤ b) (ht : 0 ≤ t)
-    (hs : b+t ≤ 1/640) (hm : (m:ℝ) ≤ 1800000*q^2) (dx : ‖x‖ ≤ D)
+    (hs : b+t ≤ 1/620) (hm : (m:ℝ) ≤ 1800000*q^2) (dx : ‖x‖ ≤ D)
     (hx : (expWeight (c.allowed w)).Has x M)
     (hc : M * exp (c.rate a l*t) ≤ D * (expWeight (c.allowed w)).w m) :
     (expWeight (c.allowed w)).Has (adj (cutFlow N a b (c.cutoff q) t) x) (M * exp (c.rate a l*t)) ∧
@@ -91,7 +91,7 @@ theorem cutEstimate (c : Choice) (hN : 18 < N) (w : Window a q l) (valid : c.val
     (e.reverse t) (f.reverse t) x ht v
 
 theorem cut_sides (c : Choice) {L : ℕ} {A B : ℝ} (hN : 18 < N) (w : Window a q l) (valid : c.valid q) (hb : 0 ≤ b)
-    (ht : 0 ≤ t) (hs : b+t ≤ 1/640) (hL : 12*L ≤ N) (v : Side.Has (c.length l q) L x A B) :
+    (ht : 0 ≤ t) (hs : b+t ≤ 1/620) (hL : 12*L ≤ N) (v : Side.Has (c.length l q) L x A B) :
     Side.Has (c.length l q) L (adj (cutFlow N a b (c.cutoff q) t) x)
       (A*exp ((c.rate a l*t)/2)) (B*exp (2*(c.rate a l*t))) := by
   have hp := w.pos
@@ -102,7 +102,7 @@ theorem cut_sides (c : Choice) {L : ℕ} {A B : ℝ} (hN : 18 < N) (w : Window a
   rwa [mul_div_right_comm,← mul_assoc (2:ℝ) _ t]
 
 theorem Travel.advance (p : Travel u a₀ b J K U V) (hN : 18 < N) (ha : Scale a) (ka : a₀ ≤ a)
-    (ht : 0 ≤ t) (hs : b+t ≤ 1/640) :
+    (ht : 0 ≤ t) (hs : b+t ≤ 1/620) :
     Travel (along u a b t) a (b+t) (J+baseCost a t) (K+extraCost a t) (U+fifthCost a t) (V+seventeenthCost a t) := by
   have hp := ha.pos
   refine ⟨p.along_frame (by omega) _ _ _,ha,add_nonneg p.start ht,

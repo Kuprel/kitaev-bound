@@ -37,7 +37,7 @@ theorem h0_bound : ‖h N 0‖ ≤ 1 := by
   exact (norm_mul_le ..).trans ((mul_le_mul (pn ((p N).proj _).one_sub)
     (pn ((q N).proj _).one_sub) (norm_nonneg _) zero_le_one).trans_eq (one_mul _))
 
-theorem DV_bound (hN : 5 ≤ N) : ‖D (V N)‖ ≤ 5/4 := by
+theorem DV_bound (hN : 6 ≤ N) : ‖D (V N)‖ ≤ 8/5 := by
   have h : V N = (1/2:ℝ) • ((1:Register N)-Z N 0-X N 1) := by
     rw [V,show (p N).e 0=(1/2:ℝ) • (1+Z N 0) from rfl,
       show (q N).e 1=(1/2:ℝ) • (1+X N 1) from rfl]
@@ -50,7 +50,7 @@ theorem DV_bound (hN : 5 ≤ N) : ‖D (V N)‖ ≤ 5/4 := by
   rw [norm_neg]
   linarith only [u,v,z_unit (N:=N) 0,x_unit (N:=N) 1]
 
-theorem DV_off (hN : 5 ≤ N) : Off 0 6 (D (V N)) :=
+theorem DV_off (hN : 6 ≤ N) : Off 0 6 (D (V N)) :=
   (D_here (a:=0) (n:=3) (by decide) (x:=V N)
     (by norm_num;exact V_here) hN).off (by omega) (by omega)
 
@@ -65,11 +65,11 @@ theorem source_lower (hN : size B < N) (hv : v ∈ Icc 0 (1/96)) :
 theorem source_sum (v : ℝ) (B : TaperBlock) : (shift N).S (source N B v) = H N v := by
   rw [source,Shift.S_t,Midpoint.total (size_lb B)]
 
-theorem once (hN : 9 ≤ N) (hv : v ∈ Icc 0 (1/96)) (B : TaperBlock) :
-    ‖D (source N B v)‖ ≤ 19/10 := by
+theorem once (hN : 12 ≤ N) (hv : v ∈ Icc 0 (1/96)) (B : TaperBlock) :
+    ‖D (source N B v)‖ ≤ 23/10 := by
   rw [source,← D_shift,Shift.norm_t]
   apply le_trans (Midpoint.narrow_estimate (F:=DL N) (size_min B) hv
-    (by norm_num : (0:ℝ) ≤ 11/6) ?_) (by norm_num)
+    (by norm_num : (0:ℝ) ≤ 11/5) ?_) (by norm_num)
   intro y hy ny i _
   change ‖D ((shift N).t i y)‖ ≤ _
   rw [← D_shift,Shift.norm_t]
@@ -77,11 +77,11 @@ theorem once (hN : 9 ≤ N) (hv : v ∈ Icc 0 (1/96)) (B : TaperBlock) :
   norm_num at u
   linarith
 
-theorem twice (hN : 9 ≤ N) (hv : v ∈ Icc 0 (1/96)) (B : TaperBlock) :
-    ‖D (D (source N B v))‖ ≤ 5 := by
+theorem twice (hN : 12 ≤ N) (hv : v ∈ Icc 0 (1/96)) (B : TaperBlock) :
+    ‖D (D (source N B v))‖ ≤ 36/5 := by
   rw [source,← D_shift,← D_shift,Shift.norm_t]
   apply le_trans (Midpoint.narrow_estimate (F:=(DL N).comp (DL N)) (size_min B) hv
-    (by norm_num : (0:ℝ) ≤ 46/10) ?_) (by norm_num)
+    (by norm_num : (0:ℝ) ≤ 7) ?_) (by norm_num)
   intro y hy ny i _
   change ‖D (D ((shift N).t i y))‖ ≤ _
   rw [← D_shift,← D_shift,Shift.norm_t]
@@ -92,9 +92,9 @@ theorem twice (hN : 9 ≤ N) (hv : v ∈ Icc 0 (1/96)) (B : TaperBlock) :
 open Taper
 /-- The scalar in each part of the density drops out of a commutator.
 Count the one-site, two-site and three-site terms separately. -/
-theorem third_pieces (hN : 9 ≤ N) :
-    ‖rounds N 3 (Z N 0)‖ ≤ 413/100 ∧ (∀ i, ‖rounds N 3 (X N i)‖ ≤ 648/100) ∧
-    ‖rounds N 3 (Z N 0 * X N 1)‖ ≤ 10 := by
+theorem third_pieces (hN : 12 ≤ N) :
+    ‖rounds N 3 (Z N 0)‖ ≤ 1083/100 ∧ (∀ i, ‖rounds N 3 (X N i)‖ ≤ 1487/100) ∧
+    ‖rounds N 3 (Z N 0 * X N 1)‖ ≤ 2041/100 := by
   have u := count_bound 3 (a:=0) (n:=1) (by decide) (x:=Z N 0) (by simpa using z_here 0) (by omega)
   have z : Within 0 (0+↑(3:ℕ)) (Z N 0 * X N 1) :=
     ((z_here _).mono le_rfl (by omega)).mul ((x_here _).mono (by omega) (by omega))
@@ -110,8 +110,8 @@ theorem third_pieces (hN : 9 ≤ N) :
     linarith only [v,x_unit (N:=N) i]
   · linarith only [w,(normR (Z N 0) (x_unit 1)).trans (z_unit 0)]
 
-theorem third_density {L : ℕ} (hN : 9 ≤ N) (hL : 800 ≤ L) (hv : v ∈ Icc 0 (1/96)) :
-    ‖rounds N 3 (Midpoint.density N v L)‖ ≤ 21/4 := by
+theorem third_density {L : ℕ} (hN : 12 ≤ N) (hL : 800 ≤ L) (hv : v ∈ Icc 0 (1/96)) :
+    ‖rounds N 3 (Midpoint.density N v L)‖ ≤ 12 := by
   let F := rounds N 3
   have t : F 1 = 0 := by
     change D (D (D (1:Register N))) = _
@@ -122,26 +122,26 @@ theorem third_density {L : ℕ} (hN : 9 ≤ N) (hL : 800 ≤ L) (hv : v ∈ Icc 
   obtain ⟨z,w,g⟩ := third_pieces hN
   let c := Midpoint.tilt L v
   obtain ⟨a,b⟩ := Midpoint.tilt_bound hL hv
-  have pair (i : ℤ) : ‖F ((c/2) • (Z N 0 + X N i))‖ ≤ 68/25 := by
+  have pair (i : ℤ) : ‖F ((c/2) • (Z N 0 + X N i))‖ ≤ 33/5 := by
     rw [map_smul,map_add,norm_smul,Real.norm_eq_abs,abs_of_nonneg (by unfold c;positivity)]
     apply (mul_le_mul_of_nonneg_left (norm_add_le ..) (by unfold c;positivity : 0 ≤ c/2)).trans
     change c/2*(‖rounds N 3 (Z N 0)‖+‖rounds N 3 (X N i)‖) ≤ _
     apply (mul_le_mul (div_le_div_of_nonneg_right b (by norm_num : (0:ℝ) ≤ 2))
       (add_le_add z (w i)) (by positivity) (by norm_num)).trans
     norm_num
-  have s (i : ℕ) (_ : i < L) : ‖F ((shift N).t i (Midpoint.single N c))‖ ≤ 68/25 := by
+  have s (i : ℕ) (_ : i < L) : ‖F ((shift N).t i (Midpoint.single N c))‖ ≤ 33/5 := by
     rw [sh,Midpoint.single,map_sub,map_smul,t,smul_zero,zero_sub,norm_neg]
     exact pair 0
-  have l (i : ℕ) (_ : i < L) : ‖F ((shift N).t i (Midpoint.link N c))‖ ≤ 193/25 := by
+  have l (i : ℕ) (_ : i < L) : ‖F ((shift N).t i (Midpoint.link N c))‖ ≤ 17 := by
     rw [sh,Midpoint.link,map_add,map_smul F (c^2/2),t,smul_zero,add_zero,map_sub]
     apply (norm_sub_le ..).trans
     apply (add_le_add le_rfl (pair 1)).trans
     rw [map_smul,norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num)]
-    change 1/2*‖rounds N 3 (Z N 0 * X N 1)‖+68/25 ≤ _
+    change 1/2*‖rounds N 3 (Z N 0 * X N 1)‖+33/5 ≤ _
     linarith
   have u := blend_bound s (c:=diagWt L) (fun i _ => sq_nonneg _)
   have m := blend_bound l (c:=pairWt L) (fun i _ => mul_nonneg (nn (by omega)) (nn (by omega)))
-  have u' : ‖F (Midpoint.test N c L)‖ ≤ A L*(68/25) + Bsum L*(193/25) := by
+  have u' : ‖F (Midpoint.test N c L)‖ ≤ A L*(33/5) + Bsum L*(17) := by
     rw [Midpoint.test,map_add]
     exact (norm_add_le ..).trans (add_le_add u m)
   obtain ⟨p,_,_⟩ := bounds (show 2 ≤ L by omega)
@@ -154,8 +154,8 @@ theorem third_density {L : ℕ} (hN : 9 ≤ N) (hL : 800 ≤ L) (hv : v ∈ Icc 
     Real.norm_eq_abs,abs_of_pos (by positivity),inv_mul_le_iff₀ (by positivity)]
   exact u'.trans (by linarith only [h,p])
 
-theorem thrice (hN : 9 ≤ N) (hv : v ∈ Icc 0 (1/96)) (B : TaperBlock) :
-    ‖D (D (D (source N B v)))‖ ≤ 21/4 := by
+theorem thrice (hN : 12 ≤ N) (hv : v ∈ Icc 0 (1/96)) (B : TaperBlock) :
+    ‖D (D (D (source N B v)))‖ ≤ 12 := by
   rw [source,← D_shift,← D_shift,← D_shift,Shift.norm_t]
   exact third_density hN (size_min B) hv
 

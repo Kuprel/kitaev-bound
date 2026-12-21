@@ -3,7 +3,7 @@ import Kitaev.Stages.RotorShifted
 import Kitaev.Stages.FormulaParity
 
 /-!
-Two seven-site certificates for the correction
+Two nine-site certificates for the correction
 -/
 
 open Matrix Set Filter Theory Theory.ManyBitPauli UnsolvedTargets UnsolvedTargets.Kitaev
@@ -23,11 +23,11 @@ open Formula
 def ends (N : ℕ) [NeZero N] : Ends N :=
   ⟨localCorrection N 0 adjustBase,localCorrection N 8 adjustShifted⟩
 
-theorem ends_ok (hn : 7 ≤ N) : (ends N).Valid := by
+theorem ends_ok (hn : 9 ≤ N) : (ends N).Valid := by
   constructor
   · simpa only [ends,Nat.cast_zero,zero_div] using
-      certificate (x:=adjustBase) (e:=0) hn widthBase massBase evenBase (positiveBase hn)
-  · exact certificate (x:=adjustShifted) (e:=8) hn widthShifted massShifted evenShifted
+      certificate (x:=adjustBase) (e:=0) hn widthBase (normBase hn) evenBase (positiveBase hn)
+  · exact certificate (x:=adjustShifted) (e:=8) hn widthShifted (normShifted hn) evenShifted
       (positiveShifted hn)
 
 theorem ends_even (N : ℕ) [NeZero N] (s : ℝ) : EvenOp ((ends N).mix s) :=

@@ -1,3 +1,4 @@
+import Kitaev.Stages.Drive
 import Kitaev.Stages.Gauge
 
 /-!
@@ -20,7 +21,7 @@ def slice (N : ℕ) [NeZero N] (a s : ℝ) (B : Set ℝ) :=
   ∫ t in B, f t • evolve (scaled N a s) (timeScale*t) (piece N)
 
 def cut (N : ℕ) [NeZero N] (a q s : ℝ) :=
-  Q N a q s + (shift N).S (slice N a s (box q))
+  (9/10:ℝ) • Q N a q s + (shift N).S (Feed.bare N + slice N a s (box q))
 
 theorem slice_cont (hn : 2 < N) (a : ℝ) (B : Set ℝ) :
     Continuous fun s => slice N a s B := by
@@ -33,7 +34,8 @@ theorem slice_cont (hn : 2 < N) (a : ℝ) (B : Set ℝ) :
   exact (continuous_const (y:=f t)).smul (evolve_cont (scaled_cont a) continuous_const (piece N))
 
 theorem cut_cont (hn : 2 < N) (a q : ℝ) : Continuous (cut N a q) :=
-  (Q_cont hn a q).add ((shift N).sumL.continuous.comp (slice_cont hn a _))
+  ((continuous_const (y:=(9/10:ℝ))).smul (Q_cont hn a q)).add
+    ((shift N).sumL.continuous.comp ((continuous_const (y:=Feed.bare N)).add (slice_cont hn a _)))
 
 theorem slice_norm (hn : 2 < N) (a s : ℝ) (B : Set ℝ) :
     ‖slice N a s B‖ ≤ ‖piece N‖ := by
@@ -46,9 +48,15 @@ theorem slice_norm (hn : 2 < N) (a s : ℝ) (B : Set ℝ) :
   exact mul_le_of_le_one_left (norm_nonneg _) v
 
 theorem cut_norm (hn : 2 < N) (a q s : ℝ) :
-    ‖cut N a q s‖ ≤ N*(‖a‖*(‖group N‖*timeScale*64)) + N*‖piece N‖ :=
-  (norm_add_le ..).trans (add_le_add (Q_norm hn _ _ _) (((shift N).S_norm _).trans
-    (mul_le_mul_of_nonneg_left (slice_norm hn _ _ _) (by positivity))))
+    ‖cut N a q s‖ ≤ N*(‖a‖*(203/800*timeScale*64)) + N*(7/20+‖piece N‖) := by
+  unfold cut
+  apply (norm_add_le ..).trans
+  apply add_le_add
+  · rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num)]
+    exact (mul_le_of_le_one_left (norm_nonneg _) (by norm_num : (9/10:ℝ) ≤ 1)).trans (Q_norm hn _ _ _)
+  · apply ((shift N).S_norm _).trans
+    exact mul_le_mul_of_nonneg_left ((norm_add_le ..).trans
+      (add_le_add Feed.bare_bound (slice_norm hn _ _ _))) (by positivity)
 
 theorem slice_sa (hn : 2 < N) (a s : ℝ) (B : Set ℝ) :
     IsSelfAdjoint (slice N a s B) := by
@@ -64,16 +72,20 @@ theorem slice_sa (hn : 2 < N) (a s : ℝ) (B : Set ℝ) :
   exact congrArg (fun z => f t • z) (evolve_sa (piece_sa hn) (scaled N a s) _).star_eq
 
 theorem cut_sa (hn : 2 < N) (a q s : ℝ) : IsSelfAdjoint (cut N a q s) := by
-  refine (Q_sa hn _ _ _).add ?_
-  rw [isSelfAdjoint_iff,Shift.S_star,(slice_sa hn _ _ _).star_eq]
+  refine ((IsSelfAdjoint.all _).smul (Q_sa hn _ _ _)).add ?_
+  rw [isSelfAdjoint_iff,Shift.S_star,(Feed.bare_sa.add (slice_sa hn _ _ _)).star_eq]
 
-theorem gauged_sub (hn : 2 < N) (a q s : ℝ) :
+theorem gauged_sub (hn : 9 ≤ N) (a q : ℝ) {s : ℝ} (hs : s ∈ Icc 0 (1/620)) :
     gauged N a s - cut N a q s =
-      G N a s - Q N a q s + (shift N).S (slice N a s (box q)ᶜ) := by
-  rw [gauged,cut,← gauge_sum hn,low,
-    ← integral_add_compl (s:=box q) measurableSet_Ioc (low_int (scaled_sa hn _ _) _),
-    Shift.S_add]
-  unfold slice
+      (9/10:ℝ) • (carrier N a s - Q N a q s) + (shift N).S (slice N a s (box q)ᶜ) := by
+  have k := gauge_sum hn a s
+  have d : low (scaled N a s) (piece N) = slice N a s (box q) + slice N a s (box q)ᶜ := by
+    rw [low,← integral_add_compl (s:=box q) measurableSet_Ioc
+      (low_int (scaled_sa (show 2 < N by omega) a s) (piece N))]
+    rfl
+  rw [d,Shift.S_add] at k
+  rw [gauged,cut,Shift.S_add,Feed.bare_sum hn,smul_sub,carrier_eq hn hs,
+    sub_eq_iff_eq_add.mp k.symm]
   abel
 
 section

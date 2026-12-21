@@ -21,7 +21,7 @@ noncomputable section
 variable {N : ℕ} [NeZero N] {u x : Register N} {a b q t D J K U V : ℝ} {m n R B : ℕ}
 
 structure Reachable (u : Register N) (a b J K U V : ℝ) (R B : ℕ) : Prop extends Travel u a b J K U V where
-  stop : b ≤ 1/640
+  stop : b ≤ 1/620
   reserve : exposure b J ≤ 47/20000
   small : 8000 ≤ R
   large : R ≤ 2700000

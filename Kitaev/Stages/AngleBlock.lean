@@ -1,5 +1,5 @@
-import Kitaev.Stages.Drive
-import Kitaev.Stages.RotTaylor
+import Kitaev.Stages.Grouping
+import Kitaev.Stages.SpinAngle
 
 /-!
 # Local term of the additional generator
@@ -17,35 +17,7 @@ noncomputable section
 namespace Rotor
 variable {N : ℕ} [NeZero N]
 
-def piece (N : ℕ) [NeZero N] :=
-  (-Complex.I) • ((1/8:ℝ) • part N 0)
-
-theorem piece_sa (hn : 2 < N) : IsSelfAdjoint (piece N) := by
-  rw [isSelfAdjoint_iff,piece,star_smul,star_smul,part_skew hn]
-  simp
-
-theorem piece_even : EvenOp (piece N) :=
-  ((part_even _).smul_right _).smul_right _
-
-theorem piece_off : Off 0 4 (piece N) := by
-  intro i g hg hi
-  exact (((part_here 0).off (by omega) (by omega) i g hg hi).smul_right _).smul_right _
-
-theorem piece_bound (hn : 1 < N) : ‖piece N‖ ≤ 177/1000 := by
-  rw [piece,norm_smul,norm_neg,Complex.norm_I,one_mul,norm_smul,Real.norm_eq_abs,
-    abs_of_pos (by norm_num)]
-  linarith [part_size hn 0]
-
-theorem piece_sum : (shift N).S (piece N) = angle N := by
-  rw [piece,angle,W,← Shift.S_real]
-  simp [Shift.S,Finset.smul_sum]
-
-theorem angle_even : EvenOp (angle N) := by
-  rw [← piece_sum,Shift.S]
-  apply Commute.sum_right
-  exact fun i _ => EvenOp.shift piece_even i
-
-theorem piece_tail (hN : 7 < N) {s : ℝ} (hs : s ∈ Icc 0 (1/640))
+theorem piece_tail (hN : 7 < N) {s : ℝ} (hs : s ∈ Icc 0 (1/620))
     (u : ℝ) (k : ℕ) :
     tail (reach u + 15*k) (evolve (H N s) u (piece N)) ≤
       (1/2000)*(1/16:ℝ)^k := by
@@ -71,7 +43,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {L : Register N →L[ℝ] E} {c : ℕ → ℝ} {A : ℝ}
 
 theorem piece_test (p : Probe L A c) (hN : 7 < N) {s : ℝ}
-    (hs : s ∈ Icc 0 (1/640)) (u : ℝ) :
+    (hs : s ∈ Icc 0 (1/620)) (u : ℝ) :
     ‖L (evolve (H N s) u (piece N))‖ ≤ 361/500*A*c (reach u) := by
   apply (p.localize (v:=177/1000) (n:=reach u) (ε:=1/2000) (by norm_num) (by unfold reach;omega)
     (evolve_sa (piece_sa (by omega)) _ _)

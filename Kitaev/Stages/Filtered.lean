@@ -46,7 +46,7 @@ theorem width_exp (hq : 1 ≤ q) (v : ℝ) :
   field_simp
   linarith
 
-theorem Reachable.range (p : Reachable u a b J K U V R B) : b ∈ Icc 0 (1/640) :=
+theorem Reachable.range (p : Reachable u a b J K U V R B) : b ∈ Icc 0 (1/620) :=
   ⟨p.start,p.stop.trans (by norm_num)⟩
 
 theorem Reachable.block_localized (p : Reachable u a b J K U V R B) (hn : 4 < N) (hq : 1 ≤ q)

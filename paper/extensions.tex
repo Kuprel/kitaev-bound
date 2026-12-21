@@ -537,8 +537,9 @@ $[1.254,1.274]$ & 12 & $0.0029$ & $5.92$ & $10^{-8}$\\
 The intervals cover $[1.225,1.274]$ and $1.274>4/\pi$. This proves Theorem~6.\hfill$\square$
 
 \subsection{Checking the finite matrices}
-The files in \code{checks/majorana/} give the coefficients and both
-corrections as scaled integers. The verifier uses
+This part of Theorem~6 uses a separate exact integer calculation.
+The files in \code{checks/majorana/} give the scaled coefficients
+and both corrections. The verifier uses
 $\gamma_{2j}=Z_0\cdots Z_{j-1}X_j$ and
 $\gamma_{2j+1}=Z_0\cdots Z_{j-1}Y_j$ on the block.
 It separates both parity sectors and replaces each complex matrix
@@ -699,7 +700,7 @@ For $N\ge2^{30}$ this gives
 \begin{equation}\label{eq:exp-wide}
   0\le E_N(\alpha)\le
   \begin{cases}
-    2^{-N/2615} &\text{on } [0.49925,1/2],\\
+    2^{-N/2504} &\text{on } [0.4992,1/2],\\
     2^{-N/325}  &\text{on } [1/2-1/9999,1/2].
   \end{cases}
 \end{equation}
@@ -733,7 +734,7 @@ probability at most $2e^{-T\delta/2}$. Thus
  \frac{4E_N}{N^2}\le256\,2^{-m}e^{4.1T}+6e^{-T\delta/2}.
 \]
 Taking $T=m\log 2/(4.1+\delta/2)$ gives \eqref{eq:exponential}.
-For the two intervals take $(\delta,k)=(0.00628,2614)$ and
+For the two intervals take $(\delta,k)=(0.00656,2503)$ and
 $(0.051,324)$, respectively. Theorems~1 and~5 supply these gap bounds.
 In both cases $\delta/(8.2+\delta)>2/k$ and $m\ge(N-4)/2$.
 For $N\ge2^{30}$,
@@ -1473,7 +1474,7 @@ vanishing on an \emph{entire} interval. Here the length of the
 changed region is fixed while the surrounding ring grows. The gap
 in this test may tend to zero.
 
-Set $a_0=0.49925$. For $3\le m<N-1$ use the charge in
+Set $a_0=0.4992$. For $3\le m<N-1$ use the charge in
 Appendix~\ref{app:flat} with $x_j=t$ for $0\le j<m$ and $x_j=a_0$
 otherwise. Let $\gamma_{N,m}(t)$ be the third eigenvalue of
 $H(x)$ minus the first, counting multiplicity. Define

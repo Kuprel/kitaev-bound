@@ -44,7 +44,7 @@ def line(c, x, y, u, v, color, width=1):
     c.line(x, y, u, v)
 
 
-def bounds(file='spin-bounds', lower=.4601, upper=.49925):
+def bounds(file='spin-bounds', lower=.4601, upper=.4992):
     """Show the two proved intervals on a single linear axis."""
     c = figure(file, 86, 'Bounds on the first zero of the ground energy density')
 

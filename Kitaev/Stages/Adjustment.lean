@@ -4,9 +4,9 @@ import Kitaev.Stages.RotTaylor
 /-!
 # The correction to the scalar part of the energy
 
-The combination on seven sites equals a quadratic commutator
+The combination on nine sites equals a quadratic commutator
 correction plus a translated difference. Its coefficient of the
-reference Hamiltonian is 64.
+reference Hamiltonian is 160.
 -/
 
 open Matrix Set Filter Theory Theory.ManyBitPauli UnsolvedTargets UnsolvedTargets.Kitaev
@@ -29,13 +29,13 @@ theorem S_one : (shift N).S (1:Register N) = (N:ℝ) • (1:Register N) :=
   (shift N).S_fixed fun _ => map_one _
 
 def target (N : ℕ) [NeZero N] (s : ℝ) :=
-   (64:ℝ) • H N 0 - D (totalV N) - (1/2:ℝ) • (D (D (H N 0)) + s • D (D (totalV N))) -
-     (73/1000:ℝ) • ((N:ℝ) • (1:Register N))
+   (160:ℝ) • H N 0 - D (totalV N) - (1/2:ℝ) • (D (D (H N 0)) + s • D (D (totalV N))) -
+     (3/25:ℝ) • ((N:ℝ) • (1:Register N))
 
 namespace Formula
 
 def localCorrection (N : ℕ) [NeZero N] (e : ℕ) (x : Formula) :=
-  (1/128000000:ℝ) • (panel e 9344000 x).op N 0
+  (1/131072000:ℝ) • (panel e 15728640 x).op N 0
 
 theorem total_balance (x : Formula) : (shift N).S ((balance x).op N 0) = 0 := by
   rw [balance,op_diff,Shift.S_sub,op,zero_add,translate x 1,Shift.S_t,sub_self]
@@ -47,35 +47,35 @@ theorem scalar (c : ℤ) (x : Formula) : (shift N).S ((scale c x).op N 0) =
 theorem total_fixed : (shift N).S (fixed.op N 0) = (4:ℝ) • H N 0 - (N:ℝ) • (1:Register N) := by
   rw [fixed_eq,Shift.S_sub,Shift.S_real,S_one,H]
 
-theorem linear_once (hN : 7 ≤ N) :
-    (shift N).S ((stencil 3 linear).op N 0) = (16:ℝ) • D (totalV N) := by
-  rw [op_stencil _ _ (by omega) (by decide) (by decide) (by decide),linear_eq,Shift.S_sub,
+theorem linear_once (hN : 9 ≤ N) :
+    (shift N).S ((stencil 3 linear).op N 0) = (256:ℝ) • D (totalV N) := by
+  rw [op_stencil _ _ (by decide) (by omega) (by decide) (by decide) (by decide),linear_eq,Shift.S_sub,
     Shift.S_real,S_one,D_sub,D_scale,D_scale,D_one,smul_zero,sub_zero,smul_smul,totalV]
   norm_num
 
-theorem linear_twice (hN : 7 ≤ N) :
-    (shift N).S ((stencil 5 (stencil 3 linear)).op N 0) = (128:ℝ) • D (D (totalV N)) := by
-  rw [op_stencil _ _ hN (by decide) (by decide) (by decide),linear_once hN,D_scale,smul_smul]
+theorem linear_twice (hN : 9 ≤ N) :
+    (shift N).S ((stencil 6 (stencil 3 linear)).op N 0) = (32768:ℝ) • D (D (totalV N)) := by
+  rw [op_stencil _ _ (by decide) hN (by decide) (by decide) (by decide),linear_once hN,D_scale,smul_smul]
   norm_num
 
-theorem fixed_twice (hN : 7 ≤ N) :
-    (shift N).S ((stencil 5 (stencil 3 fixed)).op N 0) = (256:ℝ) • D (D (H N 0)) := by
-  rw [op_stencil _ _ hN (by decide) (by decide) (by decide),
-    op_stencil _ _ (by omega) (by decide) (by decide) (by decide),total_fixed,
+theorem fixed_twice (hN : 9 ≤ N) :
+    (shift N).S ((stencil 6 (stencil 3 fixed)).op N 0) = (65536:ℝ) • D (D (H N 0)) := by
+  rw [op_stencil _ _ (by decide) hN (by decide) (by decide) (by decide),
+    op_stencil _ _ (by decide) (by omega) (by decide) (by decide) (by decide),total_fixed,
     D_sub,D_scale,D_scale,D_scale,D_one,smul_zero,sub_zero,D_scale,smul_smul,smul_smul]
   norm_num
 
 set_option maxHeartbeats 500000 in
-theorem edge_total (hN : 7 ≤ N) (e : ℕ) :
+theorem edge_total (hN : 9 ≤ N) (e : ℕ) :
     (shift N).S ((edge e).op N 0) =
-    (8192000000:ℝ) • H N 0 - (128000000:ℝ) • D (totalV N) -
-      (64000000:ℝ) • (D (D (H N 0)) + ((e:ℝ)/1000) • D (D (totalV N))) := by
+    (20971520000:ℝ) • H N 0 - (131072000:ℝ) • D (totalV N) -
+      (65536000:ℝ) • (D (D (H N 0)) + ((e:ℝ)/1000) • D (D (totalV N))) := by
   rw [edge,op,Shift.S_add,scalar,op,Shift.S_add,show one.op N 0 = 1 from rfl,total_fixed,S_one,
     op,Shift.S_add,scalar,linear_once hN,op,Shift.S_add,scalar,fixed_twice hN,scalar,linear_twice hN]
   push_cast
   module
 
-theorem correction_total (hN : 7 ≤ N) (e : ℕ) (x : Formula) :
+theorem correction_total (hN : 9 ≤ N) (e : ℕ) (x : Formula) :
     (shift N).S (localCorrection N e x) = target N (e/1000) := by
   rw [localCorrection,Shift.S_real,panel,op,Shift.S_add,total_balance,add_zero,op,Shift.S_add,
     edge_total hN,scalar,op,S_one,target]

@@ -1,3 +1,4 @@
+import Kitaev.Stages.GroupBound
 import Kitaev.Stages.Discount
 
 /-!
@@ -28,16 +29,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {L : Register N →L[ℝ] E}
 
 theorem window_bound (w : Window a q l) (p : Probe L D (crossCost (width l q)))
-    (hN : 18 < N) (hs : s ∈ Icc 0 (1/640)) (hd : 1 ≤ d) (hq : d ≤ q) (t : ℝ) :
-    ‖L (window (a • H N s) (group N) t)‖ ≤
+    (hN : 18 < N) (hs : s ∈ Icc 0 (1/620)) (hd : 1 ≤ d) (hq : d ≤ q) (t : ℝ) :
+    ‖L (window (a • H N s) (Rotor.Feed.packet N s) t)‖ ≤
       321000*(a*D)*d^2*primitive (a/l) (|t|/d) := by
   have h := p.pos
   have hp := one_pos.trans_le hd
   let C := 5123/5000*D*(783*a*d)
-  have b (u : ℝ) : ‖L (evolve (a • H N s) u (group N))‖ ≤
+  have b (u : ℝ) : ‖L (evolve (a • H N s) u (Rotor.Feed.packet N s))‖ ≤
       C * rise (a/l) (|u|/(400*d)) := by
     rw [evolve_scaled]
-    apply (group_test p (Fine.cross w.allowed) hN hs _).trans
+    apply (block_test (Rotor.Feed.packet_off s) (Rotor.Feed.packet_norm s) (Rotor.Feed.packet_sa s)
+      (Rotor.Feed.packet_even s) p (Fine.cross w.allowed) hN hs _).trans
     unfold C
     rw [mul_assoc (5123/5000*D)]
     exact mul_le_mul_of_nonneg_left (w.main hd hq u) (by positivity)
@@ -61,15 +63,16 @@ theorem window_bound (w : Window a q l) (p : Probe L D (crossCost (width l q)))
   linarith [show 0 ≤ a*D*d^2*primitive (a/l) (|t|/d) by positivity]
 
 theorem central (w : Window a q l) (p : Probe L D (crossCost (width l q)))
-    (hN : 18 < N) (hs : s ∈ Icc 0 (1/640)) (t : ℝ) :
-    ‖L (window (a • H N s) (group N) t)‖ ≤
+    (hN : 18 < N) (hs : s ∈ Icc 0 (1/620)) (t : ℝ) :
+    ‖L (window (a • H N s) (Rotor.Feed.packet N s) t)‖ ≤
       321000*(a*D)*primitive (a/l) |t| -
         31960*(Rebate.shiftCost a*D)*Rebate.area (a/l) (a/l) 4 |t| := by
   rw [window,← L.intervalIntegral_comp_comm (evol_int ..)]
   apply Rebate.window_le (rise_cont _) (primitive_deriv _) (primitive_zero _)
   intro u
   rw [evolve_scaled]
-  apply (group_test p (Fine.cross w.allowed) hN hs _).trans
+  apply (block_test (Rotor.Feed.packet_off s) (Rotor.Feed.packet_norm s) (Rotor.Feed.packet_sa s)
+      (Rotor.Feed.packet_even s) p (Fine.cross w.allowed) hN hs _).trans
   let X := rise (a/l) (|u|/400)
   let Y := Rebate.value (a/l) (a/l) 4 (|u|/400)
   have nn : 0 ≤ Y := Rebate.value_nn w.ratio.1 w.ratio.1 (by norm_num) (by positivity)
@@ -82,8 +85,8 @@ theorem central (w : Window a q l) (p : Probe L D (crossCost (width l q)))
   exact (Rebate.compare (S:=321000) (by norm_num) h p.pos x f).trans_eq (by unfold X Y;ring)
 
 theorem distant (w : Window a q l) (p : Probe L D (crossCost (width l q)))
-    (hN : 18 < N) (hs : s ∈ Icc 0 (1/640)) (ht : 9 ≤ |t|) (g : |t| ≤ 9*q) :
-    ‖L (window (a • H N s) (group N) t)‖ ≤ 558*10^16*(a*D)*t^2 := by
+    (hN : 18 < N) (hs : s ∈ Icc 0 (1/620)) (ht : 9 ≤ |t|) (g : |t| ≤ 9*q) :
+    ‖L (window (a • H N s) (Rotor.Feed.packet N s) t)‖ ≤ 558*10^16*(a*D)*t^2 := by
   have hd := p.pos
   have ha := w.pos
   apply (window_bound w p hN hs (by linarith : 1 ≤ |t|/9) (by linarith) t).trans
@@ -93,15 +96,16 @@ theorem distant (w : Window a q l) (p : Probe L D (crossCost (width l q)))
   linarith [show 0 ≤ a*D*t^2 by positivity]
 
 theorem outside (w : Window a q l) (p : Probe L D (fullCost (width l q) m))
-    (hN : 18 < N) (hs : s ∈ Icc 0 (1/640)) (hm : (m:ℝ) ≤ 1800000*q^2)
+    (hN : 18 < N) (hs : s ∈ Icc 0 (1/620)) (hm : (m:ℝ) ≤ 1800000*q^2)
     (ht : 9*q ≤ |t|) :
-    ‖L (window (a • H N s) (group N) t)‖ ≤ 96000000*q*D*t^2 := by
+    ‖L (window (a • H N s) (Rotor.Feed.packet N s) t)‖ ≤ 96000000*q*D*t^2 := by
   have hd := p.pos
   have hp : 0 < q := one_pos.trans_le w.unit
   have b (u : ℝ) (hu : u ∈ Ι 0 (timeScale*t)) :
-      ‖L (evolve (a • H N s) u (group N))‖ ≤ 5123/5000*D*(220000*q* |t|) := by
+      ‖L (evolve (a • H N s) u (Rotor.Feed.packet N s))‖ ≤ 5123/5000*D*(220000*q* |t|) := by
     rw [evolve_scaled]
-    exact (group_test p (Fine.full w.allowed _) hN hs _).trans (mul_le_mul_of_nonneg_left
+    exact (block_test (Rotor.Feed.packet_off s) (Rotor.Feed.packet_norm s) (Rotor.Feed.packet_sa s)
+      (Rotor.Feed.packet_even s) p (Fine.full w.allowed _) hN hs _).trans (mul_le_mul_of_nonneg_left
       (w.late hm ht (interval_length hu)) (by positivity))
   rw [window,← L.intervalIntegral_comp_comm (evol_int ..)]
   apply (intervalIntegral.norm_integral_le_of_norm_le_const b).trans

@@ -1,3 +1,4 @@
+import Kitaev.Stages.ProofData
 import Kitaev.Stages.Continue
 
 /-!
@@ -22,66 +23,11 @@ noncomputable section
 
 namespace Cert
 
-/-- Fixed-point representation of a node. The fields j, l, u and v encode
-the four accumulated bounds J, K, U and V. The last field k encodes the
-coefficient of the reference Hamiltonian in the lower bound. -/
-structure Mark where
-  s : ℕ
-  a : ℕ
-  j : ℕ
-  l : ℕ
-  u : ℕ
-  v : ℕ
-  k : ℕ
-  deriving DecidableEq
-
 def Mark.eval (x : Mark) : Node :=
   ⟨x.s/10^9,x.a/10^5,x.j/10^6,x.l/10^6,x.u/10^6,x.v/10^12,x.k/10^8⟩
 
-def first : Mark := ⟨0,41100,0,0,0,0,10^8⟩
-
-/-- One transition to `out`, with multiplier d, duration t in ticks,
-radius r, taper half length b and reserve c/20. -/
-structure Row where
-  out : Mark
-  d : ℕ
-  t : ℕ
-  r : ℕ
-  b : ℕ
-  c : ℕ
-
-/-- Numerator of the charge in units of 1/(1200 d² 10²⁷ (2 b)²). -/
-def chargeNumerator (d t b : ℕ) :=
-  (3*t*10^18 + 3*d*t^2*10^9 + d^2*t^3)*(171*d+520)*(2*b)^2 +
-    200*d*(6*d*10^13*(2*b)^2+1875*10^15*d^2*t)
-
-/-- Each group is the corresponding part of `Step` after clearing denominators.
-The rational exponential estimate is justified in `radius_reserve`. -/
-def accepts (x : Mark) (w : Row) : Bool :=
-  let y := w.out
-  decide (640*y.s ≤ 10^9 ∧ w.t ≤ 50000 ∧ x.s+w.t = y.s ∧ x.a ≤ y.a ∧ 1 ≤ y.a ∧ y.a ≤ 1000000 ∧
-    -- Exposure and the four accumulated costs.
-    86250*y.s + 1000*y.j ≤ 270250000000 ∧
-    10^13*x.j + (36920*y.a+2983*10^5)*y.a*w.t ≤ 10^13*y.j ∧
-    10^18*x.l + (41200*y.a+2830*10^5)*y.a^2*w.t ≤ 10^18*y.l ∧
-    10^28*x.u + (44420*y.a+2545*10^5)*y.a^4*w.t ≤ 10^28*y.u ∧
-    10^82*x.v + 24341*y.a^17*w.t ≤ 10^82*y.v ∧
-    -- Taper, radius and the two spatial windows.
-    400 ≤ w.b ∧ w.b ≤ 22000 ∧ 2800 ≤ w.r ∧ w.r ≤ 850000 ∧
-    (104+w.b)*10^11+975*(y.a*(29*10^6+y.j)+10^5*y.l) ≤ (3*w.r+4096)*10^11 ∧
-    (108+w.b)*2000*10^11*y.a^14 + 585*
-      (y.a^15*(100*10^6*w.c+979*y.j)+870*10^5*y.l*y.a^14+
-       1000*(10^15*y.u*y.a^12+10^69*y.v)) ≤ w.r*2000*10^11*y.a^14 ∧
-    -- Leakage, multiplier and retained gap.
-    w.d*(63*105127^w.c+21*10^8*100000^w.c) ≤ 20*10^6*105127^w.c ∧
-    210 ≤ w.d ∧ w.d ≤ 6500 ∧ y.k ≤ x.k ∧ 50001*10^13 ≤ 123874*y.a*y.k ∧
-    -- The available coefficient pays for this step.
-    120000000*w.d^2*10^18*(2*w.b)^2*(10^9+w.d*w.t)*y.k +
-      (3335600*w.r+282000000+12171*y.a)*10^8*chargeNumerator w.d w.t w.b ≤
-        120000000*w.d^2*10^27*(2*w.b)^2*x.k)
-
 theorem charge_exact (B : TaperBlock) {d : ℕ} (hd : 210 ≤ d) (t : ℕ) :
-    charge B d ((t:ℝ)/10^9) = (chargeNumerator d t B.half:ℝ)/(1200*d^2*10^27*(2*B.half)^2) := by
+    charge B d ((t:ℝ)/10^9) = (chargeNumerator d t B.half:ℝ)/(12000*d^2*10^27*(2*B.half)^2) := by
   have hp : (0:ℝ) < B.half := by exact_mod_cast (show 0 < B.half by have := B.lo;omega)
   have p : (0:ℝ) < d := by exact_mod_cast (show 0 < d by omega)
   unfold charge drift curvature penalty size chargeNumerator
@@ -90,8 +36,8 @@ theorem charge_exact (B : TaperBlock) {d : ℕ} (hd : 210 ≤ d) (t : ℕ) :
   ring
 
 theorem radius_reserve (c d : ℕ)
-    (h : d*(63*105127^c+21*10^8*100000^c) ≤ 20*10^6*105127^c) :
-    d*(63/10^9+21/10*exp (-(c/20))) ≤ 20/1000 := by
+    (h : d*(51*105127^c+171*10^7*100000^c) ≤ 20*10^6*105127^c) :
+    d*(51/10^9+171/100*exp (-(c/20))) ≤ 20/1000 := by
   have k : 105127/100000 ≤ exp (1/20) := by
     apply le_trans _ (sum_le_exp_of_nonneg (by norm_num) 5)
     norm_num [Finset.sum_range_succ,Nat.factorial]
@@ -181,10 +127,6 @@ theorem accepts_step (x : Mark) (w : Row) (h : accepts x w = true) :
     field_simp
     linarith only [z]
 
-def check (x y : Mark) : List Row → Bool
-  | [] => decide (x=y)
-  | w :: ws => accepts x w && check w.out y ws
-
 variable {N : ℕ} [NeZero N] {x y : Mark}
 
 theorem check_covers (hn : 1073741824 ≤ N) (hx : Covers N x.eval)
@@ -202,6 +144,42 @@ theorem initial (hn : 1073741824 ≤ N) : Covers N first.eval := by
   have e : first.eval = origin := by norm_num [Mark.eval,first,origin]
   rw [e]
   exact start hn
+
+theorem covers_stop4998 {N : ℕ} [NeZero N] (hn : 1073741824 ≤ N) :
+    Covers N stop4998.eval :=
+  check_covers hn (initial hn) valid_stop4998
+
+theorem covers_stop4997 {N : ℕ} [NeZero N] (hn : 1073741824 ≤ N) :
+    Covers N stop4997.eval :=
+  check_covers hn (covers_stop4998 hn) valid_stop4997
+
+theorem covers_stop4996 {N : ℕ} [NeZero N] (hn : 1073741824 ≤ N) :
+    Covers N stop4996.eval :=
+  check_covers hn (covers_stop4997 hn) valid_stop4996
+
+theorem covers_stop4995 {N : ℕ} [NeZero N] (hn : 1073741824 ≤ N) :
+    Covers N stop4995.eval :=
+  check_covers hn (covers_stop4996 hn) valid_stop4995
+
+theorem covers_stop4994 {N : ℕ} [NeZero N] (hn : 1073741824 ≤ N) :
+    Covers N stop4994.eval :=
+  check_covers hn (covers_stop4995 hn) valid_stop4994
+
+theorem covers_stop4993 {N : ℕ} [NeZero N] (hn : 1073741824 ≤ N) :
+    Covers N stop4993.eval :=
+  check_covers hn (covers_stop4994 hn) valid_stop4993
+
+theorem covers_stop49925 {N : ℕ} [NeZero N] (hn : 1073741824 ≤ N) :
+    Covers N stop49925.eval :=
+  check_covers hn (covers_stop4993 hn) valid_stop49925
+
+theorem covers_stop499247 {N : ℕ} [NeZero N] (hn : 1073741824 ≤ N) :
+    Covers N stop499247.eval :=
+  check_covers hn (covers_stop49925 hn) valid_stop499247
+
+theorem covers_stop4992 {N : ℕ} [NeZero N] (hn : 1073741824 ≤ N) :
+    Covers N stop4992.eval :=
+  check_covers hn (covers_stop499247 hn) valid_stop4992
 
 end Cert
 

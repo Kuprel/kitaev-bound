@@ -31,13 +31,13 @@ theorem patch_cont (p : Ends N) (B : TaperBlock) (b d k : ℝ) :
   unfold patch poly D tailPiece reserve rebate delay Ends.mix tilt
   fun_prop
 
-theorem tailPiece_below (hp : p.Valid) (hn : 5 ≤ N) (w : Allowed s r k) :
-    (rebate s r k-65*r*s*(5/4)) • (1:Register N) ≤ tailPiece p s r k := by
+theorem tailPiece_below (hp : p.Valid) (hn : 6 ≤ N) (w : Allowed s r k) :
+    (rebate s r k-162*r*s*(8/5)) • (1:Register N) ≤ tailPiece p s r k := by
   have a := smul_nonneg (amp_pos r).le (hp.inside w.short).nonneg
   have b := smul_nonneg w.ref.1 (h0_nn (show 2 < N by omega))
   have c := smul_le_smul_of_nonneg_left
     (leR (D_sa (by omega) Vself) (DV_bound hn)) w.beta.1
-  rw [tailPiece,sub_smul,mul_smul (65*r*s),sub_eq_add_neg,add_comm]
+  rw [tailPiece,sub_smul,mul_smul (162*r*s),sub_eq_add_neg,add_comm]
   apply add_le_add_left
   exact (neg_le_neg c).trans (by rw [sub_eq_add_neg];exact le_add_of_nonneg_left (add_nonneg a b))
 
@@ -46,7 +46,7 @@ theorem amp_inv (r : ℝ) : (amp r)⁻¹ ∈ Icc (0:ℝ) 1 :=
 
 theorem patch_below (hp : p.Valid) (hn : size B < N) (w : Allowed s r k) :
     (-penalty B) • (1:Register N) ≤ patch p B s r k := by
-  have hn' : 9 ≤ N := by have := size_min B;omega
+  have hn' : 12 ≤ N := by have := size_min B;omega
   have a := poly_below (by omega) (source_sa hn _) (source_lower hn w.param)
     (thrice hn' w.param B) w.time.1
   have b := tailPiece_below hp (by omega) w
@@ -57,8 +57,8 @@ theorem patch_below (hp : p.Valid) (hn : size B < N) (w : Allowed s r k) :
   have d := mul_le_of_le_one_left (show 0 ≤ penalty B by unfold penalty;positivity) (amp_inv r).2
   linarith [w.rim]
 
-theorem tailPiece_size (hp : p.Valid) (hn : 5 ≤ N) (w : Allowed s r k) :
-    ‖tailPiece p s r k‖ ≤ 275 := by
+theorem tailPiece_size (hp : p.Valid) (hn : 6 ≤ N) (w : Allowed s r k) :
+    ‖tailPiece p s r k‖ ≤ 185 := by
   unfold tailPiece
   apply (norm_add_le ..).trans
   apply (add_le_add_left (norm_sub_le ..) _).trans
@@ -75,11 +75,11 @@ theorem tailPiece_size (hp : p.Valid) (hn : 5 ≤ N) (w : Allowed s r k) :
   have := w.ref.1
   have := w.beta.1
   calc
-    _ ≤ (501:ℝ)/500*270 + 1*1 + 1/1000*(5/4) + 1*1 := by gcongr
+    _ ≤ (201:ℝ)/200*180 + 2*1 + 2/1000*(8/5) + 1*1 := by gcongr
     _ ≤ _ := by norm_num
 
-theorem poly_size (hn : 9 ≤ N) (w : Allowed s r k) (B : TaperBlock) :
-    ‖poly (source N B (tilt s r)) (delay r)‖ ≤ 1051/1000 := by
+theorem poly_size (hn : 12 ≤ N) (w : Allowed s r k) (B : TaperBlock) :
+    ‖poly (source N B (tilt s r)) (delay r)‖ ≤ 714/1000 := by
   unfold poly
   apply (norm_add_le ..).trans
   apply (add_le_add_left (norm_add_le ..) _).trans
@@ -89,13 +89,13 @@ theorem poly_size (hn : 9 ≤ N) (w : Allowed s r k) (B : TaperBlock) :
   have b := w.time.2
   have d := once hn w.param B
   have e := twice hn w.param B
-  have f := source_size (N:=N) w.param B
+  have f := source_size (N:=N) (by omega) w.param B
   calc
-    _ ≤ (1041:ℝ)/1000+51/10000*(19/10)+(51/10000)^2/2*5 := by gcongr
+    _ ≤ (702:ℝ)/1000+51/10000*(23/10)+(51/10000)^2/2*(36/5) := by gcongr
     _ ≤ _ := by norm_num
 
-theorem patch_size (hp : p.Valid) (hn : 9 ≤ N) (w : Allowed s r k) (B : TaperBlock) :
-    ‖patch p B s r k‖ ≤ 1059/1000 := by
+theorem patch_size (hp : p.Valid) (hn : 12 ≤ N) (w : Allowed s r k) (B : TaperBlock) :
+    ‖patch p B s r k‖ ≤ 719/1000 := by
   unfold patch
   apply (norm_add_le ..).trans
   rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (amp_inv r).1,
@@ -106,7 +106,7 @@ theorem patch_size (hp : p.Valid) (hn : 9 ≤ N) (w : Allowed s r k) (B : TaperB
   have d := poly_size hn w B
   have e := tailPiece_size hp (by omega) w
   calc
-    _ ≤ (1:ℝ)*(1051/1000)+(1/200)^2*275 := by gcongr
+    _ ≤ (1:ℝ)*(714/1000)+(1/200)^2*185 := by gcongr
     _ ≤ _ := by norm_num
 end Rotor
 

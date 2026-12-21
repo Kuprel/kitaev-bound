@@ -53,15 +53,16 @@ variable {N : ℕ} [NeZero N] {E : Type*} [NormedAddCommGroup E] [NormedSpace �
   {L : Register N →L[ℝ] E}
 
 theorem central (w : Window a 1 l) (p : Probe L D (crossCost (narrow l)))
-    (hN : 18 < N) (hs : s ∈ Icc 0 (1/640)) (t : ℝ) :
-    ‖L (window (a • H N s) (group N) t)‖ ≤
+    (hN : 18 < N) (hs : s ∈ Icc 0 (1/620)) (t : ℝ) :
+    ‖L (window (a • H N s) (Rotor.Feed.packet N s) t)‖ ≤
       241000*(a*D)*primitive (a/l) |t| -
         31960*(Rebate.shiftCost a*D)*Rebate.area (a/l) ((a/l)^3) (16/3) |t| := by
   rw [window,← L.intervalIntegral_comp_comm (evol_int ..)]
   apply Rebate.window_le (rise_cont _) (primitive_deriv _) (primitive_zero _)
   intro u
   rw [evolve_scaled]
-  apply (group_test p (Fine.cross (allowed w)) hN hs _).trans
+  apply (block_test (Rotor.Feed.packet_off s) (Rotor.Feed.packet_norm s) (Rotor.Feed.packet_sa s)
+      (Rotor.Feed.packet_even s) p (Fine.cross (allowed w)) hN hs _).trans
   let X := rise (a/l) (|u|/400)
   let Y := Rebate.value (a/l) ((a/l)^3) (16/3) (|u|/400)
   have nn : 0 ≤ Y := Rebate.value_nn w.ratio.1 (pow_nonneg w.ratio.1 3) (by norm_num) (by positivity)
@@ -74,14 +75,15 @@ theorem central (w : Window a 1 l) (p : Probe L D (crossCost (narrow l)))
   exact (Rebate.compare (S:=241000) (by norm_num) h p.pos x f).trans_eq (by unfold X Y;ring)
 
 theorem outside (w : Window a 1 l) (p : Probe L D (fullCost (narrow l) m))
-    (hN : 18 < N) (hs : s ∈ Icc 0 (1/640)) (hm : (m:ℝ) ≤ 1800000)
+    (hN : 18 < N) (hs : s ∈ Icc 0 (1/620)) (hm : (m:ℝ) ≤ 1800000)
     (ht : 6 ≤ |t|) :
-    ‖L (window (a • H N s) (group N) t)‖ ≤ 140000000*D*t^2 := by
+    ‖L (window (a • H N s) (Rotor.Feed.packet N s) t)‖ ≤ 140000000*D*t^2 := by
   have hd := p.pos
   have b (u : ℝ) (hu : u ∈ Ι 0 (timeScale*t)) :
-      ‖L (evolve (a • H N s) u (group N))‖ ≤ 5123/5000*D*(320000* |t|) := by
+      ‖L (evolve (a • H N s) u (Rotor.Feed.packet N s))‖ ≤ 5123/5000*D*(320000* |t|) := by
     rw [evolve_scaled]
-    exact (group_test p (Fine.full (allowed w) _) hN hs _).trans (mul_le_mul_of_nonneg_left
+    exact (block_test (Rotor.Feed.packet_off s) (Rotor.Feed.packet_norm s) (Rotor.Feed.packet_sa s)
+      (Rotor.Feed.packet_even s) p (Fine.full (allowed w) _) hN hs _).trans (mul_le_mul_of_nonneg_left
       (late w hm ht (interval_length hu)) (by positivity))
   rw [window,← L.intervalIntegral_comp_comm (evol_int ..)]
   apply (intervalIntegral.norm_integral_le_of_norm_le_const b).trans

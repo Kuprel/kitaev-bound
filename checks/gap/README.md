@@ -4,9 +4,11 @@ Let $P$ project onto the two lowest states. For $0<\alpha\le1/2$ the physical ga
 
 ## Theorem 1 interval in Lean
 
-[Stages/Result](../../Kitaev/Stages/Result.lean) gives zero density on $[0.49925,1/2]$. For $N\ge2^{30}$, `restored_and_gapped_49925` gives a two-dimensional ground space, $0\le E_N\le2^{-49}/N^2$ and $\Delta_N>0.00628$. On $[0.499247,1/2]$ the numerical gap bound is $0.00501$. There is a uniform positive gap for every $N\ge3$ on both intervals.
+[Stages/Result](../../Kitaev/Stages/Result.lean) gives zero density on $[0.4992,1/2]$. For $N\ge2^{30}$, `restored_and_gapped_4992` gives a two-dimensional ground space, $0\le E_N\le2^{-49}/N^2$ and $\Delta_N>0.00656$. The theorem `all_sizes_gap_4992` gives a uniform positive gap for every $N\ge3$ on the longer interval $[2500000/5008013,1/2]$. The exact endpoint falls below $0.4992$ by $56/3130008125$.
 
-The [eight intervals](../../Kitaev/Stages/Milestones.lean) use a seven-bond reference estimate and 4,002 changes of the transported frame. [ProofData](../../Kitaev/Stages/ProofData.lean) specifies the controls. [Schedule](../../Kitaev/Stages/Schedule.lean) computes the intermediate states and [Check](../../Kitaev/Stages/Check.lean) verifies each step. Check all the endpoints, including the exact fractions and the gap bounds, with `python3 -B checks/gap/check_stages.py`. See [Appendices AF–AM](../../paper/stages.tex).
+The [nine intervals](../../Kitaev/Stages/Milestones.lean) use a seven-bond reference estimate and 4,073 changes of the transported frame. [ProofData](../../Kitaev/Stages/ProofData.lean) specifies the controls. [Schedule](../../Kitaev/Stages/Schedule.lean) computes the intermediate states and [Check](../../Kitaev/Stages/Check.lean) verifies each step. Check all the endpoints, including the exact fractions and the gap bounds, with `python3 -B checks/gap/check_stages.py`. See [Appendices AF–AM](../../paper/stages.tex).
+
+The four-site [rotation](../../Kitaev/Stages/Rotation.lean) gives the local energy estimate using two nine-site endpoint certificates in [ProvedEnds](../../Kitaev/Stages/ProvedEnds.lean). A second four-site operator changes the local terms used to estimate propagation. [CorrectedDrive](../../Kitaev/Stages/CorrectedDrive.lean) and [Gauge](../../Kitaev/Stages/Gauge.lean) prove the identity for the generator. [GroupBound](../../Kitaev/Stages/GroupBound.lean) and [SpinAngle](../../Kitaev/Stages/SpinAngle.lean) use two more nine-site tests and a six-site square. Lean checks all matrix comparisons in the kernel. On the shorter interval $[0.49925,1/2]$ the new [seventh endpoint](../../Kitaev/Stages/Milestones.lean) gives $\Delta_N>0.01887$ for $N\ge2^{30}$.
 
 ## Fixed cutoff in Theorem 5
 
@@ -57,7 +59,7 @@ For $N\ge3$, [PeriodicDoublet](../../Kitaev/PeriodicDoublet.lean) proves strict 
 
 For $0<\alpha<1/2$ and $N\ge4$, the [momentum trial estimate](../../Kitaev/Goldstone/Bound.lean) and [Gapless](../../Kitaev/Gapless.lean) give Theorem 8. The proof uses a [diagonal matrix inequality](../../Kitaev/Goldstone/Diagonal.lean), a [current bound](../../Kitaev/Goldstone/CurrentBound.lean) and a [variational estimate](../../Kitaev/Goldstone/Variational.lean). In particular, $N e(\alpha)\ge2$ implies an excited eigenvalue strictly below $E_N+8\pi/(N\sqrt{e(\alpha)})$. If $N\Delta_N$ is unbounded along any subsequence, then $e(\alpha)=0$. These Lean proofs are part of the main build and replay above.
 
-Theorem 9 is analytic. Gaussian filtering, the common momentum and finite propagation speed give $E_N\le2^{-N/2615}$ on $[0.49925,1/2]$ and $E_N\le2^{-N/325}$ on $[1/2-1/9999,1/2]$ for $N\ge2^{30}$. [constants.py](constants.py) checks the final scalar inequalities for both exponents.
+Theorem 9 is analytic. Gaussian filtering, the common momentum and finite propagation speed give $E_N\le2^{-N/2504}$ on $[0.4992,1/2]$ and $E_N\le2^{-N/325}$ on $[1/2-1/9999,1/2]$ for $N\ge2^{30}$. [constants.py](constants.py) checks the final scalar inequalities for both exponents.
 
 ## Tests for the remaining interval
 

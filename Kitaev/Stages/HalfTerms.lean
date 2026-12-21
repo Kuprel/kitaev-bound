@@ -67,24 +67,24 @@ theorem tb {i j : ℤ} (h : i < j) (k : j+1 < i+N) :
     ZX_far (mod_ne h (by omega)) (mod_ne (by omega) (by omega))
   exact ((c.mul_left (show Commute (X N (i+1)) (X N j) from tt_comm ..)).smul_left _).smul_right _
 
-theorem site_close (hs : s ∈ Icc 0 (1/640)) {i : ℤ} (hz : Commute (onsite N s i) z) :
-    ‖br (onsite N s i) y‖ ≤ 321/640*‖z-y‖ := by
+theorem site_close (hs : s ∈ Icc 0 (1/620)) {i : ℤ} (hz : Commute (onsite N s i) z) :
+    ‖br (onsite N s i) y‖ ≤ 311/620*‖z-y‖ := by
   let Q := (1/4+s/2) • Z N i
   have e (w : Register N) : br (onsite N s i) w = -br Q w := by
     rw [onsite,br_sub',br_eq ((Commute.one_left _).smul_left _),zero_sub]
   have h := br_eq hz
   rw [e,neg_eq_zero] at h
   have k : Commute Q z := sub_eq_zero.mp h
-  have b : ‖Q‖ ≤ 321/1280 := by
+  have b : ‖Q‖ ≤ 311/1240 := by
     unfold Q
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by linarith [hs.1])]
     exact (mul_le_of_le_one_right (by linarith [hs.1]) (z_unit _)).trans (by linarith [hs.2])
   rw [e,norm_neg]
   exact (br_close k).trans (mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _))
 
-theorem bond_close (hs : s ∈ Icc 0 (1/640)) {i : ℤ} (hz : Commute (bond N s i) z) :
-    ‖br (bond N s i) y‖ ≤ 321/640*‖z-y‖ := by
-  have b : ‖bond N s i‖ ≤ 321/1280 := by
+theorem bond_close (hs : s ∈ Icc 0 (1/620)) {i : ℤ} (hz : Commute (bond N s i) z) :
+    ‖br (bond N s i) y‖ ≤ 311/620*‖z-y‖ := by
+  have b : ‖bond N s i‖ ≤ 311/1240 := by
     rw [bond,norm_smul,norm_neg,Real.norm_eq_abs,abs_of_pos (by linarith [hs.1])]
     exact (mul_le_of_le_one_right (by linarith [hs.1]) (x_unit _)).trans (by linarith [hs.2])
   exact (br_close hz).trans (mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _))

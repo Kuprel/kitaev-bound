@@ -21,7 +21,7 @@ namespace Rotor
 variable {N : ℕ} [NeZero N]
 
 def tailPiece (p : Ends N) (s r k : ℝ) : Register N :=
-  amp r • p.mix (tilt s r) + reserve r • h N 0 - (65*r*s) • D (V N) +
+  amp r • p.mix (tilt s r) + reserve r • h N 0 - (162*r*s) • D (V N) +
     rebate s r k • (1:Register N)
 
 def patch (p : Ends N) (B : TaperBlock) (s r k : ℝ) : Register N :=
@@ -62,7 +62,7 @@ theorem patch_sum (hp : p.Valid) (B : TaperBlock) (s r k : ℝ) :
   apply smul_right_injective _ (amp_pos r).ne'
   dsimp only
   rw [smul_add,smul_inv_smul₀ (amp_pos r).ne',smul_comm (amp r) (r^2)]
-  rw [reserve,mul_comm (65:ℝ) (amp r)⁻¹]
+  rw [reserve,mul_comm (162:ℝ) (amp r)⁻¹]
   simp only [target,smul_add,smul_sub,sub_smul,mul_smul,
     smul_inv_smul₀ (amp_pos r).ne']
   unfold delay rebate tilt amp

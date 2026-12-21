@@ -6,10 +6,10 @@ authors:
   - family-names: Kuprel
     given-names: Brett
     affiliation: Stanford University
-version: "1.3.0"
+version: "1.4.0"
 date-released: "2026-12-21"
 repository-code: "https://github.com/Kuprel/kitaev-bound"
-url: "https://github.com/Kuprel/kitaev-bound/tree/v1.3.0"
+url: "https://github.com/Kuprel/kitaev-bound/tree/v1.4.0"
 keywords:
   - Kitaev chain
   - supersymmetry
@@ -26,5 +26,5 @@ preferred-citation:
       affiliation: Stanford University
   year: 2026
   month: 12
-  version: "1.3.0"
-  url: "https://github.com/Kuprel/kitaev-bound/blob/v1.3.0/output/pdf/kitaev-bound.pdf"
+  version: "1.4.0"
+  url: "https://github.com/Kuprel/kitaev-bound/blob/v1.4.0/output/pdf/kitaev-bound.pdf"

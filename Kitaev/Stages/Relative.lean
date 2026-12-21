@@ -31,10 +31,10 @@ variable (e : Step X Y d h R B) (p : Ready u X c₀) (hn : 1073741824 ≤ N)
 include e p hn
 
 theorem tail_increment (ht : t ∈ Icc 0 h) (hm : 3*R+4096 ≤ m) :
-    tail (m-1) (changeAt B u Y.a X.s d t) ≤ charge B d h*(↑(3*R+4096:ℕ):ℝ)^8/7700/(m:ℝ)^8 := by
+    tail (m-1) (changeAt B u Y.a X.s d t) ≤ charge B d h*(↑(3*R+4096:ℕ):ℝ)^8/10200/(m:ℝ)^8 := by
   have hd := e.d_pos
   have b (z : ℝ) (hz : z ∈ Ι 0 t) :
-      tail (m-1) (termAt B u Y.a X.s d z) ≤ d*(13/10^13*(↑(3*R+4096:ℕ):ℝ)^8/(m:ℝ)^8) := by
+      tail (m-1) (termAt B u Y.a X.s d z) ≤ d*(88/10^14*(↑(3*R+4096:ℕ):ℝ)^8/(m:ℝ)^8) := by
     rw [uIoc_of_le ht.1] at hz
     have a : z ∈ Icc 0 h := ⟨hz.1.le,hz.2.trans ht.2⟩
     rw [termAt,tail_smul hd.le]
@@ -50,7 +50,7 @@ theorem tail_increment (ht : t ∈ Icc 0 h) (hm : 3*R+4096 ≤ m) :
 
 theorem dev_trunc (ht : t ∈ Icc 0 h) (c : ℝ) :
     (system (show 1 < N by omega)).Trunc (deviation B u Y.a X.s d t c₀ c) (3*R+4096)
-      (charge B d h*(↑(3*R+4096:ℕ):ℝ)^8/7700) := by
+      (charge B d h*(↑(3*R+4096:ℕ):ℝ)^8/10200) := by
   intro m hm
   have rn := e.small
   obtain ⟨y,hy,sy,dy⟩ := self_closest (change_sa (size_ok B hn) u Y.a X.s d t) (m-1)
@@ -81,8 +81,8 @@ theorem dev_upper (ht : t ∈ Icc 0 h) (hc : 0 ≤ c) (tiny : (N:ℝ)^2*c ≤ (1
   exact smul_le_smul_of_nonneg_right (e.scalar_upper p hn ht hc tiny) zero_le_one
 
 theorem dev_local (L : Tier) (r : ℕ)
-    (choose : ∀ {w : Register N} {z : ℝ}, Inside w Y.a z Y.J Y.K Y.U Y.V d R (B.half+4) →
-      Focus L w Y.a z Y.J Y.K Y.U Y.V d r (B.half+4))
+    (choose : ∀ {w : Register N} {z : ℝ}, Inside w Y.a z Y.J Y.K Y.U Y.V d R (B.half+6) →
+      Focus L w Y.a z Y.J Y.K Y.U Y.V d r (B.half+6))
     (ht : t ∈ Icc 0 h) (hc : 0 ≤ c) (tiny : (N:ℝ)^2*c ≤ (1/2:ℝ)^49) :
     Approx L (r-65) (charge B d h • (1:Register N) - deviation B u Y.a X.s d t c₀ c)
       (L.χ*charge B d h) := by
@@ -99,7 +99,7 @@ theorem dev_local (L : Tier) (r : ℕ)
   have hd := e.d_pos
   have hh := e.dt
   have mp := L.nonneg
-  have al : L.χ*(171/400)/d^2*d = L.χ * (171/400/d) := by field_simp
+  have al : L.χ*(1521/4000)/d^2*d = L.χ * (1521/4000/d) := by field_simp
   rw [add_zero,al,mul_assoc]
   exact mul_le_mul_of_nonneg_left
     ((mul_le_mul_of_nonneg_left ht.2 (by positivity)).trans (charge_low B hd hh)) mp

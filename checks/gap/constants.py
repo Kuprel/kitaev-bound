@@ -153,7 +153,7 @@ def main():
     # rings, 2/(N log 2) < 4/N bounds the derivative of 2 log_2 N.
     N = 2**30
     check(256 + 6 <= 4 * 66 and 66 <= 2**7, "Gaussian prefactor")
-    for delta, k in ((F("0.00628"), 2614), (F("0.051"), 324)):
+    for delta, k in ((F("0.00656"), 2503), (F("0.051"), 324)):
         check(delta / (F("8.2") + delta) > F(2, k), "decay rate")
         check(7 + 2 * 30 + F(4, k) <= F(N, k * (k+1)), "initial exponent")
         check(exp_bound(F(1, 2)) < 2 and F(4, N) <= F(1, k * (k+1)), "slope")

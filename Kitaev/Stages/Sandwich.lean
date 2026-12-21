@@ -29,7 +29,7 @@ structure Tier where
   χ : ℝ
   valid : 1 ≤ m
   nonneg : 0 ≤ χ
-  price : m * (51/10*δ^2 + 5/10^8) ≤ χ*(171/400)
+  price : m * (51/10*δ^2 + 4/10^8) ≤ χ*(1521/4000)
 
 def Tier.keep (L : Tier) := L.m / (L.m + 1)
 

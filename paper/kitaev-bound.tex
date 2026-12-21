@@ -109,16 +109,16 @@ restoration in the interacting Kitaev chain\par}
 \vspace{3pt}
 
 \lead{Abstract}For the periodic interacting Kitaev chain, the first zero
-$p$ of the thermodynamic ground energy density satisfies
-$0.4601<p<0.49925$. A local spin inequality on fifteen sites gives the
-lower bound. To obtain the upper bound we transport the two ground
-states from $\alpha=1/2$, adjusting the frequency cutoff as the gap
-estimate changes. Throughout $[0.49925,1/2]$ the density vanishes and
-the excitation gap has a positive lower bound uniform in the ring
-size. For $N\ge2^{30}$ the gap exceeds $0.00628$. Lean~4 verifies
-these results. We also prove that a positive energy density forces
-the gap to close. For the Sannomiya--Katsura Majorana chain we prove
-supersymmetry breaking for $|g|\ge1.225$.
+$p$ of the thermodynamic ground energy density satisfies $0.4601<p<0.4992$.
+A fifteen-site spin inequality gives the lower bound. For the upper bound
+we transport the ground doublet from $\alpha=1/2$, adjusting the frequency
+cutoff as the gap estimate changes. On $[0.4992,1/2]$ the density vanishes
+and the excitation gap is uniformly positive for all ring sizes $N\ge3$.
+For $N\ge2^{30}$ the gap exceeds $0.00656$. Lean~4 verifies these
+results and the implication from positive density to gap closure at
+interior couplings. For the Sannomiya--Katsura Majorana chain, an analytic
+argument with exact integer checks proves supersymmetry breaking for
+$|g|\ge1.225$.
 
 \section{The first zero of the energy density}
 Consider the chain of Miura, Shimomura and Totsuka~\cite{mst}.
@@ -147,17 +147,17 @@ breaking~\cite{mst,mt}. We allow the density to have more than one zero.
 exists uniformly on $[0,1/2]$ and is continuous. The first zero
 $p=\min\{\alpha\in[0,1/2]:e(\alpha)=0\}$ exists and satisfies
 \begin{equation}\label{eq:bound}
- \boxed{\quad 0.4601<p<0.49925 \quad}.
+ \boxed{\quad 0.4601<p<0.4992 \quad}.
 \end{equation}
-In fact $e(\alpha)>10^{-55}$ throughout $[0,0.4601]$. On $I=[0.49925,1/2]$
+In fact $e(\alpha)>10^{-55}$ throughout $[0,0.4601]$. On $I=[0.4992,1/2]$
 the density vanishes and $\inf_{\alpha\in I,\,N\ge3}\Delta_N(\alpha)>0$.
 For $\alpha\in I$ and $N\ge2^{30}$ the ground space has dimension two
-and $\Delta_N(\alpha)>0.00628$. The ground energy satisfies
+and $\Delta_N(\alpha)>0.00656$. The ground energy satisfies
 \begin{equation}\label{eq:rate}
              0\le E_N(\alpha)\le \frac{2^{-49}}{N^2}.
 \end{equation}
-We also write $\alpha_*=p$. We do not assume monotonicity of $e$ or
-that the zero set is an interval.
+We write $\alpha_*=p$. The proof gives $p\le2500000/5008013<0.4992$
+without assuming that the zero set is an interval.
 
 \partline
 \section{Relation to earlier work and outline of the proof}
@@ -175,7 +175,7 @@ numerical estimate. The proof uses only exact inequalities.
 \includegraphics[width=0.99\linewidth]{figures/spin-bounds.pdf}
 \captionof{figure}{Bounds on the first zero. The left segment marks
 positive density through $0.4601$. The right segment marks zero
-density from $0.49925$ to $1/2$. The dashed line gives the numerical
+density from $0.4992$ to $1/2$. The dashed line gives the numerical
 estimate~\cite{mt}. Theorem~1 places $p$ in the gray interval.}
 \label{fig:bounds}
 \end{center}
@@ -202,8 +202,9 @@ Locality makes this matrix element small on long rings.
 Section~\ref{sec:cancel} closes the argument on a short interval.
 Appendices~\ref{app:wide}--\ref{app:close} improve the reference gap
 and propagation estimates. Appendices~\ref{app:stages}--\ref{app:certificate}
-allow both the frequency cutoff and the size of the local region to
-change along the path. This gives the interval in Theorem~1.
+vary the cutoff and the size of the local region. A four-site rotation
+controls the energy estimate. A second rotation reduces the spread of
+the transported operators without changing the evolution.
 
 \subsection{Verification and extensions}
 Section~\ref{sec:verification} describes the Lean checks.
@@ -1507,7 +1508,7 @@ $e(\alpha)=0$ for $\alpha\in[\alpha_{-,0},1/2]$. Thus
 $\alpha_*\le\alpha_{-,0}<\tfrac12-\eps_0$. Appendices~\ref{app:wide}--\ref{app:close}
 extend the path to $s_*=2/9997$. The variable scales in
 Appendices~\ref{app:stages}--\ref{app:certificate} take it past
-$s=3/1997$, the value corresponding to $\alpha=0.49925$.
+$s=1/624$, the value corresponding to $\alpha=0.4992$.
 
 \partline
 \section{Methods and verification}\label{sec:verification}
@@ -1567,6 +1568,8 @@ to 4.33.0. From its root, with Elan, Python and a C++17 compiler, run
 lake exe cache get\\
 export LEAN\_NUM\_THREADS=1\\
 lake build\\
+lake env lean -j1 checks/Audit.lean\\
+lake env lean -j1 checks/Negative.lean\\
 lake env python3 -B checks/spin/kernel.py -{}-through 46010 -{}-jobs 3
 \end{quote}
 The final command writes and checks the large interval proofs in
@@ -1598,35 +1601,39 @@ File & Declaration & Conclusion\\
 \code{PinLift} & \code{Pair.pin\_gap\_strong} & Seven-bond estimate $991/8000$\\
 \code{SpinGap} & \code{restored\_and\_gapped} & Fixed-scale bound \eqref{eq:wide}\\
 \code{Stages/Check} & \code{Cert.check\_covers} & Validity of a list of steps\\
-\code{Stages/Milestones} & \code{span\_49925} & Gap and energy on a closed interval\\
-\code{Stages/Result} & \code{least\_zero\_lt\_49925} & $p<0.49925$\\
+\code{Stages/Milestones} & \code{span\_4992} & Gap and energy on a closed interval\\
+\code{Stages/Result} & \code{least\_zero\_lt\_4992} & $p<0.4992$\\
 \code{Bound46010} & \code{first\_zero} & Both strict bounds in \eqref{eq:bound}\\
+ & \code{first\_zero\_rational} & Exact upper endpoint and strict comparison\\
  & \code{paper} & Theorem~1 and \eqref{rate}\\
 \bottomrule
 \end{tabular*}
 \end{center}
-The last two declarations belong to \code{Theory.KitaevSpin46010}.
+The last three declarations belong to \code{Theory.KitaevSpin46010}.
 The statement \code{Theory.KitaevPaper.Bounds} includes the uniform
 gap for all sizes and the numerical bound for large rings.
 
 \subsection{Checks on the formalization}
-The final audit allows only propositional extensionality
+The root audit checked 11,369 declarations in 287 modules. Both the
+root and the spin audits allow only propositional extensionality
 (\code{propext}), choice (\code{Classical.choice}) and quotient soundness
 (\code{Quot.sound}). The generator supplies integer literals and proof
 scripts. The kernel verifies the row calculations and their implications.
 
-An additional check covers the root project. After \code{lake build},
-the command \code{lake env lean -{}-run checks/Replay.lean} replays its
+For an optional second kernel pass after \code{lake build},
+the command \code{lake env lean -{}-run checks/Replay.lean} rechecks the project's
 safe, nonpartial declarations in a fresh Mathlib environment using the
 same kernel. The separately generated interval modules have their own
 axiom audit in the last step of Section~\ref{sec:verification}.
 
 \subsection{What remains open}
-The bounds $0.4601<p<0.49925$ leave open whether $p<0.47$.
-Does $e$ vanish throughout $[p,1/2]$? Is
-$\liminf_{N\to\infty}\Delta_N(\alpha)>0$ for each $\alpha\in(p,1/2]$?
-Theorem~1 proves both properties on $[0.49925,1/2]$. By Theorem~8
-a positive limiting gap at a fixed coupling implies zero density there.
+The question of Miura and Totsuka~\cite{mt} is listed as
+\href{https://openquantumproblems.com/p/B28}{Open Quantum Problems B28}.
+Its quantitative target $p<0.47$ remains open. Does $e$ vanish on
+$[p,1/2]$? Does $\liminf_{N\to\infty}\Delta_N(\alpha)>0$ hold at
+each $\alpha\in(p,1/2]$? Theorem~1 gives both conclusions on
+$[0.4992,1/2]$. By Theorem~8, proving a positive limiting gap at
+each remaining coupling would also settle the density question.
 Theorems~10--12 give tests using ground vectors. Theorem~13 relates
 the gap at $p$ to the approach of the density to zero.
 Theorems~14 and~15 use rings with two couplings. Theorem~16
@@ -1639,21 +1646,15 @@ and Theorem~17 gives a sufficient gap test using two copies.
 \partline
 \lead{Data availability}The Lean proofs, numerical certificates and
 verification scripts are publicly available in
-\href{\repo/tree/v1.3.0}{version 1.3.0 of the project repository}~\cite{data}.
+\href{\repo/tree/v1.4.0}{version 1.4.0 of the project repository}~\cite{data}.
 The directory \code{verification/} contains logs and source checksums.
 
 \lead{Scope of the formal proof}Lean verifies Theorem~1,
 Proposition~2, the fixed-scale result \eqref{eq:wide}, Theorems~7 and~8,
-the local criterion in Appendix~\ref{app:sign} and all eight intervals in
+the local criterion in Appendix~\ref{app:sign} and all nine intervals in
 Appendix~\ref{app:stages}. The extension to $0.46010005$ and Theorem~6
 combine integer checks with analytic arguments. Theorems~9--17,
 including the exponential energy estimates, are analytic.
-
-\section*{Acknowledgments}
-I thank Urei Miura for asking how far the interval of vanishing energy
-density and positive gap extends, for discussion of the open-chain
-convention and for suggesting the application to the Majorana chain of
-Sannomiya and Katsura~\cite{sk}.
 
 \lead{Funding}The author received no external support for this research.
 
@@ -1669,7 +1670,7 @@ earlier working papers. OpenAI GPT-6 helped combine and edit those papers.
 OpenAI Codex (GPT-6) assisted with the spin formulation, the larger
 witnesses, their search and verification, the Lean proofs, the figures,
 the arguments in the appendices and this manuscript. The author directed
-the formalization, the replay of the root project and independent checks
+the formalization, the axiom audits and independent checks
 with integer arithmetic. The author takes responsibility for the results
 and their presentation.
 
@@ -1691,9 +1692,9 @@ Emergent spacetime supersymmetry in an interacting Kitaev chain with explicit su
 Spontaneous supersymmetry breaking and Nambu-Goldstone modes in interacting Majorana chains,
 doctoral thesis, University of Tokyo. \href{https://arxiv.org/abs/2401.07419}{arXiv:2401.07419}.
 \bibitem{data} B. Kuprel, Bounds on supersymmetry restoration in the interacting
-Kitaev chain, \href{\repo/tree/v1.3.0}{Lean proofs and data, version 1.3.0 (2026)}.
-Earlier calculations are in \href{\repo/tree/v1.1.1}{version 1.1.1}
-and \href{\repo/tree/v1.2.1}{version 1.2.1}.
+Kitaev chain, \href{\repo/tree/v1.4.0}{Lean proofs and data, version 1.4.0 (2026)}.
+Earlier calculations appear in \href{\repo/tree/v1.1.1}{version 1.1.1},
+\href{\repo/tree/v1.2.1}{version 1.2.1} and \href{\repo/tree/v1.3.0}{version 1.3.0}.
 \bibitem{bmns} S. Bachmann, S. Michalakis, B. Nachtergaele, and R. Sims,
 Automorphic equivalence within gapped phases of quantum lattice systems,
 \href{https://doi.org/10.1007/s00220-011-1380-0}{Commun. Math. Phys. \textbf{309}, 835 (2012)}.

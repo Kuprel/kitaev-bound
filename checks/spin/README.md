@@ -11,7 +11,7 @@ python3 -B checks/spin/test_block.py
 
 The first command uses Python 3.10 or later and a C++17 compiler with signed `__int128` support, such as GCC or Clang. It compiles the reduced checker in a temporary directory, verifies both endpoints of every interval needed for [Theorem 1](../../output/pdf/kitaev-bound.pdf), checks for gaps and removes the temporary executable. Set `CXX` to the path of your compiler if needed. The second command tests rejection of corrupted inputs, compares 16 full matrices with their reductions, and checks the Pauli Hamiltonian against the squared charge for 25 pairs of ring sizes and couplings.
 
-The [fifteen-site theorem](lean/Bound46010.lean) proves $0.4601<p<0.49925$ for the first zero. Use `--through 46010` for Theorem 1 in both verifiers. The older `--paper` option and the default retain the fourteen-site endpoint `46001` for reproducibility. The integer checker also includes the overlapping interval through `46004` when run with `--through 46010`.
+The [fifteen-site theorem](lean/Bound46010.lean) proves $0.4601<p<0.4992$ for the first zero. Use `--through 46010` for Theorem 1 in both verifiers. The older `--paper` option and the default retain the fourteen-site endpoint `46001` for reproducibility. The integer checker also includes the overlapping interval through `46004` when run with `--through 46010`.
 
 For the **sharper lower bound in Theorem 5**, run the extended integer calculation from the project root.
 

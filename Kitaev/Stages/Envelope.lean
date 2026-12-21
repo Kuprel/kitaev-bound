@@ -23,24 +23,24 @@ variable {N : ℕ} [NeZero N] {u x : Register N} {a b J K U V d t : ℝ} {R B : 
 
 structure Inside (u : Register N) (a b J K U V d : ℝ) (R B : ℕ) : Prop
     extends Reachable u a b J K U V (3*R+4096) B where
-  enough : 2800 ≤ R
+  enough : 2500 ≤ R
   upper : R ≤ 850000
   lo_d : 150 ≤ d
   hi_d : d ≤ 6500
   budget : ∃ C : ℝ, 104+B+585*(a*(C+(979/1000*J+(87/100*K)/a+U/a^3+V/a^15)/2)) ≤ R ∧
-    d*(63/10^9+21/10*exp (-C)) ≤ 20/1000
+    d*(51/10^9+171/100*exp (-C)) ≤ 20/1000
 
 structure Focus (L : Tier) (u : Register N) (a b J K U V d : ℝ) (R B : ℕ) : Prop
     extends Travel u a b J K U V where
-  stop : b ≤ 1/640
+  stop : b ≤ 1/620
   reserve : exposure b J ≤ 47/20000
-  enough : 2800 ≤ R
+  enough : 2500 ≤ R
   ample : 480*a+64 ≤ R
   upper : R ≤ 900000
   lo_d : 150 ≤ d
   hi_d : d ≤ 6500
   budget : ∃ C : ℝ, 104+B+585*(a*(C+(979/1000*J+(87/100*K)/a+U/a^3+V/a^15)/2)) ≤ R ∧
-    d*(63/10^9+21/10*exp (-C)) ≤ 2*L.δ
+    d*(51/10^9+171/100*exp (-C)) ≤ 2*L.δ
 
 namespace Inside
 
@@ -53,7 +53,7 @@ theorem plenty : 28275*a ≤ (3:ℝ)*R+4096 := by
   linarith [mul_nonneg p.pos.le p.spent,p.extra,Nat.cast_nonneg (α:=ℝ) B]
 
 theorem ample : 480*a+64 ≤ R := by
-  have h : (2800:ℝ) ≤ R := by exact_mod_cast p.enough
+  have h : (2500:ℝ) ≤ R := by exact_mod_cast p.enough
   linarith [p.plenty]
 
 theorem core : Focus coreTier u a b J K U V d R B :=
@@ -64,7 +64,7 @@ theorem core : Focus coreTier u a b J K U V d R B :=
 theorem spread {L : Tier} {q : ℝ} {n : ℕ} {v : ℝ}
     (h : R ≤ n) (e : (R:ℝ)+585*a*q ≤ n) (hn : n ≤ 900000)
     (hq : exp (-q) ≤ v) (hv : v ≤ 1)
-    (small : 6500*(63/10^9)*(1-v) + 20/1000*v ≤ 2*L.δ) :
+    (small : 6500*(51/10^9)*(1-v) + 20/1000*v ≤ 2*L.δ) :
     Focus L u a b J K U V d n B := by
   have nh : (R:ℝ) ≤ n := by exact_mod_cast h
   refine ⟨p.toTravel,p.stop,p.reserve,p.enough.trans h,p.ample.trans nh,hn,p.lo_d,p.hi_d,?_⟩
@@ -107,8 +107,8 @@ variable {L : Tier}
 
 theorem Focus.short (p : Focus L u a b J K U V d R B) (cert : Burst.Bounds) (hn : 1073741824 ≤ N)
     {C : ℝ} (cost : 104+B+585*(a*(C+(979/1000*J+(87/100*K)/a+U/a^3+V/a^15)/2)) ≤ R)
-    {n : ℕ} (h : (n:ℝ) ≤ 40+B+1560*a*|t|) (hx : Off 0 n x) (dx : ‖x‖ ≤ 104/100) :
-    tail (R-65) (adj u x) ≤ 62/10^9 + 21/10*exp (-C)*exp (8/3*|t|) := by
+    {n : ℕ} (h : (n:ℝ) ≤ 40+B+1560*a*|t|) (hx : Off 0 n x) (dx : ‖x‖ ≤ 8501/10000) :
+    tail (R-65) (adj u x) ≤ 50/10^9 + 171/100*exp (-C)*exp (8/3*|t|) := by
   have hR := p.enough
   have ha := p.pos
   have hu := p.upper
@@ -128,11 +128,11 @@ theorem Focus.short (p : Focus L u a b J K U V d R B) (cert : Burst.Bounds) (hn 
   linarith only [v,p.reserve,exp_pos ((n:ℝ)/(585*a) + (979/1000*J+(87/100*K)/a+U/a^3+V/a^15)/2 - ↑(R-64:ℕ)/(585*a))]
 
 theorem short_width (v : ℝ) :
-    17/2*(103/100)*exp (573/250*|v|) ≤
+    17/2*(85/100)*exp (573/250*|v|) ≤
       1/10^9 * (9/5)^(⌊40+39/10*|v|⌋₊+1) := by
   let n := ⌊40+39/10*|v|⌋₊
   have f : 40+39/10*|v| ≤ (n:ℝ)+1 := (Nat.lt_floor_add_one _).le
-  have h : (17/2*(103/100)*10^9:ℝ) ≤ exp 23 := by
+  have h : (17/2*(85/100)*10^9:ℝ) ≤ exp 23 := by
     rw [show (23:ℝ)=↑(23:ℕ)*1 by norm_num,exp_nat_mul]
     apply le_trans _ (pow_le_pow_left₀ (by norm_num) exp_one_gt_d9.le 23)
     norm_num
@@ -147,7 +147,7 @@ theorem short_width (v : ℝ) :
   linarith only [k]
 
 theorem Focus.uncentered (p : Focus L u a b J K U V d R B) (cert : Burst.Bounds) (hn : 1073741824 ≤ N)
-    (hx : Off 0 (B+2) x) (nx : ‖x‖ ≤ 103/100) (t : ℝ) :
+    (hx : Off 0 (B+2) x) (nx : ‖x‖ ≤ 85/100) (t : ℝ) :
     tail (R-65) (adj u (evolve (scaled N a b) (timeScale*t) x)) ≤ 2*L.δ/d*exp (8/3*|t|) := by
   have hN : 2 < N := by omega
   rw [scaled,evolve_scaled]
@@ -160,7 +160,7 @@ theorem Focus.uncentered (p : Focus L u a b J K U V d R B) (cert : Burst.Bounds)
     apply le_of_mul_le_mul_right _ (by positivity : (0:ℝ) < (9/5)^(n+1))
     apply (Half.block_light (by omega) ⟨p.start,p.stop⟩ hx nx h v).trans
     exact short_width v
-  have ny : ‖y‖ ≤ 104/100 := by
+  have ny : ‖y‖ ≤ 8501/10000 := by
     have l := (evolve_norm (Hself hN b) x v).le.trans nx
     rw [norm_sub_rev] at da
     exact (norm_le_norm_sub_add y _).trans ((add_le_add da l).trans (by norm_num))
@@ -177,12 +177,12 @@ theorem Focus.uncentered (p : Focus L u a b J K U V d R B) (cert : Burst.Bounds)
   apply (sub_le_iff_le_add.mp (f.trans da)).trans
   obtain ⟨C,hC,vC⟩ := p.budget
   apply (add_le_add le_rfl (p.short cert hn hC he hy ny)).trans
-  have cd : 63/10^9+21/10*exp (-C) ≤ 2*L.δ/d := (le_div_iff₀' (by linarith [p.lo_d])).mpr vC
+  have cd : 51/10^9+171/100*exp (-C) ≤ 2*L.δ/d := (le_div_iff₀' (by linarith [p.lo_d])).mpr vC
   apply le_trans _ (mul_le_mul_of_nonneg_right cd (exp_pos _).le)
   linarith [one_le_exp_iff.mpr (by positivity : 0 ≤ 8/3*|t|)]
 
 theorem Focus.factor (p : Focus L u a b J K U V d R B) (cert : Burst.Bounds) (hn : 1073741824 ≤ N)
-    (hx : Off 0 (B+2) x) (nx : ‖x‖ ≤ 103/100) (px : 0 ≤ x) (t : ℝ) :
+    (hx : Off 0 (B+2) x) (nx : ‖x‖ ≤ 85/100) (px : 0 ≤ x) (t : ℝ) :
     tail (R-65) (adj u (evolve (scaled N a b) (timeScale*t) x)) ≤ L.δ/d*exp (8/3*|t|) := by
   have zz := p.uncentered cert hn (centered_off hx _) (centered_norm px nx) t
   rw [centered_motion p.unit (scaled_sa (by omega) a b),mul_div_assoc 2 L.δ d] at zz

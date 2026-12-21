@@ -23,7 +23,7 @@ variable [CompleteSpace E]
 
 theorem brief_outside (w : Window a 1 l)
     (p : Probe L A (fullCost (Burst.narrow l) m))
-    (hn : 7 < N) (hs : s ∈ Icc 0 (1/640)) (hm : (m:ℝ) ≤ 1800000) :
+    (hn : 7 < N) (hs : s ∈ Icc 0 (1/620)) (hm : (m:ℝ) ≤ 1800000) :
     ‖L (slice N a s (box (2/3))ᶜ)‖ ≤ 1/10^7*A*a := by
   have h := p.pos
   have ha := w.pos
@@ -46,7 +46,7 @@ theorem brief_outside (w : Window a 1 l)
 
 theorem primary_outside (w : Window a q l)
     (p : Probe L A (fullCost (width l q) m))
-    (hn : 7 < N) (hs : s ∈ Icc 0 (1/640)) (hm : (m:ℝ) ≤ 1800000*q^2) :
+    (hn : 7 < N) (hs : s ∈ Icc 0 (1/620)) (hm : (m:ℝ) ≤ 1800000*q^2) :
     ‖L (slice N a s (box q)ᶜ)‖ ≤ 1/10^9*A*a/q^16 := by
   have h := p.pos
   have ha := w.pos

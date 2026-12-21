@@ -25,7 +25,7 @@ variable {N : ℕ} [NeZero N] {u : Register N} {a b d t : ℝ}
 variable {B : TaperBlock}
 
 def factor (d t : ℝ) := 1 + d*t
-def curvature (d : ℝ) := 171/400 + 13/10/d
+def curvature (d : ℝ) := 1521/4000 + 31/10/d
 def drift (d t : ℝ) := curvature d*(t/d+t^2+d*t^3/3)
 
 def termAt (B : TaperBlock) (u : Register N) (a b d t : ℝ) :=
@@ -41,7 +41,7 @@ theorem termAt_sa (hN : size B < N) (u : Register N) (a b d t : ℝ) :
     IsSelfAdjoint (termAt B u a b d t) := by
   have k := (size_lb B).trans_lt hN
   exact (IsSelfAdjoint.all _).smul (adj_sa _ (low_sa (scaled_sa k _ _)
-    (patch_sa (ends_ok ((show 7 ≤ size B by have := size_min B;omega).trans hN.le)) hN _ _ _)))
+    (patch_sa (ends_ok ((show 9 ≤ size B by have := size_min B;omega).trans hN.le)) hN _ _ _)))
 
 theorem termAt_cont (hN : 2 < N) (u : Register N) (a b d : ℝ) :
     Continuous (termAt B u a b d) := by
@@ -65,7 +65,7 @@ theorem deviation_sa (hN : size B < N) (u : Register N) (a b d t c₀ c : ℝ) :
     IsSelfAdjoint (deviation B u a b d t c₀ c) :=
   ((IsSelfAdjoint.all _).smul (star_one _)).sub (change_sa hN u a b d t)
 
-theorem term_sum (h : Frame u) (hn : 7 ≤ N) (hd : 0 < d) (a b t : ℝ) :
+theorem term_sum (h : Frame u) (hn : 9 ≤ N) (hd : 0 < d) (a b t : ℝ) :
     (shift N).S (termAt B u a b d t) = d • F (along u a b t) (b+t) +
       factor d t • (low (a • F (along u a b t) (b+t))
         (adj (along u a b t) (totalV N + D (H N (b+t)))) + ((b+t)*N) • (1:Register N)) +
@@ -103,7 +103,7 @@ theorem drift_deriv (hd : 0 < d) (t : ℝ) :
     (((e.pow 3).const_mul d).div_const (3:ℝ))).const_mul (curvature d) using 1
   all_goals first | rfl | norm_num; field_simp; ring
 
-theorem change_sum (h : Frame u) (hn : 7 ≤ N) (hd : 0 < d) (a b t : ℝ) :
+theorem change_sum (h : Frame u) (hn : 9 ≤ N) (hd : 0 < d) (a b t : ℝ) :
     (shift N).S (changeAt B u a b d t) =
       factor d t • F (along u a b t) (b+t) + (drift d t*N) • (1:Register N) - F u b := by
   have hN : 2 < N := by omega
@@ -121,23 +121,23 @@ theorem change_sum (h : Frame u) (hn : 7 ≤ N) (hd : 0 < d) (a b t : ℝ) :
     intervalIntegral.integral_eq_sub_of_hasDerivAt (fun z _ => f z) (c.intervalIntegrable _ _)]
   simp [Y,along_zero hN,factor,drift]
 
-theorem deviation_sum (h : Frame u) (hN : 7 ≤ N) (hd : 0 < d) (a b t c₀ c : ℝ) :
+theorem deviation_sum (h : Frame u) (hN : 9 ≤ N) (hd : 0 < d) (a b t c₀ c : ℝ) :
     (shift N).S (deviation B u a b d t c₀ c) =
       (F u b - c₀ • (1:Register N)) - factor d t • (F (along u a b t) (b+t) - c • (1:Register N)) := by
   rw [deviation,Shift.S_sub,change_sum h hN hd,Shift.S_real,Shift.S_one,smul_smul,add_mul,
     div_mul_cancel₀ _ (by positivity : (N:ℝ) ≠ 0)]
   module
 
-theorem sample_range (hb : 0 ≤ b) (ht : 0 ≤ t) (he : b+t ≤ 1/640) (hd : 210 ≤ d)
-    (hh : t ≤ 1/20000) : Allowed (b+t) (t+d⁻¹) (curvature d) := by
+theorem sample_range (hb : 0 ≤ b) (ht : 0 ≤ t) (he : b+t ≤ 1/620) (hd : 210 ≤ d)
+    (hh : t ≤ 1/1000000) : Allowed (b+t) (t+d⁻¹) (curvature d) := by
   have hp : 0 < d := by linarith
   have h : d⁻¹ ≤ (210:ℝ)⁻¹ := by simpa only [one_div] using one_div_le_one_div_of_le (by norm_num) hd
   unfold curvature
-  rw [div_eq_mul_inv (13/10) d]
+  rw [div_eq_mul_inv (31/10) d]
   exact ⟨by positivity,he,by positivity,by linarith,by linarith,by linarith⟩
 
 theorem term_below (h : Frame u) (hN : size B < N) (hb : 0 ≤ b) (ht : 0 ≤ t)
-    (he : b+t ≤ 1/640) (hd : 210 ≤ d) (hh : t ≤ 1/20000) (a : ℝ) :
+    (he : b+t ≤ 1/620) (hd : 210 ≤ d) (hh : t ≤ 1/1000000) (a : ℝ) :
     (-(d*penalty B)) • (1:Register N) ≤ termAt B u a b d t := by
   have k := (size_lb B).trans_lt hN
   have e₀ := patch_below (ends_ok (by have := size_min B;omega)) hN (sample_range hb ht he hd hh)
@@ -150,7 +150,7 @@ theorem term_below (h : Frame u) (hN : size B < N) (hb : 0 ≤ b) (ht : 0 ≤ t)
   exact v
 
 theorem change_below (h : Frame u) (hN : size B < N) (hb : 0 ≤ b) (ht : 0 ≤ t)
-    (he : b+t ≤ 1/640) (hd : 210 ≤ d) (hh : t ≤ 1/20000) (a : ℝ) :
+    (he : b+t ≤ 1/620) (hd : 210 ≤ d) (hh : t ≤ 1/1000000) (a : ℝ) :
     (-(d*penalty B)*t) • (1:Register N) ≤ changeAt B u a b d t := by
   have k := (size_lb B).trans_lt hN
   let X := (-(d*penalty B)) • (1:Register N)

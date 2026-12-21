@@ -84,7 +84,7 @@ theorem allowed (w : Window a q l) : 1/8 ≤ c.length l q := by
     linarith [w.lo,w.lower]
 
 theorem rate_control (hN : 18 < N) (w : Window a q l) (valid : c.valid q)
-    (hs : s ∈ Icc 0 (1/640)) :
+    (hs : s ∈ Icc 0 (1/620)) :
     (expWeight (c.allowed w)).Rate (Rotor.cut N a (c.cutoff q) s) (c.rate a l) := by
   cases c with
   | long => exact Rotor.long_rate hN w hs
@@ -94,7 +94,7 @@ theorem rate_control (hN : 18 < N) (w : Window a q l) (valid : c.valid q)
     exact Rotor.rapid_rate cert hN w hs
 
 theorem sides_control {M : ℕ} (hm : 12*M ≤ N) (hN : 18 < N) (w : Window a q l) (valid : c.valid q)
-    (hs : s ∈ Icc 0 (1/640)) :
+    (hs : s ∈ Icc 0 (1/620)) :
     Side.Rate (c.length l q) M (Rotor.cut N a (c.cutoff q) s) (c.rate a l) := by
   cases c with
   | long => exact Rotor.long_sides hm hN w hs
@@ -104,7 +104,7 @@ theorem sides_control {M : ℕ} (hm : 12*M ≤ N) (hN : 18 < N) (w : Window a q 
     exact Rotor.rapid_sides cert hm hN w hs
 
 theorem error_control (hN : 18 < N) (w : Window a q l) (valid : c.valid q)
-    (hs : s ∈ Icc 0 (1/640)) (hm : (m:ℝ) ≤ 1800000*q^2) (dx : ‖x‖ ≤ D)
+    (hs : s ∈ Icc 0 (1/620)) (hm : (m:ℝ) ≤ 1800000*q^2) (dx : ‖x‖ ≤ D)
     (hx : (expWeight (c.allowed w)).Has x (D*(expWeight (c.allowed w)).w m)) :
     ‖br (Rotor.gauged N a s - Rotor.cut N a (c.cutoff q) s) x‖ ≤ c.lossRate q*D*a := by
   cases c with

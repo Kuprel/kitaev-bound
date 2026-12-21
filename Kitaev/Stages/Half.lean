@@ -148,21 +148,21 @@ structure Track (x : A) (U V : ℕ → A) (M : ℕ) : Prop where
   selfU : ∀ d, IsSelfAdjoint (U d)
   selfV : ∀ d, IsSelfAdjoint (V d)
   tip : ∀ d, d ≤ M → ∀ t (y : A),
-    ‖br (U (d+1)-V d) y‖ ≤ 321/640*‖evolve (U d) t x-y‖
+    ‖br (U (d+1)-V d) y‖ ≤ 311/620*‖evolve (U d) t x-y‖
   step : ∀ d, d+2 ≤ M → ∀ t, fluxAt x (U (d+2)) (V (d+2)) t ≤
-      321/640*distAt x (V (d+1)) (U (d+2)) t + 1/2*distAt x (U d) (U (d+2)) t
+      311/620*distAt x (V (d+1)) (U (d+2)) t + 1/2*distAt x (U d) (U (d+2)) t
   pair : ∀ d, d+2 ≤ M → ∀ t, fluxAt x (U (d+2)) (U (d+2+2)) t ≤
-      321/640*distAt x (V (d+1)) (U (d+2)) t +
+      311/620*distAt x (V (d+1)) (U (d+2)) t +
       42352/100000*distAt x (U d) (U (d+2)) t +
       113/1000*distAt x (U d) (U (d+1)) t +
       347/1000*distAt x (U (d+1)) (U (d+2)) t
   second : 1 ≤ M → ∀ t,
-    fluxAt x (U 1) (V 1) t ≤ 1/2*‖x‖ + 321/640*distAt x (V 0) (U 1) t ∧
-    fluxAt x (U 1) (U 3) t ≤ 1/2*‖x‖ + 321/640*distAt x (V 0) (U 1) t +
+    fluxAt x (U 1) (V 1) t ≤ 1/2*‖x‖ + 311/620*distAt x (V 0) (U 1) t ∧
+    fluxAt x (U 1) (U 3) t ≤ 1/2*‖x‖ + 311/620*distAt x (V 0) (U 1) t +
       1/2*distAt x (U 0) (U 1) t
   start : ∀ d, d ≤ M → ∀ t,
-    fluxAt x (U d) (V d) t ≤ 641/640*‖x‖ ∧
-    fluxAt x (U d) (U (d+2)) t ≤ 961/640*‖x‖
+    fluxAt x (U d) (V d) t ≤ 621/620*‖x‖ ∧
+    fluxAt x (U d) (U (d+2)) t ≤ 931/620*‖x‖
 
 structure Span (x : A) (U V : ℕ → A) (D : ℝ) (d : ℕ) : Prop where
   mid : ∀ t, distAt x (U d) (V d) t ≤ cost D d*exp (573/250*|t|)
@@ -221,12 +221,12 @@ theorem span (hd : d ≤ M) : Span x U V D d := by
       (by positivity) ?_ t⟩
     intro u
     apply (p.tip d hd u _).trans
-    apply (mul_le_mul_of_nonneg_left (h.1 u) (by norm_num : (0:ℝ) ≤ 321/640)).trans
+    apply (mul_le_mul_of_nonneg_left (h.1 u) (by norm_num : (0:ℝ) ≤ 311/620)).trans
     linarith [show 0 ≤ cost D d * exp (573/250*|u|) by positivity]
   by_cases hn : d = 0
   · have f : 19/100*D ≤ cost D d := by simp [hn,cost]
-    have e : 5/31*(641/640*‖x‖) ≤ cost D d := by linarith
-    have e' : 5/31*(961/640*‖x‖) ≤ 517/400*cost D d := by linarith
+    have e : 5/31*(621/620*‖x‖) ≤ cost D d := by linarith
+    have e' : 5/31*(931/620*‖x‖) ≤ 517/400*cost D d := by linarith
     refine ⟨fun t => ?_,fun t => ?_,fun t => ?_⟩
     · exact (start_bound (p.selfU _) (p.selfV _) x (by positivity)
         (fun u => (p.start d hd u).1) t).trans (mul_le_mul_of_nonneg_right e (exp_pos _).le)

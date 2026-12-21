@@ -23,9 +23,9 @@ open Rotor
 variable {L : Tier}
 variable {N : ℕ} [NeZero N] {u x : Register N} {a b d t v J K U V : ℝ} {R : ℕ} {B : TaperBlock}
 
-theorem Focus.source_local (p : Focus L u a b J K U V d R (B.half+4)) (cert : Burst.Bounds) (hn : 1073741824 ≤ N)
+theorem Focus.source_local (p : Focus L u a b J K U V d R (B.half+6)) (cert : Burst.Bounds) (hn : 1073741824 ≤ N)
     (hv : Allowed b v (curvature d)) : Approx L (R-65)
-      (adj u (low (scaled N a b) (patch (ends N) B b v (curvature d))) + penalty B • (1:Register N)) ((L.χ*(171/400))/d^2) := by
+      (adj u (low (scaled N a b) (patch (ends N) B b v (curvature d))) + penalty B • (1:Register N)) ((L.χ*(1521/4000))/d^2) := by
   have hs := scaled_sa (show 2 < N by omega) a b
   let M := lowL hs
   have k : M (1:Register N)=1 := low_fixed hs (Commute.one_left _)
@@ -56,8 +56,8 @@ def positivePart (B : TaperBlock) (u : Register N) (a b d t : ℝ) :=
   changeAt B u a b d t + (d*penalty B*t) • (1:Register N)
 
 theorem part_local (cert : Burst.Bounds) (hn : 1073741824 ≤ N) (hd : 210 ≤ d) (hb : 0 ≤ b) (ht : 0 ≤ t)
-    (hh : t ≤ 1/20000) (phase : ∀ z ∈ Icc 0 t, Focus L (along u a b z) a (b+z) J K U V d R (B.half+4)) :
-    Approx L (R-65) (positivePart B u a b d t) ((L.χ*(171/400))/d^2*d*t) := by
+    (hh : t ≤ 1/1000000) (phase : ∀ z ∈ Icc 0 t, Focus L (along u a b z) a (b+z) J K U V d R (B.half+6)) :
+    Approx L (R-65) (positivePart B u a b d t) ((L.χ*(1521/4000))/d^2*d*t) := by
   let C := (d*penalty B) • (1:Register N)
   let Y := fun z => termAt B u a b d z + C
   have hN : 2 < N := by omega
@@ -71,7 +71,7 @@ theorem part_local (cert : Burst.Bounds) (hn : 1073741824 ≤ N) (hd : 210 ≤ d
       sub_zero]
     unfold C
     rw [smul_smul,mul_comm t]
-  have g : (L.χ*(171/400))/d^2*d*t = ∫ _z in Ioc 0 t, d*((L.χ*(171/400))/d^2) := by
+  have g : (L.χ*(1521/4000))/d^2*d*t = ∫ _z in Ioc 0 t, d*((L.χ*(1521/4000))/d^2) := by
     rw [← intervalIntegral.integral_of_le ht,intervalIntegral.integral_const,
       smul_eq_mul,sub_zero]
     ring

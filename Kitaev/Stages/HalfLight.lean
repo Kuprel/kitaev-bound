@@ -21,7 +21,7 @@ namespace Half
 variable {N : ℕ} [NeZero N] {s D : ℝ} {a b : ℤ} {x y z : Register N} {m w : ℕ}
 
 set_option maxHeartbeats 680000 in
-theorem inner_light (hn : 4 < N) (hs : s ∈ Icc 0 (1/640)) (hx : Off 0 (w+1) x)
+theorem inner_light (hn : 4 < N) (hs : s ∈ Icc 0 (1/620)) (hx : Off 0 (w+1) x)
     (nx : ‖x‖ ≤ D) (hm : 5 ≤ m) (t : ℝ) :
     tail (w+m) (evolve (H N s) t x) * (9/5)^(m+1) ≤
       21/8*D*Real.exp (573/250*|t|) := by
@@ -63,7 +63,7 @@ theorem inner_light (hn : 4 < N) (hs : s ∈ Icc 0 (1/640)) (hx : Off 0 (w+1) x)
   field_simp
 
 
-theorem block_light (hn : 4 < N) (hs : s ∈ Icc 0 (1/640)) (hx : Off 0 (w+2) x)
+theorem block_light (hn : 4 < N) (hs : s ∈ Icc 0 (1/620)) (hx : Off 0 (w+2) x)
     (nx : ‖x‖ ≤ D) (hm : 6 ≤ m) (t : ℝ) :
     tail (w+m) (evolve (H N s) t x) * (9/5)^(m+1) ≤
       17/2*D*Real.exp (573/250*|t|) := by
@@ -74,7 +74,7 @@ theorem block_light (hn : 4 < N) (hs : s ∈ Icc 0 (1/640)) (hx : Off 0 (w+2) x)
   have d := (norm_nonneg x).trans nx
   linarith only [v, show 0 ≤ D*exp (573/250*|t|) by positivity]
 
-theorem physical_light (hn : 4 < N) (hs : s ∈ Icc 0 (1/640)) (hx : Off 0 2 x)
+theorem physical_light (hn : 4 < N) (hs : s ∈ Icc 0 (1/620)) (hx : Off 0 2 x)
     (nx : ‖x‖ ≤ D) (hm : 6 ≤ m) (t : ℝ) :
     tail m (evolve (H N s) t x) * (9/5)^(m+1) ≤
       17/2*D*Real.exp (573/250*|t|) := by

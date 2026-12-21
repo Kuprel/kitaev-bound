@@ -38,10 +38,10 @@ theorem pauli_zero_gt_46 {p : ℝ} (hp : 0 ≤ p) (hz : KitaevPauli.restored p) 
   lower.pauli_zero_gt (by norm_num) hp hz
 
 theorem first_zero_pauli :
-    ∃ p : ℝ, p > 0.46 ∧ p < 0.499247 ∧
+    ∃ p : ℝ, p > 0.46 ∧ p < 0.4992 ∧
       IsLeast {α : ℝ | α ∈ Icc 0 (1/2 : ℝ) ∧ KitaevPauli.restored α} p ∧
-      ∀ α ∈ Icc (10000000/20030167 : ℝ) (1/2), KitaevPauli.restored α :=
-  lower.staged
+      ∀ α ∈ Icc (2500000/5008013 : ℝ) (1/2), KitaevPauli.restored α :=
+  lower.staged_4992
 
 /-- The same density bound holds for any sequence of Pauli ground energies. -/
 theorem pauli {α : ℝ} (h : α ∈ Icc 0 (0.46 : ℝ)) {E : ℕ → ℝ}
@@ -52,7 +52,7 @@ theorem pauli {α : ℝ} (h : α ∈ Icc 0 (0.46 : ℝ)) {E : ℕ → ℝ}
 /-- Bounds in the normalization of the periodic spin Hamiltonian.
 The same statement applies to each certified lower endpoint. -/
 def Bounds (b : ℝ) : Prop :=
-    ∃ (e : ℝ → ℝ) (p : ℝ), b < p ∧ p < 0.49925 ∧
+    ∃ (e : ℝ → ℝ) (p : ℝ), b < p ∧ p < 0.4992 ∧
       IsLeast {α : ℝ | α ∈ Icc 0 (1/2 : ℝ) ∧ e α = 0} p ∧
       ContinuousOn e (Icc 0 (1/2 : ℝ)) ∧
       (∀ α ∈ Icc 0 b, 1 / 10^55 < e α) ∧
@@ -61,24 +61,24 @@ def Bounds (b : ℝ) : Prop :=
         ∀ E : ℕ → ℝ, (∀ n, KitaevPauli.sumGround (n+3) α (E n)) →
           Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 (e α)) ∧
           ∀ n, |E n / ((n+3 : ℕ) : ℝ) - e α| ≤ Real.sqrt 2 * α / ((n+3 : ℕ) : ℝ)) ∧
-      (∀ α ∈ Icc (0.49925 : ℝ) (1/2), e α = 0 ∧
+      (∀ α ∈ Icc (0.4992 : ℝ) (1/2), e α = 0 ∧
         ∀ (N : ℕ) [NeZero N], 2^30 ≤ N → ∀ E : ℝ, KitaevPauli.sumGround N α E →
           (0 ≤ E ∧ (N : ℝ)^2 * E ≤ (1/2 : ℝ)^49) ∧
           Module.finrank ℂ (Module.End.eigenspace (KitaevPauli.spinSum N α).toLin' (E : ℂ)) = 2 ∧
           ∀ L : ℝ, L ≠ E → Module.End.HasEigenvalue (KitaevPauli.spinSum N α).toLin' (L : ℂ) →
-            E + 0.00628 < L) ∧
-      (∃ δ : ℝ, 0 < δ ∧ ∀ α ∈ Icc (0.49925 : ℝ) (1/2),
+            E + 0.00656 < L) ∧
+      (∃ δ : ℝ, 0 < δ ∧ ∀ α ∈ Icc (0.4992 : ℝ) (1/2),
         ∀ (N : ℕ) [NeZero N], 2 < N → KitaevPauli.Separated N α δ)
 
 theorem combine {b : ℝ} (hb : DensityBound 0 b) : Bounds b := by
   obtain ⟨p, lo, _, least⟩ := hb.least
-  obtain ⟨δ, hδ, hgap⟩ := KitaevStrict.span_49925.all_sizes
-  refine ⟨densityE, p, lo, KitaevStrict.least_zero_lt_49925 least, least,
+  obtain ⟨δ, hδ, hgap⟩ := KitaevStrict.span_4992.all_sizes
+  refine ⟨densityE, p, lo, KitaevStrict.least_zero_lt_4992 least, least,
     density_continuous, fun _ ha => hb ha, pauli_estimates,
-    fun _ ha => ⟨KitaevStrict.zero_from_49925 ha,
-      (KitaevPauli.restored_and_gapped_49925 ha).2⟩, δ, hδ, ?_⟩
+    fun _ ha => ⟨KitaevStrict.zero_from_4992 ha,
+      (KitaevPauli.restored_and_gapped_4992 ha).2⟩, δ, hδ, ?_⟩
   intro α ha
-  exact hgap α ⟨(by norm_num : (10000000/20030047 : ℝ) ≤ 0.49925).trans ha.1, ha.2⟩
+  exact hgap α ⟨(by norm_num : (2500000/5008013 : ℝ) ≤ 0.4992).trans ha.1, ha.2⟩
 
 /-- Fourteen-site corollary. -/
 theorem paper : Bounds 0.46 := combine lower

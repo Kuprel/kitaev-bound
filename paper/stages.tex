@@ -2,7 +2,7 @@
 \section{How the gap changes along the path}\label{app:stages}
 
 We now prove the upper bound in Theorem~1. The aim is to continue
-from $s=0$ to $s>3/1997$, where $\alpha=1/[2(1+s)]<0.49925$.
+from $s=0$ to $s>1/624$, where $\alpha=1/[2(1+s)]<0.4992$.
 Fix $N\ge2^{30}$. We keep the projections $P_p,P_q$ and $P=P_p+P_q$
 of Section~\ref{sec:vacua} fixed in a moving frame. We write
 $K_s$ for the rescaled Hamiltonian in \eqref{eq:normal}.
@@ -23,14 +23,15 @@ initial frame for the next one.
 \toprule
 Steps & $10^9s$ & Left endpoint $\alpha$ & Coefficient $k$ & Gap $>\delta$\\
 \midrule
-663  & 400250  & $2000000/4001601$   & 0.80912801 & 0.10014\\
-1034 & 600500  & $1000000/2001201$   & 0.70173259 & 0.08682\\
-1444 & 800750  & $2000000/4003203$   & 0.58596709 & 0.07246\\
-1908 & 1001250 & $400000/800801$     & 0.46019979 & 0.05689\\
-2462 & 1201500 & $1000000/2002403$   & 0.32124182 & 0.03969\\
-3219 & 1402050 & $10000000/20028041$ & 0.15826463 & 0.01955\\
-3914 & 1502350 & $10000000/20030047$ & 0.05092324 & 0.00628\\
-4002 & 1508350 & $10000000/20030167$ & 0.04063575 & 0.00501\\
+ 681 &  400250 & $2000000/4001601$ & 0.82092229 & 0.10160\\
+1055 &  600500 & $1000000/2001201$ & 0.72116541 & 0.08922\\
+1461 &  800750 & $2000000/4003203$ & 0.61438809 & 0.07598\\
+1912 & 1001250 & $400000/800801$ & 0.49946398 & 0.06174\\
+2429 & 1201500 & $1000000/2002403$ & 0.37449245 & 0.04627\\
+3066 & 1402050 & $10000000/20028041$ & 0.23374651 & 0.02887\\
+3477 & 1502350 & $10000000/20030047$ & 0.15281471 & 0.01887\\
+3505 & 1508350 & $10000000/20030167$ & 0.14759240 & 0.01822\\
+4073 & 1602600 & $2500000/5008013$ & 0.05315818 & 0.00656\\
 \bottomrule
 \end{tabular*}
 \captionof{table}{Each row proves zero density on the closed interval
@@ -53,11 +54,12 @@ last column follows by checking $\delta<(2\alpha)^2\,0.123874\,k$
 at the left endpoint. The proof of each step applies to every partial
 step as well. This is why the rows bound entire intervals.
 
-The penultimate endpoint is strictly below $0.49925$. The last row
-goes farther with a smaller gap bound. In the width convention of
-Appendix~\ref{app:wide}, $\eps=3/4000$ gives
-$1/2-\eps=0.49925$. The longer interval contains
-$[1/2-3/3997,1/2]$, of width $\eps/(1-\eps)$.
+The final endpoint is $2500000/5008013$. It lies below $0.4992$ by
+$56/3130008125$. Thus the last row proves the strict inequality for $p$.
+Here $\eps=1/1250$ is the width of the rounded interval
+$[1/2-\eps,1/2]$. The earlier rows retain stronger gap estimates on
+shorter intervals. For example, the seventh row gives
+$\Delta_N>0.01887$ on $[0.49925,1/2]$.
 
 \partline
 \section{The reference gap and the moving frame}\label{app:frame}
@@ -103,33 +105,89 @@ The map $L_{a,s}$ is positive and unital. It kills matrix elements
 across energy differences at least $1/(20a)$ in absolute value.
 
 \subsection{A local rotation}
-Write $Z'_j=2p_j-\one$, $X'_j=2q_j-\one$ for the test reflections and
+The frame can rotate within each spectral subspace. This freedom lets us
+reduce the quadratic error in the local energy inequality. For a
+translation-invariant skew-adjoint $W$, put $D x=xW-Wx$ and take
 \[
- W=\tfrac18\sum_j Z'_j(X'_j-Z'_{j+1})X'_{j+1},
- \qquad D x=xW-Wx .
+ U'=i[G_{a,s}+L_{a,s}(-iW)]U .
 \]
-The commutation rules of Section~\ref{sec:vacua} give $W^\dagger=-W$.
-Use the evolution $U'=i[G_{a,s}+L_{a,s}(-iW)]U$. The added term
-has no matrix elements across the separated subspaces. Differentiating
-$F_s=U^\dagger K_sU$ and using the fundamental theorem of calculus
-in $G_{a,s}$ gives
+The added term has no matrix elements between the separated subspaces.
+Since $i[K_s,-iW]=D K_s$, differentiation gives
 \begin{equation}\label{eq:staged-frame}
  F'_s=U^\dagger L_{a,s}(V+D K_s)U+sN\one .
 \end{equation}
-The term $D K_s$ permits the improved local lower bound that follows.
+We use $W=\cT(w)/128$, where $w$ is the four-site operator specified
+below. Its parity and translation properties ensure that $U$ continues
+to commute with parity and translation.
 
+\partline
+\subsection{Two four-site operators}
+One choice of local rotation need not work equally well for the energy
+and for propagation. We use $w$ in \eqref{eq:staged-frame} and a second
+operator $\widetilde w$ to write the same generator as a sum of smaller
+local terms. The change of representation is exact.
+
+Write $z_j=2p_j-\one$. For integers $u,v$ from $0$ to $15$, let $u_j,v_j$
+be their binary digits, with $j=0$ the least significant position. Define
+\[
+ M_{u,v}=\prod_{j=0}^3 b_j^{u_j}z_j^{v_j}
+\]
+in increasing order of $j$, with $b_j$ before $z_j$. Each column in a
+group below gives one term $cM_{u,v}$. The first group sums to $w$ and
+the other two together sum to $\widetilde w$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+Operator & & \multicolumn{8}{c}{Terms in the local expansion}\\
+\midrule
+$w$ & $u$ & $6$ & $5$ & $3$ & $12$ & $15$ & $9$ & $15$ & $3$\\
+ & $v$ & $7$ & $7$ & $7$ & $3$ & $7$ & $6$ & $8$ & $8$\\
+ & $c$ & $4$ & $-7$ & $7$ & $10$ & $-7$ & $-13$ & $5$ & $6$\\
+\midrule
+$\widetilde w$ & $u$ & $6$ & $5$ & $6$ & $10$ & $9$ & $15$ & $15$ & $9$\\
+ & $v$ & $1$ & $2$ & $7$ & $1$ & $2$ & $2$ & $7$ & $4$\\
+ & $c$ & $17$ & $-15$ & $14$ & $5$ & $-2$ & $2$ & $-15$ & $-1$\\
+\addlinespace
+ & $u$ & $9$ & $15$ & $15$ & $12$ & $9$ & $3$ & $6$ & $6$\\
+ & $v$ & $11$ & $11$ & $13$ & $15$ & $13$ & $11$ & $9$ & $15$\\
+ & $c$ & $-1$ & $2$ & $3$ & $3$ & $-2$ & $-2$ & $2$ & $3$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The Majorana relations give $w^\dagger=-w$ and
+$\widetilde w^\dagger=-\widetilde w$. Both operators are even.
+The local test in \code{Skew.lean} proves
+$510.76\one+w^2\ge0$, so $\norm w\le22.6$.
+For the second operator the sum of absolute coefficients is $89$, giving
+$\norm{\widetilde w/256}\le7/20$. Put
+\[
+ \widetilde W=\cT(\widetilde w)/256,\qquad
+ \widetilde D x=x\widetilde W-\widetilde W x,\qquad
+ \widetilde A=-i\widetilde W .
+\]
+The two sums use the same translation $\tau_j$ across the closing bond.
+The definitions in \code{Stencil.lean} and \code{Current.lean} use
+the displayed order of the factors. This order matters because
+$b_j$ anticommutes with $z_j$.
+
+In the next appendix only $W$ enters the estimates. We return to
+$\widetilde W$ in Appendix~\ref{app:stagerates}, where the difference
+between the two rotations enters the propagation bound.
 
 \partline
 \section{A local inequality for one step}\label{app:patch}
 
-Take a step of length $h\le1/20000$ starting at $s=b$. For
+Take a step of length $h\le10^{-6}$ starting at $s=b$. For
 $0\le t\le h$ put $s=b+t$, $r=t+1/d$ and
-$\kappa=171/400+13/(10d)$, where $210\le d\le6500$.
+$\kappa=1521/4000+31/(10d)$, where $210\le d\le6500$.
 Let $B$ be an integer in $[400,22000]$, $L=2B$ and $\eta=5/(16L^2)$.
 We construct a self-adjoint local operator $X$ such that
 \begin{align}
  \cT(X)&=K_s+r(V+sN\one+D K_s)+\kappa r^2N\one,\label{eq:patchsum}\\
- X&\ge-\eta\one,\qquad \norm X\le1.059 .\label{eq:patchsmall}
+ X&\ge-\eta\one,\qquad \norm X\le0.719 .\label{eq:patchsmall}
 \end{align}
 Here $\cT$ sums the translates. The first identity makes the
 derivative of $(1+dt)F_{b+t}$ accessible through \eqref{eq:staged-frame}.
@@ -147,35 +205,39 @@ The linear Majorana term is shared by the two neighboring sites.
 Terms at distance greater than one anticommute. Expanding the square
 and using \eqref{eq:taper} gives $\cT(S_v)=K_v$.
 For $0\le v\le1/96$ the subtracted scalar is at most $\eta$.
-The local commutator bounds in \code{DensityBounds} give
-$\norm{D^3S_v}\le21/4$.
+The estimates in \code{LocalSquare} and \code{DensityBounds} give
+\[
+ \norm{S_v}\le0.702,\quad \norm{D S_v}\le2.3,\quad
+ \norm{D^2 S_v}\le7.2,\quad \norm{D^3 S_v}\le12 .
+\]
 
 \subsection{Canceling the quadratic error}
-For $0\le v\le1/125$ we use a positive seven-site operator $Y_v$ with
-$\norm{Y_v}\le270$ and
+For $0\le v\le1/125$ use a positive nine-site operator $Y_v$ with
+$\norm{Y_v}\le180$ and
 \[
- \cT(Y_v)=64K_0-DV-\tfrac12(D^2K_0+vD^2V)-0.073N\one .
+ \cT(Y_v)=160K_0-DV-\tfrac12(D^2K_0+vD^2V)-\tfrac3{25}N\one .
 \]
-All terms are affine in $v$, so it suffices to construct both endpoints.
-The files \code{RotorBaseData} and \code{RotorShiftedData} specify a
-boundary difference $A-\tau_1(A)$ and an integer Gram certificate for
-each endpoint. The difference sums to zero. The kernel checks the
-local matrix entries, positivity and normalization before interpolation.
+The right side is affine in $v$. At each endpoint we expand the
+commutators, translate each term into nine sites and add a difference
+$A-\tau_1(A)$. This leaves the translation sum unchanged.
+The integer matrices in \code{RotorBaseData} and \code{RotorShiftedData}
+have scale $131072000$. Lean checks their entries and Gram certificates.
+The absolute row sums are at most $23592960000$ in these units, giving
+the norm bound after division. Interpolate the two operators linearly.
 
-Put $A=1+65r^2$, $v=A(s+r)$ and $P_u(x)=x+uDx+u^2D^2x/2$.
-For $s\le1/640$ we have $r\le1/200$ and $v\le1/125$. Take
+Put $A=1+162r^2$, $v=A(s+r)$ and $P_u(x)=x+uDx+u^2D^2x/2$.
+For $s\le1/620$ we have $r\le1/200$ and $v\le1/125$. Take
 \begin{align*}
  X={}&A^{-1}P_{Ar}(S_v)+r^2\left[
- A Y_v+(65/A-64A)h_0-65rsD v_0+\zeta\one\right],\\
- \zeta={}&0.073A-65(s+r)^2/2+\kappa-1/2 .
+ A Y_v+(162/A-160A)h_0-162rsD v_0+\zeta\one\right],\\
+ \zeta={}&3A/25-162(s+r)^2/2+\kappa-1/2 .
 \end{align*}
-Translation commutes with $D$. Substitution gives \eqref{eq:patchsum}.
-Taylor's formula for $e^{-uW}S_v e^{uW}$ bounds the remainder by
-$7u^3/8$ for $u\ge0$. We have $65/A-64A\ge0$, $\norm{D v_0}\le5/4$ and
-$\zeta\ge65rs(5/4)+(7/8)rA^2$. Thus the last term pays for the
-remainder. This proves the lower bound in \eqref{eq:patchsmall}.
-The norm estimate follows by bounding the two terms separately
-as in \code{patch\_size} of \code{PatchBounds}.
+Since $D$ commutes with translation, substitution gives \eqref{eq:patchsum}.
+The Taylor remainder for $e^{-uW}S_v e^{uW}$ is at most $2u^3$ for
+$u\ge0$. Here $162/A-160A\ge0$, $\norm{D v_0}\le8/5$ and
+$\zeta\ge162rs(8/5)+2rA^2$ by \code{Margins}. Hence $X\ge-\eta\one$.
+The polynomial has norm at most $0.714$ and the bracket at most $185$.
+Thus $\norm X\le0.714+185r^2\le0.719$.
 
 \partline
 \section{From a local inequality to a gap bound}\label{app:increment}
@@ -227,13 +289,13 @@ By positivity of $L_{a,s}$ and \eqref{eq:patchsmall},
 $y_t\le C_h\one$ with $C_h=\beta_h+d\eta h+10^{-14}$.
 The last term bounds $(1+dt)c_t/N$. The localization argument below gives
 \begin{equation}\label{eq:stepcost}
- \cT(y_t)\le (33.356R+2820+12171a)\, C_h K_0 .
+ \cT(y_t)\le (33.370R+2714+12280a)\, C_h K_0 .
 \end{equation}
 Thus if the initial coefficient in \eqref{eq:ready} is $k$, then
 \eqref{eq:deviation} proves the same bound at every $t\le h$
 with any $0\le k'\le k$ satisfying
 \[
- (1+dh)k'+(33.356R+2820+12171a)C_h\le k .
+ (1+dh)k'+(33.370R+2714+12280a)C_h\le k .
 \]
 
 
@@ -245,22 +307,81 @@ The locality estimate must therefore include their combined effect.
 Here we describe the bounds used in the proof of \eqref{eq:stepcost}.
 File names in the remainder of the proof refer to \code{Kitaev/Stages/}.
 
-\subsection{Grouping the interaction}
-The integral defining $G_{a,s}$ vanishes on any input commuting with
-$K_s$, since $f$ is even. We can therefore replace $V$ in that integral by
-$\cT(v_0-2h_0)/(1+2s)$, as follows by expanding $K_s$ in \eqref{eq:normal}.
-Instead of a single summand use
+\subsection{An exact change of the local generator}
+Write $\mathcal G_{a,s}(x)$ for the integral defining $G_{a,s}$ with
+$V$ replaced by $x$. This map kills operators commuting with $K_s$
+because $f$ is even. Integrating a time derivative also gives
 \[
- \frac1{324}\sum_{i=0}^{16}w_i\tau_{i-9}(v_0-2h_0),
- \qquad (w_i)_{i=0}^8=(1,3,7,12,19,27,34,39,40),\quad w_{16-i}=w_i .
+ \mathcal G_{a,s}(\widetilde D K_s)
+ =\mathcal G_{a,s}(i[K_s,\widetilde A])
+ = L_{a,s}(\widetilde A)-\widetilde A .
 \]
-The sum of translates is unchanged. The norm of this average is at most
-$203/800$. To obtain the bound, note that $v_0-2h_0=-Z'_0X'_1/2$.
-The translated products anticommute at distances one and two and
-commute at larger separations within the block. The proof in
-\code{HardCore}, \code{Samples} and \code{PackingTerms} uses this
-algebra to bound the norm of the sum before taking absolute values.
-The additional term $L_{a,s}(-iW)$ is estimated separately.
+We can therefore put a commutator into the drive and compensate for it
+with two local terms. This reduces the norm in the time integral, where
+a large norm costs the most in the propagation estimate.
+
+In \code{Current.lean} let $C_0,F_0,F_1$ denote the integer operators
+\code{current}, \code{shortFixed} and \code{shortLinear}. Summing the
+translated commutators and canceling the boundary differences gives
+\begin{align*}
+ \cT(C_0)/122880000
+ &=V-\tfrac53K_0+\widetilde D K_0
+          -\tfrac{9311813}{122880000}N\one,\\
+ \cT(F_0)/1024&=\widetilde D K_0,\qquad
+ \cT(F_1)/512=\widetilde D V .
+\end{align*}
+The first operator acts on nine sites. The other two need only six.
+Put $\nu=1+5s/3$ and take
+\[
+ M_s=\tfrac{10}{9}\tau_{-4}\!\left(
+ \tfrac{C_0}{122880000}+\tfrac{5s F_0}{3\cdot1024}
+               +\tfrac{s\nu F_1}{512}\right).
+\]
+Then
+\[
+ \tfrac9{10}\cT(M_s)=\nu(V+\widetilde D K_s)-\tfrac53 K_s
+             +\left(\tfrac56s^2-\tfrac{9311813}{122880000}\right)N\one .
+\]
+Since $\mathcal G_{a,s}$ kills the last two terms, the exact generator
+of Appendix~\ref{app:frame} equals
+\begin{equation}\label{eq:local-generator}
+ G_{a,s}+L_{a,s}(-iW)
+ =\cT\!\left[\frac{9}{10\nu}\mathcal G_{a,s}(M_s)
+           +B_0+L_{a,s}(B_1)\right],
+\end{equation}
+where $\cT(B_0)=\widetilde A$ and $\cT(B_1)=-iW-\widetilde A$.
+In particular the unfiltered $B_0$ is needed to recover exactly the
+original frame. The two identities are proved in \code{CorrectedDrive}
+and \code{Gauge}. The time truncation in \code{CutGauge} keeps $B_0$
+unchanged.
+
+\partline
+\subsection{Local norms in the generator}
+The two nine-site tests in \code{RotorLoFeed} and \code{RotorHiFeed}
+prove $27156480\one\pm C_0\ge0$. Hence
+$\norm{C_0}/122880000\le0.221$. The absolute coefficient sums in
+$F_0$ and $F_1$ are at most $1364$ and $776$. For $0\le s\le1/620$,
+\[
+ \norm{M_s}\le\tfrac{10}{9}
+  \left(0.221+\tfrac{5s\cdot1364}{3\cdot1024}
+       +\tfrac{s\nu\cdot776}{512}\right)\le\tfrac{203}{800}.
+\]
+The coefficient $9/(10\nu)$ in \eqref{eq:local-generator} is at most
+$9/10$. The improvement in this part of the generator is useful only
+if we also control the two other summands.
+
+Take $B_0=-i\widetilde w/256$, with $\norm{B_0}\le7/20$. For $B_1$
+write $Y$ for \code{shortAngle} in \code{AngleData}. This six-site
+operator is $32w-16\widetilde w$ plus a boundary difference, as
+checked in \code{AngleIdentity}. It is skew-adjoint and satisfies
+$524176\one+Y^2\ge0$. Thus $\norm Y\le724$ and
+\[
+ B_1=-i\tau_{-3}(Y)/4096,\qquad
+ \cT(B_1)=-iW-\widetilde A,\qquad \norm{B_1}\le0.177 .
+\]
+In \code{GaugeRates} the two terms together contribute at most
+$640a+630a^2/\ell$ to the long-time rate and
+$625a+1470a^2/\ell$ to the short-time rate below.
 
 \subsection{Accumulating the propagation estimates}
 The estimate for physical time $u$ in \code{HalfLight} has spatial
@@ -272,12 +393,12 @@ $|t|\le9q$, $q\ge1$, controls distant tails. The interval $|t|\le6$
 controls the interior of a smaller block more accurately.
 
 Let $J,K,U,V'$ denote four nonnegative scalar sums, initially zero.
-These are distinct from the Hamiltonian and frame. At each step
+At each step
 multiply the following rates by the duration $h$ and round each
 increment upward.
 \begin{align*}
- j(a)&=36920a^2+2983a,& k_1(a)&=41200a^3+2830a^2,\\
- u(a)&=44420a^5+2545a^4,& v(a)&=24341a^{17}.
+ j(a)&=33228a^2+2800a,& k_1(a)&=37080a^3+2720a^2,\\
+ u(a)&=40000a^5+2291a^4,& v(a)&=21907a^{17}.
 \end{align*}
 At any later scale $\ell\ge a$ the two exponents for transport are
 \[
@@ -295,7 +416,7 @@ This is the induction in \code{Travel.advance}.
 \section{Two spatial estimates for the transported operator}\label{app:blocks}
 
 For a norm bound $M$, the discarded parts of the two evolutions cost
-at most $M(3s/4+J/115000)$ times $23\cdot10^{-9}q^{-16}$ and
+at most $M(3s/4+J/100000)$ times $23\cdot10^{-9}q^{-16}$ and
 $25\cdot10^{-6}$, respectively. The bounds follow by integrating the
 commutator with the omitted generator, as in
 Appendix~\ref{app:comparison}. For the long interval the estimate
@@ -320,7 +441,7 @@ Since $q^{-16}=(z_0/m)^8$, the resulting estimate
 \code{Step.dev\_trunc} gives a self-adjoint $y^{(m)}$ near
 $[-m,m]$ in the sense of Section~\ref{sec:relative} such that
 \[
- \norm{y_t-y^{(m)}}\le (C_h/7700)(z_0/m)^8 .
+ \norm{y_t-y^{(m)}}\le (C_h/10200)(z_0/m)^8 .
 \]
 Applying the same long-interval estimate to the charge gives the
 matrix element bound in Appendix~\ref{app:increment}.
@@ -335,8 +456,9 @@ $\epsilon$, then, for $\lambda>0$,
 \]
 This follows by applying the triangle inequality to each vector
 and completing a square. The same inequality holds with $x,x_0$
-interchanged. Apply it to a square root of $X_t+\eta\one$ under the
-two evolutions, integrate and include the nonnegative scalar left in
+interchanged. Take the positive square root of $X_t+\eta\one$.
+Its norm is at most $0.85$ by \eqref{eq:patchsmall}. Apply the two
+inequalities under the evolutions, integrate and include the scalar left in
 $z$. The resulting local positive operator $w$ satisfies
 \[
  \theta z\le w+\chi C_h\one,\qquad
@@ -353,14 +475,14 @@ The support radius of $w$ is at most $r-65$.
 \toprule
 $r$ & $\lambda$ & Error parameter $\xi$ & $\chi$\\
 \midrule
-$R$ & 7 & 0.010000 & 0.008352\\
-$R+\lceil1170a\rceil$ & 70 & 0.001537 & 0.001981\\
-$R+\lceil2925a\rceil$ & 720 & 0.000272 & 0.000720\\
+$R$ & 7 & 0.010000 & 0.009390\\
+$R+\lceil1170a\rceil$ & 70 & 0.001504 & 0.002132\\
+$R+\lceil2925a\rceil$ & 980 & 0.000233 & 0.000817\\
 \bottomrule
 \end{tabular}
 \end{center}
-Each row satisfies $\lambda(5.1\xi^2+5\cdot10^{-8})\le(171/400)\chi$.
-The factor $171/400$ comes from the lower bound on $\kappa$.
+Each row satisfies $\lambda(5.1\xi^2+4\cdot10^{-8})\le(1521/4000)\chi$.
+The factor $1521/4000$ comes from the lower bound on $\kappa$.
 
 \partline
 \section{Closing the estimate on a single step}\label{app:stepclose}
@@ -387,21 +509,21 @@ Start from $x=0$, $b=1$. At each step absorb the defect term into
 $x$ for the next radius. This is possible since the radii differ
 by at least $66$ and $D_r P=0$. Rounding upward gives
 \[
- y\le C_h(0.742148D_{r_1}+0.242443D_{r_2}
-               +0.031842D_{r_3}+0.004215\one).
+ y\le C_h(0.742694D_{r_1}+0.244509D_{r_2}
+               +0.032165D_{r_3}+0.003675\one).
 \]
 
 \subsection{Summing translates}
-For $r\ge2800$ and $2r+256<N$ the seven-bond estimate in the proof
+For $r\ge2500$ and $2r+256<N$ the seven-bond estimate in the proof
 of \eqref{eq:cost} gives $\cT(D_r)\le(32.3r+2051)K_0$.
 We cannot sum the last scalar error over the whole ring.
 Instead compress $y^{(z_0)}$ to $D_{z_0}$ on both sides. The nesting
 of the projections leaves the first three terms unchanged and
-replaces the scalar term by $(0.004215+1/7700)C_hD_{z_0}$.
-The remainder kills $P$, has norm at most $4C_h/7700$ by the
+replaces the scalar term by $(0.003675+1/10200)C_hD_{z_0}$.
+The remainder kills $P$, has norm at most $4C_h/10200$ by the
 local vacuum estimate, and retains the eighth-power tail bound.
 The pointwise estimate \code{pointwise\_sharp} with radius $2z_0$
-therefore costs at most $33.4(2z_0)(4C_h/7700)K_0$ after summing.
+therefore costs at most $33.4(2z_0)(4C_h/10200)K_0$ after summing.
 Substitution of $r_1,r_2,r_3,z_0$ gives \eqref{eq:stepcost}. The
 corresponding proofs are \code{three\_blocks} and \code{split\_bound}.
 
@@ -433,27 +555,27 @@ $10^{-6}$ and $V'$ up to a multiple of $10^{-12}$. In the following
 inequalities all coordinates except $k$ refer to this new state.
 
 \subsection{Choosing the radius and the retained coefficient}
-We require $0\le h\le1/20000$, $s\le1/640$, a nondecreasing scale
+We require $0\le h\le10^{-6}$, $s\le1/620$, a nondecreasing scale
 $a\le10$, $210\le d\le6500$ and $400\le B\le22000$. Check
 \[
- \frac{3s}{4}+\frac{J}{115000}\le\frac{47}{20000},
- \qquad d\left(63\cdot10^{-9}+2.1\,(1.05127)^{-20C}\right)\le0.02 .
+ \frac{3s}{4}+\frac{J}{100000}\le\frac{47}{20000},
+ \qquad d\left(51\cdot10^{-9}+1.71\,(1.05127)^{-20C}\right)\le0.02 .
 \]
 The last estimate also holds with $e^{-C}$ in place of
 $(1.05127)^{-20C}$ since $\exp(1/20)\ge1.05127$. Choose the smallest
-integer $R\ge2800$ satisfying
+integer $R\ge2500$ satisfying
 \begin{align*}
- 3R+4096&\ge104+B+975\big[a(29+J)+K\big],\\
- R&\ge108+B+585a\big[C+\Lambda(a)/2\big].
+ 3R+4096&\ge106+B+975\big[a(29+J)+K\big],\\
+ R&\ge110+B+585a\big[C+\Lambda(a)/2\big].
 \end{align*}
 Check $R\le850000$. With $C_h$ from Appendix~\ref{app:increment}, set
 \[
  k'=10^{-8}\left\lfloor 10^8
-        \frac{k-(33.356R+2820+12171a)\,C_h}{1+dh}\right\rfloor .
+        \frac{k-(33.370R+2714+12280a)\,C_h}{1+dh}\right\rfloor .
 \]
 Require $0\le k'\le k$ and $0.123874\,a k'\ge0.050001$.
-This completes one transition. The first record $(604,41100,210,400,201)$
-gives $R=2927$ and $k'=0.99973510$.
+This completes one transition. For example, the first record
+$(604,41100,210,400,196)$ gives $R=2869$ and $k'=0.99974917$.
 
 \subsection{Checking that no coupling is missed}
 The decoder in \code{Schedule.lean} reconstructs the omitted entries.
@@ -464,15 +586,20 @@ specified endpoint and the existence of a frame with at least the
 same coefficient at every earlier coupling along the path.
 The lemma \code{Step.covers} preserves this assertion by stopping the
 last evolution at any desired intermediate time. The kernel checks
-each of the eight successive lists against its own stated endpoint.
+each of the nine successive lists against its own stated endpoint.
 
-By Table~\ref{tab:staged} and \eqref{eq:normal}, on $[0.49925,1/2]$
-we have $\Delta_N>0.00628$ and $0\le E_N\le2^{-49}/N^2$. Division
-by $N$ gives zero density. The penultimate row also supplies a zero
-strictly below $0.49925$. Compactness as in
-Appendix~\ref{app:exponential} gives the uniform gap for $N\ge3$.
-Together with Section~\ref{sec:certificates} this proves Theorem~1.
-\hfill$\square$
+After 4,073 steps, $s=1602600/10^9$ and $k=0.05315818$.
+Table~\ref{tab:staged} and \eqref{eq:normal} give $\Delta_N>0.00656$
+and $0\le E_N\le2^{-49}/N^2$ for $N\ge2^{30}$ throughout
+$[2500000/5008013,1/2]$. Division by $N$ gives zero density, including
+at the left endpoint. Consequently
+\[
+ p\le\frac{2500000}{5008013}<0.4992 .
+\]
+Compactness as in Appendix~\ref{app:exponential} gives the uniform
+gap for $N\ge3$. Together with Section~\ref{sec:certificates} this
+proves Theorem~1.\hfill$\square$
 
-To check all eight endpoints independently, run \code{python3 -B checks/gap/check\_stages.py}.
-
+The independent rational check \code{python3 -B checks/gap/check\_stages.py}
+reconstructs the 4,073 steps and compares all nine endpoints with
+\code{Milestones.lean}.

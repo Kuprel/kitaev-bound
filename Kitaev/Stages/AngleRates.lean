@@ -42,7 +42,7 @@ theorem quick (w : Window a 1 l) (u : ℝ) :
   field_simp
 
 theorem brief (w : Window a 1 l) (p : Probe L A (crossCost (Burst.narrow l)))
-    (hn : 7 < N) (hs : s ∈ Icc 0 (1/640)) (t : ℝ) :
+    (hn : 7 < N) (hs : s ∈ Icc 0 (1/620)) (t : ℝ) :
     ‖L (evolve (scaled N a s) (timeScale*t) (piece N))‖ ≤
       425*(a*A)*quickRise (a/l) |t| := by
   have h := p.pos
@@ -56,7 +56,7 @@ theorem brief (w : Window a 1 l) (p : Probe L A (crossCost (Burst.narrow l)))
   linarith [mul_le_mul_of_nonneg_right w.lo (by positivity : 0 ≤ a*A),mul_nonneg ha.le h]
 
 theorem primary (w : Window a q l) (p : Probe L A (crossCost (width l q)))
-    (hn : 7 < N) (hs : s ∈ Icc 0 (1/640)) (hd : 1 ≤ d) (hq : d ≤ q) (t : ℝ) :
+    (hn : 7 < N) (hs : s ∈ Icc 0 (1/620)) (hd : 1 ≤ d) (hq : d ≤ q) (t : ℝ) :
     ‖L (evolve (scaled N a s) (timeScale*t) (piece N))‖ ≤
       566*(a*A)*d*rise (a/l) (|t|/d) := by
   have h := p.pos
@@ -79,7 +79,7 @@ theorem rise_cap {r : ℝ} (hr : r ∈ Icc 0 1) : rise r 9 ≤ 5000000000000000 
   linarith [mul_le_mul_of_nonneg_left b hr.1,hr.2]
 
 theorem further (w : Window a q l) (p : Probe L A (crossCost (width l q)))
-    (hn : 7 < N) (hs : s ∈ Icc 0 (1/640)) (ht : 9 ≤ |t|) (g : |t| ≤ 9*q) :
+    (hn : 7 < N) (hs : s ∈ Icc 0 (1/620)) (ht : 9 ≤ |t|) (g : |t| ≤ 9*q) :
     ‖L (evolve (scaled N a s) (timeScale*t) (piece N))‖ ≤
       4*10^16*(a*A)*t^2 := by
   have h := p.pos

@@ -1,3 +1,4 @@
+import Kitaev.Stages.CorrectedDrive
 import Kitaev.Stages.AngleBlock
 import Kitaev.Upper.FilterMap
 import Kitaev.Upper.Site
@@ -38,13 +39,21 @@ theorem gauged_norm (hn : 2 < N) (a s : ℝ) :
 theorem gauged_even (hn : 2 < N) (a s : ℝ) : EvenOp (gauged N a s) :=
   (G_even hn _ _).add_right (low_comm (scaled_sa hn _ _) ((PiH hn _).smul_right _) angle_even)
 
-theorem gauge_sum (hn : 2 < N) (a s : ℝ) :
-    (shift N).S (low (scaled N a s) (piece N)) = low (scaled N a s) (angle N) := by
-  rw [low_translate _ (scaled_sa hn _ _) (scaled_t _ _),piece_sum]
+theorem gauge_sum (hn : 9 ≤ N) (a s : ℝ) :
+    (shift N).S (low (scaled N a s) (piece N)) =
+      low (scaled N a s) (angle N) - low (scaled N a s) (Feed.angle N) := by
+  have h := scaled_sa (show 2 < N by omega) a s
+  rw [low_translate _ h (scaled_t _ _),piece_sum hn]
+  exact map_sub (lowL h) _ _
 
 theorem gauged_t (hn : 2 < N) (a s : ℝ) (j : ℤ) :
     (shift N).t j (gauged N a s) = gauged N a s := by
-  rw [gauged,map_add,G_t hn,← gauge_sum hn,Shift.t_S]
+  rw [gauged,map_add,G_t hn]
+  congr 1
+  apply low_cov (autoL ((shift N).t j)) (scaled_sa hn _ _)
+  intro t
+  change (shift N).t j (evolve _ t _) = _
+  rw [evolve_map,scaled_t,angle,map_smul,W_fixed]
 
 theorem gauge_F (hn : 2 < N) (a s : ℝ) :
     Complex.I • br (H N s) (low (scaled N a s) (angle N)) =

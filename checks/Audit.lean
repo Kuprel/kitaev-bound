@@ -218,7 +218,29 @@ example : KitaevLimit.densityE (1/2-1/9999) = 0 :=
 #print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveBase
 #check Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveBase
 #print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveShifted
+#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.normBase
+#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.normShifted
+#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveLoFeed
+#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveHiFeed
+#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.angle_positive
+#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.square_angle_eq
+#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_sum
+#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_norm
+#print axioms Theory.KitaevStrict.JW.Stages.carrier_eq
+#print axioms Theory.KitaevStrict.JW.Stages.Rotor.piece_sum
+#print axioms Theory.KitaevStrict.JW.Stages.Rotor.gauged_sub
 #check Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveShifted
+#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.normBase
+#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.normShifted
+#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveLoFeed
+#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveHiFeed
+#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.angle_positive
+#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.square_angle_eq
+#check Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_sum
+#check Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_norm
+#check Theory.KitaevStrict.JW.Stages.carrier_eq
+#check Theory.KitaevStrict.JW.Stages.Rotor.piece_sum
+#check Theory.KitaevStrict.JW.Stages.Rotor.gauged_sub
 #print axioms Theory.KitaevStrict.JW.Stages.Rotor.ends_ok
 #check Theory.KitaevStrict.JW.Stages.Rotor.ends_ok
 #print axioms Theory.KitaevStrict.JW.Stages.Rotor.patch_sum
@@ -290,7 +312,9 @@ example : KitaevLimit.densityE (1/2-1/9999) = 0 :=
 #print axioms Theory.KitaevStrict.JW.Stages.span_of_cover
 #check Theory.KitaevStrict.JW.Stages.span_of_cover
 #print axioms Theory.KitaevStrict.JW.Stages.Cert.covers_stop499247
+#print axioms Theory.KitaevStrict.JW.Stages.Cert.covers_stop4992
 #check Theory.KitaevStrict.JW.Stages.Cert.covers_stop499247
+#check Theory.KitaevStrict.JW.Stages.Cert.covers_stop4992
 #print axioms Theory.KitaevStrict.span_4998
 #check Theory.KitaevStrict.span_4998
 #print axioms Theory.KitaevStrict.span_4997
@@ -306,15 +330,25 @@ example : KitaevLimit.densityE (1/2-1/9999) = 0 :=
 #print axioms Theory.KitaevStrict.span_49925
 #check Theory.KitaevStrict.span_49925
 #print axioms Theory.KitaevStrict.span_499247
+#print axioms Theory.KitaevStrict.span_4992
 #check Theory.KitaevStrict.span_499247
+#check Theory.KitaevStrict.span_4992
 #print axioms Theory.KitaevStrict.least_zero_le_staged
 #check Theory.KitaevStrict.least_zero_le_staged
 #print axioms Theory.KitaevStrict.least_zero_lt_499247
+#print axioms Theory.KitaevStrict.least_zero_lt_4992
+#print axioms Theory.KitaevStrict.staged_width_4992
+#print axioms Theory.KitaevStrict.least_zero_le_staged_4992
 #check Theory.KitaevStrict.least_zero_lt_499247
+#check Theory.KitaevStrict.least_zero_lt_4992
+#check Theory.KitaevStrict.staged_width_4992
+#check Theory.KitaevStrict.least_zero_le_staged_4992
 #print axioms Theory.KitaevStrict.least_zero_lt_49925
 #check Theory.KitaevStrict.least_zero_lt_49925
 #print axioms Theory.KitaevStrict.zero_from_499247
+#print axioms Theory.KitaevStrict.zero_from_4992
 #check Theory.KitaevStrict.zero_from_499247
+#check Theory.KitaevStrict.zero_from_4992
 #print axioms Theory.KitaevStrict.zero_from_49925
 #check Theory.KitaevStrict.zero_from_49925
 #print axioms Theory.KitaevStrict.staged_width
@@ -322,13 +356,28 @@ example : KitaevLimit.densityE (1/2-1/9999) = 0 :=
 #print axioms Theory.KitaevPauli.restored_and_gapped_49925
 #check Theory.KitaevPauli.restored_and_gapped_49925
 #print axioms Theory.KitaevPauli.restored_and_gapped_499247
+#print axioms Theory.KitaevPauli.restored_and_gapped_4992
 #check Theory.KitaevPauli.restored_and_gapped_499247
+#check Theory.KitaevPauli.restored_and_gapped_4992
 #print axioms Theory.KitaevPauli.all_sizes_gap_499247
+#print axioms Theory.KitaevPauli.all_sizes_gap_4992
 #check Theory.KitaevPauli.all_sizes_gap_499247
+#check Theory.KitaevPauli.all_sizes_gap_4992
 #print axioms Theory.KitaevSpin.DensityBound.staged
 #check Theory.KitaevSpin.DensityBound.staged
 #print axioms Theory.KitaevSpin.first_zero_staged
 #check Theory.KitaevSpin.first_zero_staged
+
+#print axioms Theory.KitaevStrict.JW.Stages.Midpoint.density_bound
+#print axioms Theory.KitaevSpin.DensityBound.staged_4992
+#print axioms Theory.KitaevSpin.first_zero_staged_4992
+#check Theory.KitaevSpin.first_zero_staged_4992
+
+example : KitaevLimit.densityE (2500000/5008013) = 0 :=
+  span_4992.zero ⟨le_rfl, by norm_num⟩
+
+example : KitaevLimit.densityE 0.4992 = 0 :=
+  zero_from_4992 ⟨le_rfl, by norm_num⟩
 
 -- Exercise the endpoints in the original normalization.
 example : KitaevLimit.densityE (10000000/20030167) = 0 :=

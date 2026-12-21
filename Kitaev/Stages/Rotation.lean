@@ -1,10 +1,11 @@
-import Kitaev.Stages.Stencil
+import Kitaev.Stages.Skew
+import Kitaev.Upper.Weight
 
 /-!
 # A translation invariant change of frame
 
-The two parts of the skew generator anticommute. This controls the
-norm of each translate by √2/8 after rescaling.
+The numerator of each translate has a four-site Gram certificate.
+Use the zero generator on rings smaller than the local polynomial.
 -/
 
 open Matrix Set Filter Theory Theory.ManyBitPauli UnsolvedTargets UnsolvedTargets.Kitaev
@@ -23,49 +24,50 @@ variable {N : ℕ} [NeZero N]
 variable {i : ℤ} {x y : Register N}
 
 def part (N : ℕ) [NeZero N] (i : ℤ) :=
-  Z N i * (X N i - Z N (i+1)) * X N (i+1)
+  (shift N).t i (if 4 ≤ N then Formula.generator.op N 0 else 0)
 
-def W (N : ℕ) [NeZero N] := (1/8:ℝ) • (shift N).S (part N 0)
+def W (N : ℕ) [NeZero N] := (1/128:ℝ) • (shift N).S (part N 0)
 def D (x : Register N) := x*W N-W N*x
 
 theorem part_shift (k j : ℤ) : (shift N).t k (part N j) = part N (k+j) := by
-  simp only [part,map_mul,map_sub,tX,tZ,add_assoc]
+  rw [part,part,Shift.add]
 
-theorem part_even (i : ℤ) : EvenOp (part N i) :=
-  ((PiZ _).mul_right ((x_even _).sub_right (PiZ _))).mul_right (x_even _)
+theorem part_even (i : ℤ) : EvenOp (part N i) := by
+  apply EvenOp.shift
+  split
+  · obtain ⟨_,h,e⟩ := Formula.generator_properties
+    have a := Formula.generator.parity (N:=N) 0 h
+    rw [e,one_smul] at a
+    exact a
+  · exact Commute.zero_right _
 
-theorem part_here (i : ℤ) : Within i (i+3) (part N i) := by
-  have h : Within i (i+3) (X N i-Z N (i+1)) := fun k v hv hc =>
-    ((x_here i).mono le_rfl (by omega) k v hv hc).sub_right
-      ((z_here (i+1)).mono (by omega) (by omega) k v hv hc)
-  exact (((z_here i).mono le_rfl (by omega)).mul h).mul
-    ((x_here (i+1)).mono (by omega) (by omega))
+theorem part_here (i : ℤ) : Within i (i+4) (part N i) := by
+  have a : Within 0 4 (if 4 ≤ N then Formula.generator.op N 0 else 0) := by
+    split
+    · obtain ⟨w,h,e⟩ := Formula.generator_properties
+      exact Formula.generator.here (n:=4) (by omega) h e
+    · exact fun _ _ _ _ => Commute.zero_right _
+  intro j g hg hh
+  have b := a (-i+j) _ (hg.shift (-i)) (by
+    intro k l u h
+    apply hh (i+k) (by omega) (by omega)
+    simpa only [add_neg_cancel_left] using h.add_left i)
+  change g*_ = _*g
+  simpa only [part,map_mul, Shift.add,add_neg_cancel,Shift.t0] using congrArg ((shift N).t i) b.eq
 
-theorem part_skew (hN : 2 < N) (i : ℤ) : star (part N i) = -part N i := by
-  have a : Commute (Z N i) (X N (i+1)) :=
-    ZX_far (mod_ne (by omega) (by omega)) (mod_ne (by omega) (by omega))
-  have b : Commute (X N i) (X N (i+1)) := tt_comm ..
-  have c : Commute (Z N i) (Z N (i+1)) := tt_comm ..
-  rw [part,star_mul,star_mul,star_sub,Xs,Xs,Zs,Zs,mul_sub,sub_mul,mul_sub,sub_mul,
-    ← mul_assoc,← b.eq,mul_assoc _ (X N (i+1)),← a.eq,← mul_assoc,
-    XZ_same (by omega),neg_mul,← c.eq,← mul_assoc (X N (i+1)),← a.eq,
-    mul_assoc (Z N i) (X N (i+1)),XZ_same (by omega),mul_neg,← mul_assoc (Z N i) (Z N (i+1))]
-  abel
+theorem part_skew (_hN : 2 < N) (i : ℤ) : star (part N i) = -part N i := by
+  rw [part,← map_star]
+  split
+  · rename_i h
+    rw [Formula.generator_skew h,map_neg]
+  · simp
 
-theorem part_size (hN : 1 < N) (i : ℤ) : ‖part N i‖ ≤ 177/125 := by
-  let u := X N i - Z N (i+1)
-  have e : star u * u = (1:Register N)+1 := by
-    simp only [u,star_sub,Xs,Zs,sub_mul,mul_sub,Xsq,Zsq,ZX_right hN]
-    abel
-  have h := CStarRing.norm_star_mul_self (x:=u)
-  rw [e] at h
-  have b := norm_add_le (1:Register N) 1
-  rw [h,norm_one] at b
-  have g : ‖u‖ ≤ 177/125 := by nlinarith
-  refine (norm_mul_le ..).trans ((mul_le_mul_of_nonneg_right (norm_mul_le ..)
-    (norm_nonneg _)).trans ?_)
-  rw [Formula.norm_unit (Zs _) (Zsq _),Formula.norm_unit (Xs _) (Xsq _),mul_one,one_mul]
-  exact g
+theorem part_size (_hN : 1 < N) (i : ℤ) : ‖part N i‖ ≤ 2832/125 := by
+  rw [part,Shift.norm_t]
+  split
+  · rename_i h
+    exact (Formula.generator_norm h).trans (by norm_num)
+  · norm_num
 
 theorem W_fixed (i : ℤ) : (shift N).t i (W N) = W N := by
   rw [W,Shift.t_real,Shift.t_S]

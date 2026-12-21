@@ -14,12 +14,12 @@ open scoped Interval
 set_option autoImplicit false
 noncomputable section
 /-- The radii increase by two and then three decay lengths. -/
-def coreTier : Tier := ⟨7,1/100,8352/10^6,by norm_num,by norm_num,by norm_num⟩
-def midTier : Tier := ⟨70,1537/10^6,1981/10^6,by norm_num,by norm_num,by norm_num⟩
-def rimTier : Tier := ⟨720,272/10^6,720/10^6,by norm_num,by norm_num,by norm_num⟩
+def coreTier : Tier := ⟨7,1/100,9390/10^6,by norm_num,by norm_num,by norm_num⟩
+def midTier : Tier := ⟨70,1504/10^6,2132/10^6,by norm_num,by norm_num,by norm_num⟩
+def rimTier : Tier := ⟨980,233/10^6,817/10^6,by norm_num,by norm_num,by norm_num⟩
 
-theorem mid_delta : midTier.δ = 1537/10^6 := by norm_num [midTier]
-theorem rim_delta : rimTier.δ = 272/10^6 := by norm_num [rimTier]
+theorem mid_delta : midTier.δ = 1504/10^6 := by norm_num [midTier]
+theorem rim_delta : rimTier.δ = 233/10^6 := by norm_num [rimTier]
 
 def mid (r : ℕ) (a : ℝ) := r+⌈1170*a⌉₊
 def rim (r : ℕ) (a : ℝ) := r+⌈2925*a⌉₊

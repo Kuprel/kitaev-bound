@@ -43,10 +43,10 @@ theorem right_bond (hN : 2 < N) (hx : Off 0 (w+1) x) (ha : a ≤ -((w:ℤ)-1)-2)
     simpa only [sub_add_cancel] using w.add_right z
   exact (bond_here b).right (bond_even _) ((inside_one hx).mono ha hb) le_rfl he
 
-theorem right_step (hN : 2 < N) (hs : s ∈ Icc 0 (1/640)) (hx : Off 0 (w+1) x)
+theorem right_step (hN : 2 < N) (hs : s ∈ Icc 0 (1/620)) (hx : Off 0 (w+1) x)
     (ha : a ≤ -((w:ℤ)-1)-2) (hb : ((w:ℤ)-1)+5 ≤ b) (he : b+2 ≤ a+N) (t : ℝ) :
     fluxAt x (restricted N s a b) (rightMid N s a b) t ≤
-      321/640*distAt x (rightMid N s a (b-1)) (restricted N s a b) t +
+      311/620*distAt x (rightMid N s a (b-1)) (restricted N s a b) t +
       1/2*distAt x (restricted N s a (b-2)) (restricted N s a b) t := by
   rw [fluxAt,right_eq (by omega),br_add']
   apply (norm_add_le ..).trans
@@ -70,7 +70,7 @@ theorem right_extra (hN : 2 < N) (hx : Off 0 (w+1) x)
     br_eq ((site_here _).right (site_even _) y le_rfl (by omega)),zero_add,zero_add,add_zero]
 
 set_option maxHeartbeats 680000 in
-theorem right_travel (hn : 4 < N) (hs : s ∈ Icc 0 (1/640)) (hx : Off 0 (w+1) x)
+theorem right_travel (hn : 4 < N) (hs : s ∈ Icc 0 (1/620)) (hx : Off 0 (w+1) x)
     (nx : ‖x‖ ≤ D) (lo : a ≤ -((w:ℤ)-1)-2) (hi : b+2 ≤ a+N) (hb : b=((w:ℤ)-1)+m+5) (t : ℝ) :
     ‖br (restricted N s a (b+2)-restricted N s a b) (evolve (restricted N s a b) t x)‖ ≤
       573/250 * (19/250*(D/(9/5)^m)*Real.exp (573/250*|t|)) := by

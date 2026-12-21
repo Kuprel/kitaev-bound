@@ -18,10 +18,10 @@ variable {N : ℕ} [NeZero N]
 
 variable {p : Ends N} {B : TaperBlock} {s r k : ℝ}
 
-theorem patch_off (hp : p.Valid) (hn : 9 ≤ N) (w : Allowed s r k) (B : TaperBlock) :
-    Off 0 (B.half+6) (patch p B s r k) := by
+theorem patch_off (hp : p.Valid) (hn : 12 ≤ N) (w : Allowed s r k) (B : TaperBlock) :
+    Off 0 (B.half+8) (patch p B s r k) := by
   intro i g hg hi
-  have a := (source_off w.param B).mono (show B.half+2 ≤ B.half+6 by omega) i g hg hi
+  have a := (source_off w.param B).mono (show B.half+2 ≤ B.half+8 by omega) i g hg hi
   have b := once_off hn w.param B i g hg hi
   have c := twice_off hn w.param B i g hg hi
   have d := (hp.inside w.short).localOp i g hg (by omega)
@@ -42,8 +42,8 @@ theorem guarded_pos (hp : p.Valid) (hn : size B < N) (w : Allowed s r k) :
   exact neg_le_iff_add_nonneg.mp a
 
 theorem guarded_bound (hp : p.Valid) (hn : size B < N) (w : Allowed s r k) :
-    ‖guarded p B s r k‖ ≤ 106/100 := by
-  have hn' : 9 ≤ N := by have := size_min B; omega
+    ‖guarded p B s r k‖ ≤ 72/100 := by
+  have hn' : 12 ≤ N := by have := size_min B; omega
   have m : (800:ℝ) ≤ size B := by exact_mod_cast size_min B
   have b : penalty B ≤ 1/1000 := by
     rw [penalty,div_le_iff₀ (by positivity)]
@@ -55,9 +55,9 @@ theorem guarded_bound (hp : p.Valid) (hn : size B < N) (w : Allowed s r k) :
 
 theorem square_guarded (hp : p.Valid) (hn : size B < N) (w : Allowed s r k) :
     ∃ z : Register N, IsSelfAdjoint z ∧ z*z = guarded p B s r k ∧
-      Off 0 (B.half+6) z ∧ ‖z‖ ≤ 103/100 ∧ 0 ≤ z := by
+      Off 0 (B.half+8) z ∧ ‖z‖ ≤ 85/100 ∧ 0 ≤ z := by
   have a := guarded_pos hp hn w
-  have hn' : 9 ≤ N := by have := size_min B;omega
+  have hn' : 12 ≤ N := by have := size_min B;omega
   let y := guarded p B s r k
   have hs := IsSelfAdjoint.of_nonneg (CFC.sqrt_nonneg y)
   have e := CFC.sqrt_mul_sqrt_self y a
@@ -67,7 +67,7 @@ theorem square_guarded (hp : p.Valid) (hn : size B < N) (w : Allowed s r k) :
       (patch_off hp hn' w B i g hg hi).add_right ((Commute.one_right _).smul_right _)
     rw [CFC.sqrt_eq_cfc]
     exact (h.symm.cfc_nnreal _).symm
-  have ny : ‖y‖ ≤ 106/100 := guarded_bound hp hn w
+  have ny : ‖y‖ ≤ 72/100 := guarded_bound hp hn w
   have v : ‖star (CFC.sqrt y)*CFC.sqrt y‖ = ‖CFC.sqrt y‖*‖CFC.sqrt y‖ :=
     CStarRing.norm_star_mul_self
   rw [hs.star_eq,e] at v

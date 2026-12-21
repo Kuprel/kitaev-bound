@@ -36,17 +36,8 @@ namespace Formula
 theorem op_diff (x y : Formula) (a : ℕ) : (diff x y).op N a = x.op N a - y.op N a := by
   simp [diff,op,sub_eq_add_neg]
 
-theorem identified : generator.op N 0 = part N 0 := by
-  have a : -(B N 0*(Z N 1*B N 2)) = Z N 0*X N 0*X N 1 := by
-    rw [bb_eq,zero_add,neg_mul,show X N 1 = -(Z N 1*(B N 1*B N 2)) from (by
-      simpa only [show (1:ℤ)+1=2 from rfl] using (xb_eq (N:=N) 1).symm),
-      mul_neg,neg_neg,mul_assoc,← mul_assoc (B N 1),show B N 1*Z N 1=-(Z N 1*B N 1) by simpa using cross N 1,neg_mul,mul_neg,
-      mul_assoc (Z N 1),← mul_assoc (B N 1),Bsq,one_mul]
-  have r : B N 1*B N 2 = -(Z N 1*X N 1) := by rw [bb_eq,neg_neg];rfl
-  rw [generator,op_diff,part]
-  norm_num only [op,zero_add,Nat.cast_one,Nat.cast_ofNat]
-  rw [r,mul_neg,sub_eq_add_neg,a,mul_sub,sub_mul,mul_assoc (Z N 0) (Z N 1)]
-  abel
+theorem identified (hN : 4 ≤ N) : generator.op N 0 = part N 0 := by
+  rw [part,Shift.t0,if_pos hN]
 
 theorem xbond_eq : xbond.op N 0 = X N 1 := by
   norm_num [xbond,op];exact xb_eq 1
@@ -71,24 +62,24 @@ theorem op_total (f : ℕ → Formula) (n : ℕ) :
 theorem translate (x : Formula) (i : ℕ) : x.op N i = (shift N).t i (x.op N 0) := by
   rw [x.moved,add_zero]
 
-theorem op_bracket (x : Formula) (i : ℕ) :
-    (shift N).S ((bracket (move (2-i) x) (move (i-2) generator)).op N 0) =
-      (shift N).S (jump (x.op N 0) (0-2+i)) := by
-  have v : (↑(2-i:ℕ):ℤ)+(0-2+i) = ↑(i-2:ℕ) := by omega
-  rw [← (shift N).S_t ↑(2-i:ℕ) (jump _ _),jump,map_sub,map_mul,map_mul,
+theorem op_bracket (hN : 4 ≤ N) (x : Formula) (i : ℕ) :
+    (shift N).S ((bracket (move (3-i) x) (move (i-3) generator)).op N 0) =
+      (shift N).S (jump (x.op N 0) (0-3+i)) := by
+  have v : (↑(3-i:ℕ):ℤ)+(0-3+i) = ↑(i-3:ℕ) := by omega
+  rw [← (shift N).S_t ↑(3-i:ℕ) (jump _ _),jump,map_sub,map_mul,map_mul,
     part_shift,v,bracket,op_diff]
-  simp only [op,zero_add,← translate (N:=N) x (2-i)]
-  rw [translate generator (i-2),identified,part_shift,add_zero]
+  simp only [op,zero_add,← translate (N:=N) x (3-i)]
+  rw [translate generator (i-3),identified hN,part_shift,add_zero]
 
-theorem op_stencil (x : Formula) (n : ℕ) (hN : n+2 ≤ N)
+theorem op_stencil (x : Formula) (n : ℕ) (hn : 1 ≤ n) (hN : n+3 ≤ N)
     (hx : x.width ≤ n) (hp : x.homogeneous = true) (he : x.degree = 1) :
-    (shift N).S ((stencil n x).op N 0) = (8:ℝ) • D ((shift N).S (x.op N 0)) := by
+    (shift N).S ((stencil n x).op N 0) = (128:ℝ) • D ((shift N).S (x.op N 0)) := by
   have v : Within 0 (0+↑n) (x.op N 0) := by rw [zero_add];exact x.here (by omega) hp he
-  rw [← D_sum,local_terms v hN,Shift.S_real,smul_smul,show (8:ℝ)*(1/8)=1 by norm_num,
+  rw [← D_sum,local_terms v hN,Shift.S_real,smul_smul,show (128:ℝ)*(1/128)=1 by norm_num,
     one_smul,stencil,op_total]
   change (shift N).sumL _ = (shift N).sumL _
   rw [map_sum,map_sum]
-  exact sum_congr rfl fun i _ => op_bracket _ i
+  exact sum_congr rfl fun i _ => op_bracket (by omega) _ i
 
 end Formula
 end Rotor

@@ -13,10 +13,10 @@ theorem covered : DensityBound 0 0.46004 :=
   toCertificateEndpoint.join Batched46004.bound
 
 theorem first_zero_pauli :
-    ∃ p : ℝ, p > 0.46004 ∧ p < 0.499247 ∧
+    ∃ p : ℝ, p > 0.46004 ∧ p < 0.4992 ∧
       IsLeast {α : ℝ | α ∈ Icc 0 (1/2 : ℝ) ∧ KitaevPauli.restored α} p ∧
-      ∀ α ∈ Icc (10000000/20030167 : ℝ) (1/2), KitaevPauli.restored α :=
-  covered.staged
+      ∀ α ∈ Icc (2500000/5008013 : ℝ) (1/2), KitaevPauli.restored α :=
+  covered.staged_4992
 
 theorem uniform {α : ℝ} (h : α ∈ Icc 0 (0.46004 : ℝ)) : 1 / 10^55 < densityE α :=
   covered h

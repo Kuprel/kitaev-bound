@@ -1,12 +1,12 @@
 import Kitaev.Stages.Formula
+import Kitaev.Stages.Direct
 
 /-!
 # Exact matrix and positivity tests for a local polynomial
 
 Testing against one integer column is enough when each matrix entry
 has a certified bound. Uniqueness of the signed digits recovers every
-coefficient. The Gram test is the one used for the pinned intervals,
-with a dummy coordinate added at the beginning.
+coefficient. The Gram test treats all rows on the same footing.
 
 -/
 
@@ -58,16 +58,6 @@ theorem pack_eq (v : ℕ → ℤ) (d : ℕ) :
     pack v d = ∑ j ∈ range d, v j*place j := by
   induction d <;> simp_all [pack,sum_range_succ]
 
-def pad (M : Pin.Table) (i j : ℕ) :=
-  if i=0 ∨ j=0 then 0 else M (i-1) (j-1)
-
-omit [NeZero N] in
-theorem positive_form {M : Pin.Table} {G : Rows} {d : ℕ} (hu : d+1 ≤ 2048)
-    (h : Pin.check (d+1) (pad M) G = true) (x : ℕ → Register N) :
-    0 ≤ Pin.form d M x := by
-  have y := Pin.checked (by omega) hu h (fun i => x (i-1))
-  simpa [Pin.form,pad,sum_range_succ'] using y
-
 def agrees (x : Formula) (n : ℕ) (M : Pin.Table) (i : ℕ) : Bool :=
   every (fun j => decide (|(M i j)| ≤ 2^61)) (2^n) &&
   (x.run n 0 place i == pack (M i) (2^n))
@@ -88,10 +78,10 @@ theorem read {x : Formula} {n i : ℕ} {M : Pin.Table}
 
 theorem positive {x : Formula} {n : ℕ} {M : Pin.Table} {G : Rows}
     (hN : n ≤ N) (hw : x.width ≤ n) (hm : x.mass ≤ 2^61)
-    (d : 2^n+1 ≤ 2048)
+    (d : 2^n ≤ 2048)
     (ok : every (x.agrees n M) (2^n) = true)
-    (gram : Pin.check (2^n+1) (pad M) G = true) : 0 ≤ x.op N 0 := by
-  apply (positive_form d gram (vec N n)).trans_eq
+    (gram : Pin.Direct.check (2^n) M G = true) : 0 ≤ x.op N 0 := by
+  apply (Pin.Direct.checked (by positivity) d gram (vec N n)).trans_eq
   calc
     _ = ∑ i ∈ range (2^n), (star (vec N n i)*vec N n i) * x.op N 0 := by
       apply sum_congr rfl

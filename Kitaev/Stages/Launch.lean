@@ -33,12 +33,12 @@ theorem inside_one {w : ℕ} (hx : Off 0 (w+1) x) : Within (-((w:ℤ)-1)-2) (((w
 theorem double_flux (hN : 4 < N) (h : j = i+1 ∨ i = j+1)
     (hk : K-H = B + triple N i)
     (hl : br (L-K) (evolve H t x) = br (triple N j) (evolve H t x))
-    (hb : ‖br B (evolve H t x)‖ ≤ 321/640*distAt x Z H t)
+    (hb : ‖br B (evolve H t x)‖ ≤ 311/620*distAt x Z H t)
     (c : Commute (triple N i) (evolve U t x))
     (c' : Commute (triple N j) (evolve U t x))
     (e : Commute (triple N j) (evolve V t x)) :
     fluxAt x H L t ≤
-      321/640*distAt x Z H t + 42352/100000*distAt x U H t +
+      311/620*distAt x Z H t + 42352/100000*distAt x U H t +
       113/1000*distAt x U V t + 347/1000*distAt x V H t := by
   rw [fluxAt,show L-H = K-H + (L-K) by abel,br_add',hl,hk,br_add',add_assoc]
   apply (norm_add_le ..).trans
@@ -48,13 +48,13 @@ theorem double_flux (hN : 4 < N) (h : j = i+1 ∨ i = j+1)
 
 theorem launch (hs : IsSelfAdjoint H) (hk : K-H = B + triple N i)
     (hl : br (L-K) (evolve H t x) = br (triple N j) (evolve H t x))
-    (hb : ‖br B (evolve H t x)‖ ≤ 321/640*‖evolve H t x‖) :
-    fluxAt x H K t ≤ 641/640*‖x‖ ∧ fluxAt x H L t ≤ 961/640*‖x‖ := by
+    (hb : ‖br B (evolve H t x)‖ ≤ 311/620*‖evolve H t x‖) :
+    fluxAt x H K t ≤ 621/620*‖x‖ ∧ fluxAt x H L t ≤ 931/620*‖x‖ := by
   have v (i : ℤ) : ‖br (triple N i) (evolve H t x)‖ ≤ 1/2*‖x‖ := by
     simpa only [zero_sub,norm_neg,evolve_norm hs] using
       triple_close (y:=evolve H t x) (Commute.zero_right (triple N i))
   rw [evolve_norm hs] at hb
-  have u : fluxAt x H K t ≤ 641/640*‖x‖ := by
+  have u : fluxAt x H K t ≤ 621/620*‖x‖ := by
     rw [fluxAt,hk,br_add']
     apply (norm_add_le ..).trans
     linarith [v i]
@@ -66,14 +66,14 @@ theorem launch (hs : IsSelfAdjoint H) (hk : K-H = B + triple N i)
 
 theorem launch_next (hs : IsSelfAdjoint H) (hk : K-H = B + triple N i)
     (hl : br (L-K) (evolve H t x) = br (triple N j) (evolve H t x))
-    (hb : ‖br B (evolve H t x)‖ ≤ 321/640*distAt x Z H t)
+    (hb : ‖br B (evolve H t x)‖ ≤ 311/620*distAt x Z H t)
     (e : Commute (triple N j) (evolve U t x)) :
-    fluxAt x H K t ≤ 1/2*‖x‖ + 321/640*distAt x Z H t ∧
-    fluxAt x H L t ≤ 1/2*‖x‖ + 321/640*distAt x Z H t + 1/2*distAt x U H t := by
+    fluxAt x H K t ≤ 1/2*‖x‖ + 311/620*distAt x Z H t ∧
+    fluxAt x H L t ≤ 1/2*‖x‖ + 311/620*distAt x Z H t + 1/2*distAt x U H t := by
   have v : ‖br (triple N i) (evolve H t x)‖ ≤ 1/2*‖x‖ := by
     simpa only [zero_sub,norm_neg,evolve_norm hs] using
       triple_close (y:=evolve H t x) (Commute.zero_right (triple N i))
-  have u : fluxAt x H K t ≤ 1/2*‖x‖ + 321/640*distAt x Z H t := by
+  have u : fluxAt x H K t ≤ 1/2*‖x‖ + 311/620*distAt x Z H t := by
     rw [fluxAt,hk,br_add']
     apply (norm_add_le ..).trans
     linarith only [hb,v]

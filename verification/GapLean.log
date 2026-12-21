@@ -1,15 +1,44 @@
 $ lake build
-✔ [8937/8943] Built Kitaev.Stages.Check (19s)
-✔ [8938/8943] Built Kitaev.Stages.Schedule (8.3s)
-✔ [8939/8943] Built Kitaev.Stages.ProofData (41s)
-✔ [8940/8943] Built Kitaev.Stages.Milestones (6.6s)
-✔ [8941/8943] Built Kitaev.Stages.Result (7.1s)
-✔ [8942/8943] Built Kitaev (5.9s)
-Build completed successfully (8943 jobs).
+✔ [8945/8993] Built Kitaev.Stages.StripShifted2 (417s)
+✔ [8969/8993] Built Kitaev.Stages.StripShifted0 (420s)
+✔ [8970/8993] Built Kitaev.Stages.StripBase2 (424s)
+✔ [8971/8993] Built Kitaev.Stages.StripBase0 (425s)
+✔ [8972/8993] Built Kitaev.Stages.StripShifted3 (427s)
+✔ [8973/8993] Built Kitaev.Stages.StripBase3 (431s)
+✔ [8974/8993] Built Kitaev.Stages.StripShifted1 (431s)
+✔ [8975/8993] Built Kitaev.Stages.StripBase1 (433s)
+✔ [8976/8993] Built Kitaev.Stages.RowsShifted (7.0s)
+✔ [8977/8993] Built Kitaev.Stages.RowsBase (7.6s)
+✔ [8978/8993] Built Kitaev.Stages.RotorShifted (6.9s)
+✔ [8979/8993] Built Kitaev.Stages.RotorBase (6.2s)
+✔ [8980/8993] Built Kitaev.Stages.ProvedEnds (5.6s)
+✔ [8981/8993] Built Kitaev.Stages.Increment (9.1s)
+✔ [8982/8993] Built Kitaev.Stages.Positive (8.8s)
+✔ [8983/8993] Built Kitaev.Stages.Parameters (9.7s)
+✔ [8984/8993] Built Kitaev.Stages.Relative (8.7s)
+✔ [8985/8993] Built Kitaev.Stages.Sectors (10s)
+✔ [8986/8993] Built Kitaev.Stages.Preserve (11s)
+✔ [8987/8993] Built Kitaev.Stages.Continue (11s)
+✔ [8988/8993] Built Kitaev.Stages.Physical (15s)
+✔ [8989/8993] Built Kitaev.Stages.Check (17s)
+✔ [8990/8993] Built Kitaev.Stages.Milestones (6.7s)
+✔ [8991/8993] Built Kitaev.Stages.Result (7.0s)
+✔ [8992/8993] Built Kitaev (7.7s)
+Build completed successfully (8993 jobs).
 
-real	1m35.871s
-user	1m29.863s
-sys	0m21.647s
+real	9m32.242s
+user	54m35.398s
+sys	4m59.619s
+$ lake build Kitaev.Stages.RowBound
+✔ [8739/8739] Built Kitaev.Stages.RowBound (9.7s)
+Build completed successfully (8739 jobs).
+
+real	0m18.498s
+user	0m14.948s
+sys	0m9.457s
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Recompiled RowBound.olean matches the checked build byte for byte.
+Verified identical compiled objects for all 287 project modules.
 $ lake env lean -j1 checks/Audit.lean
 'Theory.KitaevCheck.gram_lower_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevSpin.of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -186,7 +215,7 @@ Theory.KitaevStrict.JW.Stages.HardCore.profile_bound.{u_1} {A : Type u_1} [CStar
 Theory.KitaevStrict.JW.Stages.group_norm {N : ℕ} [NeZero N] (hN : 18 < N) : ‖JW.Stages.group N‖ ≤ 203 / 800
 'Theory.KitaevStrict.JW.Stages.Half.inner_light' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Half.inner_light {N : ℕ} [NeZero N] {s D : ℝ} {x : ManyBitPauli.Register N} {m w : ℕ}
-  (hn : 4 < N) (hs : s ∈ Icc 0 (1 / 640)) (hx : JW.Off 0 (w + 1) x) (nx : ‖x‖ ≤ D) (hm : 5 ≤ m) (t : ℝ) :
+  (hn : 4 < N) (hs : s ∈ Icc 0 (1 / 620)) (hx : JW.Off 0 (w + 1) x) (nx : ‖x‖ ≤ D) (hm : 5 ≤ m) (t : ℝ) :
   JW.tail (w + m) (evolve (JW.H N s) t x) * (9 / 5) ^ (m + 1) ≤ 21 / 8 * D * Real.exp (573 / 250 * |t|)
 'Theory.KitaevStrict.JW.Stages.Fine.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Fine.localize.{u_1} {N : ℕ} [NeZero N] {x : ManyBitPauli.Register N} {n : ℕ}
@@ -206,14 +235,15 @@ Theory.KitaevStrict.JW.Stages.Window.short_offset {a l q : ℝ} (w : JW.Stages.W
     588 * a * JW.Stages.Burst.rise (a / l) (|u| / 400)
 'Theory.KitaevStrict.JW.Stages.Window.long_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Window.long_price {a q l : ℝ} (w : JW.Stages.Window a q l) :
-  a * ((42715 + 46545 * (a / l)) * a - (5797 + 5350 * (a / l)) * JW.Stages.Rebate.shiftCost a) ≤
-    JW.Stages.transportLong a l - (600 * a + 630 * a ^ 2 / l)
+  9 / 10 * (a * ((42715 + 46545 * (a / l)) * a - (5797 + 5350 * (a / l)) * JW.Stages.Rebate.shiftCost a)) ≤
+    JW.Stages.transportLong a l - (640 * a + 630 * a ^ 2 / l)
 'Theory.KitaevStrict.JW.Stages.Window.short_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Window.short_price {a q l : ℝ} (w : JW.Stages.Window a q l) :
-  a *
-      ((41774 + 38239 * (a / l) + 50610 * (a / l) ^ 3 + 24341 * (a / l) ^ 15) * a -
-        (5797 + 4338 * (a / l) + 4080 * (a / l) ^ 3) * JW.Stages.Rebate.shiftCost a) ≤
-    JW.Stages.transportShort a l - (585 * a + 1470 * a ^ 2 / l)
+  9 / 10 *
+      (a *
+        ((41774 + 38239 * (a / l) + 50610 * (a / l) ^ 3 + 24341 * (a / l) ^ 15) * a -
+          (5797 + 4338 * (a / l) + 4080 * (a / l) ^ 3) * JW.Stages.Rebate.shiftCost a)) ≤
+    JW.Stages.transportShort a l - (625 * a + 1470 * a ^ 2 / l)
 'Theory.KitaevStrict.JW.Stages.Half.start_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Half.start_bound.{u_1} {A : Type u_1} [CStarAlgebra A] {D : ℝ} {H K : A}
   (h : IsSelfAdjoint H) (k : IsSelfAdjoint K) (x : A) (hd : 0 ≤ D) (c : ∀ (u : ℝ), ‖br (K - H) (evolve H u x)‖ ≤ D)
@@ -234,14 +264,14 @@ Theory.KitaevStrict.JW.Stages.sharp_window.{u_1} {E : Type u_1} [NormedAddCommGr
   {x : E} (ht0 : 0 < |t|) (h : ‖x‖ ≤ b * t ^ 2) : ‖Band.f t • x‖ * |t| ^ (17 + 1) ≤ 25 * b
 'Theory.KitaevStrict.JW.Stages.Rotor.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Rotor.count_bound {N : ℕ} [NeZero N] (k : ℕ) {n : ℕ} {a : ℤ} {x : ManyBitPauli.Register N}
-  (hn : 1 ≤ n) (hx : JW.Within a (a + ↑n) x) (hN : n + 2 * k ≤ N) :
+  (hn : 1 ≤ n) (hx : JW.Within a (a + ↑n) x) (hN : n + 3 * k ≤ N) :
   ‖(JW.Stages.Rotor.rounds N k) x‖ ≤ ↑(JW.Stages.Rotor.walks k n) * (177 / 500) ^ k * ‖x‖
 'Theory.KitaevStrict.JW.Stages.Rotor.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Rotor.counts :
-  JW.Stages.Rotor.walks 3 1 = 93 ∧ JW.Stages.Rotor.walks 3 2 = 146 ∧ JW.Stages.Rotor.walks 3 3 = 225
+  JW.Stages.Rotor.walks 3 1 = 244 ∧ JW.Stages.Rotor.walks 3 2 = 335 ∧ JW.Stages.Rotor.walks 3 3 = 460
 'Theory.KitaevStrict.JW.Stages.Rotor.third_density' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.JW.Stages.Rotor.third_density {N : ℕ} [NeZero N] {v : ℝ} {L : ℕ} (hN : 9 ≤ N) (hL : 800 ≤ L)
-  (hv : v ∈ Icc 0 (1 / 96)) : ‖(JW.Stages.Rotor.rounds N 3) (JW.Stages.Midpoint.density N v L)‖ ≤ 21 / 4
+Theory.KitaevStrict.JW.Stages.Rotor.third_density {N : ℕ} [NeZero N] {v : ℝ} {L : ℕ} (hN : 12 ≤ N) (hL : 800 ≤ L)
+  (hv : v ∈ Icc 0 (1 / 96)) : ‖(JW.Stages.Rotor.rounds N 3) (JW.Stages.Midpoint.density N v L)‖ ≤ 12
 'Theory.KitaevStrict.JW.Stages.centered_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.centered_norm.{u_1} {A : Type u_1} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {c : ℝ} {z : A} (hz : 0 ≤ z) (nz : ‖z‖ ≤ c) : ‖JW.Stages.centered z c‖ ≤ c
@@ -250,13 +280,54 @@ Theory.KitaevStrict.JW.Stages.centered_motion {N n : ℕ} [NeZero N] {x y u : Ma
   (p : u ∈ unitary (ManyBitPauli.Register N)) (h : IsSelfAdjoint y) (v c : ℝ) :
   JW.tail n (adj u (evolve y v (JW.Stages.centered x c))) = 2 * JW.tail n (adj u (evolve y v x))
 'Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveBase' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveBase {N : ℕ} [NeZero N] (hu : 7 ≤ N) :
+Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveBase {N : ℕ} [NeZero N] (hu : 9 ≤ N) :
   0 ≤ JW.Stages.Rotor.Formula.op N JW.Stages.Rotor.Formula.testBase 0
 'Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveShifted' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveShifted {N : ℕ} [NeZero N] (hu : 7 ≤ N) :
+'Theory.KitaevStrict.JW.Stages.Rotor.Formula.normBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Stages.Rotor.Formula.normShifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveLoFeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveHiFeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Stages.Rotor.Formula.angle_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Stages.Rotor.Formula.square_angle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Stages.carrier_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Stages.Rotor.piece_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Stages.Rotor.gauged_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveShifted {N : ℕ} [NeZero N] (hu : 9 ≤ N) :
   0 ≤ JW.Stages.Rotor.Formula.op N JW.Stages.Rotor.Formula.testShifted 0
+Theory.KitaevStrict.JW.Stages.Rotor.Formula.normBase {N : ℕ} [NeZero N] (hu : 9 ≤ N) :
+  ‖JW.Stages.Rotor.Formula.op N JW.Stages.Rotor.Formula.testBase 0‖ ≤ 23592960000
+Theory.KitaevStrict.JW.Stages.Rotor.Formula.normShifted {N : ℕ} [NeZero N] (hu : 9 ≤ N) :
+  ‖JW.Stages.Rotor.Formula.op N JW.Stages.Rotor.Formula.testShifted 0‖ ≤ 23592960000
+Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveLoFeed {N : ℕ} [NeZero N] (hu : 9 ≤ N) :
+  0 ≤ JW.Stages.Rotor.Formula.op N JW.Stages.Rotor.Formula.testLoFeed 0
+Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveHiFeed {N : ℕ} [NeZero N] (hu : 9 ≤ N) :
+  0 ≤ JW.Stages.Rotor.Formula.op N JW.Stages.Rotor.Formula.testHiFeed 0
+Theory.KitaevStrict.JW.Stages.Rotor.Formula.angle_positive {N : ℕ} [NeZero N] (hN : 6 ≤ N) :
+  0 ≤ JW.Stages.Rotor.Formula.op N JW.Stages.Rotor.Formula.squareAngle 0
+Theory.KitaevStrict.JW.Stages.Rotor.Formula.square_angle_eq {N : ℕ} [NeZero N] (hN : 9 ≤ N) :
+  JW.Stages.Rotor.Formula.op N JW.Stages.Rotor.Formula.squareExpr 0 =
+    JW.Stages.Rotor.Formula.op N JW.Stages.Rotor.Formula.squareAngle 0
+Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_sum {N : ℕ} [NeZero N] (hn : 9 ≤ N) {s : ℝ} (hs : s ∈ Icc 0 (1 / 620)) :
+  (JW.shift N).S (JW.Stages.Rotor.Feed.packet N s) =
+    (10 / 9) •
+      ((1 + 5 / 3 * s) • (JW.totalV N + JW.Stages.Rotor.Feed.D (JW.H N s)) +
+        ((-5 / 3) • JW.H N s + ((-9311813 / 122880000 + 5 / 3 * s ^ 2 / 2) * ↑N) • 1))
+Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_norm {N : ℕ} [NeZero N] (s : ℝ) :
+  ‖JW.Stages.Rotor.Feed.packet N s‖ ≤ 203 / 800
+Theory.KitaevStrict.JW.Stages.carrier_eq {N : ℕ} [NeZero N] {s : ℝ} (hn : 9 ≤ N) (hs : s ∈ Icc 0 (1 / 620)) (a : ℝ) :
+  (9 / 10) • JW.Stages.carrier N a s =
+    JW.Stages.G N a s + (low (JW.Stages.scaled N a s) (JW.Stages.Rotor.Feed.angle N) - JW.Stages.Rotor.Feed.angle N)
+Theory.KitaevStrict.JW.Stages.Rotor.piece_sum {N : ℕ} [NeZero N] (hn : 9 ≤ N) :
+  (JW.shift N).S (JW.Stages.Rotor.piece N) = JW.Stages.Rotor.angle N - JW.Stages.Rotor.Feed.angle N
+Theory.KitaevStrict.JW.Stages.Rotor.gauged_sub {N : ℕ} [NeZero N] (hn : 9 ≤ N) (a q : ℝ) {s : ℝ}
+  (hs : s ∈ Icc 0 (1 / 620)) :
+  JW.Stages.Rotor.gauged N a s - JW.Stages.Rotor.cut N a q s =
+    (9 / 10) • (JW.Stages.carrier N a s - JW.Stages.Q N a q s) +
+      (JW.shift N).S (JW.Stages.Rotor.slice N a s (JW.Stages.box q)ᶜ)
 'Theory.KitaevStrict.JW.Stages.Rotor.ends_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.JW.Stages.Rotor.ends_ok {N : ℕ} [NeZero N] (hn : 7 ≤ N) : (JW.Stages.Rotor.ends N).Valid
+Theory.KitaevStrict.JW.Stages.Rotor.ends_ok {N : ℕ} [NeZero N] (hn : 9 ≤ N) : (JW.Stages.Rotor.ends N).Valid
 'Theory.KitaevStrict.JW.Stages.Rotor.patch_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Rotor.patch_sum {N : ℕ} [NeZero N] {p : JW.Stages.Rotor.Ends N} (hp : p.Valid)
   (B : JW.Stages.TaperBlock) (s r k : ℝ) :
@@ -273,35 +344,35 @@ Theory.KitaevStrict.JW.Stages.Rotor.patch_even {N : ℕ} [NeZero N] {B : JW.Stag
 Theory.KitaevStrict.JW.Stages.Rotor.square_guarded {N : ℕ} [NeZero N] {p : JW.Stages.Rotor.Ends N}
   {B : JW.Stages.TaperBlock} {s r k : ℝ} (hp : p.Valid) (hn : JW.Stages.size B < N)
   (w : JW.Stages.Rotor.Allowed s r k) :
-  ∃ z, IsSelfAdjoint z ∧ z * z = JW.Stages.Rotor.guarded p B s r k ∧ JW.Off 0 (B.half + 6) z ∧ ‖z‖ ≤ 103 / 100 ∧ 0 ≤ z
+  ∃ z, IsSelfAdjoint z ∧ z * z = JW.Stages.Rotor.guarded p B s r k ∧ JW.Off 0 (B.half + 8) z ∧ ‖z‖ ≤ 85 / 100 ∧ 0 ≤ z
 'Theory.KitaevStrict.JW.Stages.Rotor.gauged_F' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Rotor.gauged_F {N : ℕ} [NeZero N] (hn : 2 < N) (a s : ℝ) :
   JW.totalV N + Complex.I • br (JW.H N s) (JW.Stages.Rotor.gauged N a s) =
     low (JW.Stages.scaled N a s) (JW.totalV N + JW.Stages.Rotor.D (JW.H N s))
 'Theory.KitaevStrict.JW.Stages.Rotor.long_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Rotor.long_error {N m : ℕ} [NeZero N] {q l a s A : ℝ} {x : ManyBitPauli.Register N}
-  (hn : 18 < N) (w : JW.Stages.Window a q l) (hs : s ∈ Icc 0 (1 / 640)) (hm : ↑m ≤ 1800000 * q ^ 2) (dx : ‖x‖ ≤ A)
+  (hn : 18 < N) (w : JW.Stages.Window a q l) (hs : s ∈ Icc 0 (1 / 620)) (hm : ↑m ≤ 1800000 * q ^ 2) (dx : ‖x‖ ≤ A)
   (hx : (JW.expWeight ⋯).Has x (A * (JW.expWeight ⋯).w m)) :
   ‖br (JW.Stages.Rotor.gauged N a s - JW.Stages.Rotor.cut N a q s) x‖ ≤ 23 / 10 ^ 9 * A * a / q ^ 16
 'Theory.KitaevStrict.JW.Stages.Rotor.rapid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Rotor.rapid_error {N m : ℕ} [NeZero N] {l a s A : ℝ} {x : ManyBitPauli.Register N}
-  (hn : 18 < N) (w : JW.Stages.Window a 1 l) (hs : s ∈ Icc 0 (1 / 640)) (hm : ↑m ≤ 1800000) (dx : ‖x‖ ≤ A)
+  (hn : 18 < N) (w : JW.Stages.Window a 1 l) (hs : s ∈ Icc 0 (1 / 620)) (hm : ↑m ≤ 1800000) (dx : ‖x‖ ≤ A)
   (hx : (JW.expWeight ⋯).Has x (A * (JW.expWeight ⋯).w m)) :
   ‖br (JW.Stages.Rotor.gauged N a s - JW.Stages.Rotor.cut N a (2 / 3) s) x‖ ≤ 25 / 10 ^ 6 * A * a
 'Theory.KitaevStrict.JW.Stages.Rotor.rapid_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Rotor.rapid_rate {N : ℕ} [NeZero N] {l a s : ℝ} (cert : JW.Stages.Burst.Bounds)
-  (hn : 18 < N) (w : JW.Stages.Window a 1 l) (hs : s ∈ Icc 0 (1 / 640)) :
+  (hn : 18 < N) (w : JW.Stages.Window a 1 l) (hs : s ∈ Icc 0 (1 / 620)) :
   (JW.expWeight ⋯).Rate (JW.Stages.Rotor.cut N a (2 / 3) s) (JW.Stages.transportShort a l)
 'Theory.KitaevStrict.JW.Stages.Rotor.long_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Rotor.long_rate {N : ℕ} [NeZero N] {q l a s : ℝ} (hn : 18 < N)
-  (w : JW.Stages.Window a q l) (hs : s ∈ Icc 0 (1 / 640)) :
+  (w : JW.Stages.Window a q l) (hs : s ∈ Icc 0 (1 / 620)) :
   (JW.expWeight ⋯).Rate (JW.Stages.Rotor.cut N a q s) (JW.Stages.transportLong a l)
 'Theory.KitaevStrict.JW.Stages.drift_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.drift_deriv {d : ℝ} (hd : 0 < d) (t : ℝ) :
   HasDerivAt (JW.Stages.drift d) (JW.Stages.curvature d * JW.Stages.factor d t ^ 2 / d) t
 'Theory.KitaevStrict.JW.Stages.change_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.change_sum {N : ℕ} [NeZero N] {u : ManyBitPauli.Register N} {d : ℝ}
-  {B : JW.Stages.TaperBlock} (h : JW.Stages.Frame u) (hn : 7 ≤ N) (hd : 0 < d) (a b t : ℝ) :
+  {B : JW.Stages.TaperBlock} (h : JW.Stages.Frame u) (hn : 9 ≤ N) (hd : 0 < d) (a b t : ℝ) :
   (JW.shift N).S (JW.Stages.changeAt B u a b d t) =
     JW.Stages.factor d t • JW.Stages.F (JW.Stages.along u a b t) (b + t) + (JW.Stages.drift d t * ↑N) • 1 -
       JW.Stages.F u b
@@ -313,7 +384,7 @@ Theory.KitaevStrict.JW.Stages.preserve {N : ℕ} [NeZero N] {u : ManyBitPauli.Re
 'Theory.KitaevStrict.JW.Stages.Cert.charge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Cert.charge_exact (B : JW.Stages.TaperBlock) {d : ℕ} (hd : 210 ≤ d) (t : ℕ) :
   JW.Stages.charge B (↑d) (↑t / 10 ^ 9) =
-    ↑(JW.Stages.Cert.chargeNumerator d t B.half) / (1200 * ↑d ^ 2 * 10 ^ 27 * (2 * ↑B.half) ^ 2)
+    ↑(JW.Stages.Cert.chargeNumerator d t B.half) / (12000 * ↑d ^ 2 * 10 ^ 27 * (2 * ↑B.half) ^ 2)
 'Theory.KitaevStrict.JW.Stages.Midpoint.test_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Midpoint.test_eq {N : ℕ} [NeZero N] {L : ℕ} (hN : 2 < N) (hL : L < N) (c : ℝ) :
   have u := JW.Taper.block (JW.Taper.w L) (fun i => JW.Stages.Midpoint.mixed N c ↑i) L;
@@ -351,21 +422,21 @@ Theory.KitaevStrict.JW.Stages.Faster.integral_area :
   ∫ (t : ℝ) in -6..6, JW.Stages.Pulse.weight t * JW.Stages.Faster.area |t| ≤ 643 / 1000
 'Theory.KitaevStrict.JW.Stages.Cert.radius_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Cert.radius_reserve (c d : ℕ)
-  (h : d * (63 * 105127 ^ c + 21 * 10 ^ 8 * 100000 ^ c) ≤ 20 * 10 ^ 6 * 105127 ^ c) :
-  ↑d * (63 / 10 ^ 9 + 21 / 10 * Real.exp (-(↑c / 20))) ≤ 20 / 1000
+  (h : d * (51 * 105127 ^ c + 171 * 10 ^ 7 * 100000 ^ c) ≤ 20 * 10 ^ 6 * 105127 ^ c) :
+  ↑d * (51 / 10 ^ 9 + 171 / 100 * Real.exp (-(↑c / 20))) ≤ 20 / 1000
 'Theory.KitaevStrict.JW.Stages.Half.block_light' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Half.block_light {N : ℕ} [NeZero N] {s D : ℝ} {x : ManyBitPauli.Register N} {m w : ℕ}
-  (hn : 4 < N) (hs : s ∈ Icc 0 (1 / 640)) (hx : JW.Off 0 (w + 2) x) (nx : ‖x‖ ≤ D) (hm : 6 ≤ m) (t : ℝ) :
+  (hn : 4 < N) (hs : s ∈ Icc 0 (1 / 620)) (hx : JW.Off 0 (w + 2) x) (nx : ‖x‖ ≤ D) (hm : 6 ≤ m) (t : ℝ) :
   JW.tail (w + m) (evolve (JW.H N s) t x) * (9 / 5) ^ (m + 1) ≤ 17 / 2 * D * Real.exp (573 / 250 * |t|)
 'Theory.KitaevStrict.JW.Stages.Focus.source_local' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Focus.source_local {L : JW.Stages.Tier} {N : ℕ} [NeZero N] {u : ManyBitPauli.Register N}
-  {a b d v J K U V : ℝ} {R : ℕ} {B : JW.Stages.TaperBlock} (p : JW.Stages.Focus L u a b J K U V d R (B.half + 4))
+  {a b d v J K U V : ℝ} {R : ℕ} {B : JW.Stages.TaperBlock} (p : JW.Stages.Focus L u a b J K U V d R (B.half + 6))
   (cert : JW.Stages.Burst.Bounds) (hn : 1073741824 ≤ N) (hv : JW.Stages.Rotor.Allowed b v (JW.Stages.curvature d)) :
   JW.Stages.Approx L (R - 65)
     (adj u
         (low (JW.Stages.scaled N a b) (JW.Stages.Rotor.patch (JW.Stages.Rotor.ends N) B b v (JW.Stages.curvature d))) +
       JW.Stages.penalty B • 1)
-    (L.χ * (171 / 400) / d ^ 2)
+    (L.χ * (1521 / 4000) / d ^ 2)
 'Theory.KitaevStrict.JW.Stages.refine_block' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.refine_block {N : ℕ} [NeZero N] {r : ℕ} {x y : ManyBitPauli.Register N} {D : ℝ}
   (L : JW.Stages.Tier) (hN : 1 < N) (hr : 65 ≤ r) (hn : 2 * r < N) (hd : 0 ≤ D) {B C : ℝ} (hb : 0 ≤ B)
@@ -375,15 +446,15 @@ Theory.KitaevStrict.JW.Stages.refine_block {N : ℕ} [NeZero N] {r : ℕ} {x y :
   y ≤ L.keep ^ 2 • x + (L.keep ^ 2 * B * D) • (JW.system hN).D (-↑r) (2 * r) + (C * D) • 1
 'Theory.KitaevStrict.JW.Stages.three_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.three_blocks {N : ℕ} [NeZero N] {r s t : ℕ} {y : ManyBitPauli.Register N} {D : ℝ}
-  (hN : 1 < N) (hr : 2800 ≤ r) (hs : r + 66 ≤ s) (ht : s + 66 ≤ t) (hn : 2 * t < N) (hd : 0 ≤ D) (hy : IsSelfAdjoint y)
+  (hN : 1 < N) (hr : 2500 ≤ r) (hs : r + 66 ≤ s) (ht : s + 66 ≤ t) (hn : 2 * t < N) (hd : 0 ≤ D) (hy : IsSelfAdjoint y)
   (by' : y ≤ D • 1) (ann : y * JW.P N = 0)
   (a : JW.Stages.Approx JW.Stages.coreTier (r - 65) (D • 1 - y) (JW.Stages.coreTier.χ * D))
   (b : JW.Stages.Approx JW.Stages.midTier (s - 65) (D • 1 - y) (JW.Stages.midTier.χ * D))
   (c : JW.Stages.Approx JW.Stages.rimTier (t - 65) (D • 1 - y) (JW.Stages.rimTier.χ * D)) :
   y ≤
-    (742148 / 10 ^ 6 * D) • (JW.system hN).D (-↑r) (2 * r) + (242443 / 10 ^ 6 * D) • (JW.system hN).D (-↑s) (2 * s) +
-        (31842 / 10 ^ 6 * D) • (JW.system hN).D (-↑t) (2 * t) +
-      (4215 / 10 ^ 6 * D) • 1
+    (742694 / 10 ^ 6 * D) • (JW.system hN).D (-↑r) (2 * r) + (244509 / 10 ^ 6 * D) • (JW.system hN).D (-↑s) (2 * s) +
+        (32165 / 10 ^ 6 * D) • (JW.system hN).D (-↑t) (2 * t) +
+      (3675 / 10 ^ 6 * D) • 1
 'Theory.KitaevStrict.JW.Stages.Vacuum.both' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Vacuum.both.{u_1} {A : Type u_1} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {N : ℕ} {T : Shift N A} {z : A} {c : ℝ} [NeZero N] (S : System T) {r : ℕ} (hr : 64 ≤ r) (hn : 2 * r < N)
@@ -392,15 +463,15 @@ Theory.KitaevStrict.JW.Stages.Vacuum.both.{u_1} {A : Type u_1} [CStarAlgebra A] 
 'Theory.KitaevStrict.JW.Stages.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.split_bound.{u_1} {A : Type u_1} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {N : ℕ} [NeZero N] {T : Shift N A} (S : System T) (large : 1073741824 ≤ N) (ann : T.S (S.h0 0) * S.groundP = 0)
-  {D a : ℝ} (hd : 0 ≤ D) (ha : 0 ≤ a) {r s t z : ℕ} (hr : 2800 ≤ r) (hs : r ≤ s) (ht : s ≤ t) (hz : t ≤ z)
+  {D a : ℝ} (hd : 0 ≤ D) (ha : 0 ≤ a) {r s t z : ℕ} (hr : 2500 ≤ r) (hs : r ≤ s) (ht : s ≤ t) (hz : t ≤ z)
   (hu : z ≤ 2700000) (eq : z = 3 * r + 4096) (ms : ↑s ≤ ↑r + 1170 * a + 1) (mt : ↑t ≤ ↑r + 2925 * a + 1) {y : A}
   (hy : IsSelfAdjoint y) (kill : y * S.groundP = 0)
   (ny :
     y ≤
-      (742148 / 10 ^ 6 * D) • S.D (-↑r) (2 * r) + (242443 / 10 ^ 6 * D) • S.D (-↑s) (2 * s) +
-          (31842 / 10 ^ 6 * D) • S.D (-↑t) (2 * t) +
-        (4215 / 10 ^ 6 * D) • 1)
-  (tr : S.Trunc y z (D * ↑z ^ 8 / 7700)) : T.S y ≤ ((33356 / 1000 * ↑r + 2820 + 12171 * a) * D) • T.S (S.h0 0)
+      (742694 / 10 ^ 6 * D) • S.D (-↑r) (2 * r) + (244509 / 10 ^ 6 * D) • S.D (-↑s) (2 * s) +
+          (32165 / 10 ^ 6 * D) • S.D (-↑t) (2 * t) +
+        (3675 / 10 ^ 6 * D) • 1)
+  (tr : S.Trunc y z (D * ↑z ^ 8 / 10200)) : T.S y ≤ ((33370 / 1000 * ↑r + 2714 + 12280 * a) * D) • T.S (S.h0 0)
 'Theory.KitaevStrict.JW.Stages.Cert.accepts_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Cert.accepts_step (x : JW.Stages.Cert.Mark) (w : JW.Stages.Cert.Row)
   (h : JW.Stages.Cert.accepts x w = true) : ∃ B, JW.Stages.Step x.eval w.out.eval (↑w.d) (↑w.t / 10 ^ 9) w.r B
@@ -417,35 +488,54 @@ Theory.KitaevStrict.JW.Stages.span_of_cover {X : JW.Stages.Node} {δ left : ℝ}
   (ep : left = 1 / (2 * (1 + X.s))) (hd : 0 < δ) (below : δ < (2 * left) ^ 2 * (X.k * (123874 / 1000000)))
   (cover : ∀ (N : ℕ) [inst : NeZero N], 1073741824 ≤ N → JW.Stages.Covers N X) : JW.Stages.Span left δ
 'Theory.KitaevStrict.JW.Stages.Cert.covers_stop499247' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.Stages.Cert.covers_stop4992' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.JW.Stages.Cert.covers_stop499247 {N : ℕ} [NeZero N] (hn : 1073741824 ≤ N) :
   JW.Stages.Covers N JW.Stages.Cert.stop499247.eval
+Theory.KitaevStrict.JW.Stages.Cert.covers_stop4992 {N : ℕ} [NeZero N] (hn : 1073741824 ≤ N) :
+  JW.Stages.Covers N JW.Stages.Cert.stop4992.eval
 'Theory.KitaevStrict.span_4998' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.span_4998 : JW.Stages.Span (2000000 / 4001601) 0.10014
+Theory.KitaevStrict.span_4998 : JW.Stages.Span (2000000 / 4001601) 0.10160
 'Theory.KitaevStrict.span_4997' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.span_4997 : JW.Stages.Span (1000000 / 2001201) 8682e-5
+Theory.KitaevStrict.span_4997 : JW.Stages.Span (1000000 / 2001201) 8922e-5
 'Theory.KitaevStrict.span_4996' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.span_4996 : JW.Stages.Span (2000000 / 4003203) 7246e-5
+Theory.KitaevStrict.span_4996 : JW.Stages.Span (2000000 / 4003203) 7598e-5
 'Theory.KitaevStrict.span_4995' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.span_4995 : JW.Stages.Span (400000 / 800801) 5689e-5
+Theory.KitaevStrict.span_4995 : JW.Stages.Span (400000 / 800801) 6174e-5
 'Theory.KitaevStrict.span_4994' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.span_4994 : JW.Stages.Span (1000000 / 2002403) 3969e-5
+Theory.KitaevStrict.span_4994 : JW.Stages.Span (1000000 / 2002403) 4627e-5
 'Theory.KitaevStrict.span_4993' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.span_4993 : JW.Stages.Span (10000000 / 20028041) 1955e-5
+Theory.KitaevStrict.span_4993 : JW.Stages.Span (10000000 / 20028041) 2887e-5
 'Theory.KitaevStrict.span_49925' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.span_49925 : JW.Stages.Span (10000000 / 20030047) 628e-5
+Theory.KitaevStrict.span_49925 : JW.Stages.Span (10000000 / 20030047) 1887e-5
 'Theory.KitaevStrict.span_499247' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.span_499247 : JW.Stages.Span (10000000 / 20030167) 501e-5
+'Theory.KitaevStrict.span_4992' depends on axioms: [propext, Classical.choice, Quot.sound]
+Theory.KitaevStrict.span_499247 : JW.Stages.Span (10000000 / 20030167) 1822e-5
+Theory.KitaevStrict.span_4992 : JW.Stages.Span (2500000 / 5008013) 656e-5
 'Theory.KitaevStrict.least_zero_le_staged' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.least_zero_le_staged {p : ℝ} (h : IsLeast {α | α ∈ Icc 0 (1 / 2) ∧ KitaevLimit.densityE α = 0} p) :
   p ≤ 10000000 / 20030167
 'Theory.KitaevStrict.least_zero_lt_499247' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.least_zero_lt_4992' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.staged_width_4992' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.least_zero_le_staged_4992' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.least_zero_lt_499247 {p : ℝ} (h : IsLeast {α | α ∈ Icc 0 (1 / 2) ∧ KitaevLimit.densityE α = 0} p) :
   p < 0.499247
+Theory.KitaevStrict.least_zero_lt_4992 {p : ℝ} (h : IsLeast {α | α ∈ Icc 0 (1 / 2) ∧ KitaevLimit.densityE α = 0} p) :
+  p < 0.4992
+Theory.KitaevStrict.staged_width_4992 :
+  have ε := 1 / 1250;
+  1 / 2 - ε = 0.4992 ∧
+    (∀ (p : ℝ), IsLeast {α | α ∈ Icc 0 (1 / 2) ∧ KitaevLimit.densityE α = 0} p → p < 1 / 2 - ε) ∧
+      ∀ α ∈ Icc (1 / 2 - ε) (1 / 2), KitaevLimit.densityE α = 0
+Theory.KitaevStrict.least_zero_le_staged_4992 {p : ℝ}
+  (h : IsLeast {α | α ∈ Icc 0 (1 / 2) ∧ KitaevLimit.densityE α = 0} p) : p ≤ 2500000 / 5008013
 'Theory.KitaevStrict.least_zero_lt_49925' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.least_zero_lt_49925 {p : ℝ} (h : IsLeast {α | α ∈ Icc 0 (1 / 2) ∧ KitaevLimit.densityE α = 0} p) :
   p < 0.49925
 'Theory.KitaevStrict.zero_from_499247' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.zero_from_4992' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.zero_from_499247 {α : ℝ} (ha : α ∈ Icc 0.499247 (1 / 2)) : KitaevLimit.densityE α = 0
+Theory.KitaevStrict.zero_from_4992 {α : ℝ} (ha : α ∈ Icc 0.4992 (1 / 2)) : KitaevLimit.densityE α = 0
 'Theory.KitaevStrict.zero_from_49925' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevStrict.zero_from_49925 {α : ℝ} (ha : α ∈ Icc 0.49925 (1 / 2)) : KitaevLimit.densityE α = 0
 'Theory.KitaevStrict.staged_width' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -466,6 +556,7 @@ Theory.KitaevPauli.restored_and_gapped_49925 {α : ℝ} (ha : α ∈ Icc 0.49925
                 ∀ (L : ℝ),
                   L ≠ E → Module.End.HasEigenvalue (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑L → E + 628e-5 < L
 'Theory.KitaevPauli.restored_and_gapped_499247' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.restored_and_gapped_4992' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevPauli.restored_and_gapped_499247 {α : ℝ} (ha : α ∈ Icc 0.499247 (1 / 2)) :
   KitaevPauli.restored α ∧
     ∀ (N : ℕ) [inst : NeZero N],
@@ -476,9 +567,22 @@ Theory.KitaevPauli.restored_and_gapped_499247 {α : ℝ} (ha : α ∈ Icc 0.4992
               Module.finrank ℂ ↥(Module.End.eigenspace (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑E) = 2 ∧
                 ∀ (L : ℝ),
                   L ≠ E → Module.End.HasEigenvalue (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑L → E + 501e-5 < L
+Theory.KitaevPauli.restored_and_gapped_4992 {α : ℝ} (ha : α ∈ Icc 0.4992 (1 / 2)) :
+  KitaevPauli.restored α ∧
+    ∀ (N : ℕ) [inst : NeZero N],
+      2 ^ 30 ≤ N →
+        ∀ (E : ℝ),
+          KitaevPauli.sumGround N α E →
+            (0 ≤ E ∧ ↑N ^ 2 * E ≤ (1 / 2) ^ 49) ∧
+              Module.finrank ℂ ↥(Module.End.eigenspace (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑E) = 2 ∧
+                ∀ (L : ℝ),
+                  L ≠ E → Module.End.HasEigenvalue (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑L → E + 656e-5 < L
 'Theory.KitaevPauli.all_sizes_gap_499247' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.all_sizes_gap_4992' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevPauli.all_sizes_gap_499247 :
   ∃ δ, 0 < δ ∧ ∀ α ∈ Icc (10000000 / 20030167) (1 / 2), ∀ (N : ℕ) [inst : NeZero N], 2 < N → KitaevPauli.Separated N α δ
+Theory.KitaevPauli.all_sizes_gap_4992 :
+  ∃ δ, 0 < δ ∧ ∀ α ∈ Icc (2500000 / 5008013) (1 / 2), ∀ (N : ℕ) [inst : NeZero N], 2 < N → KitaevPauli.Separated N α δ
 'Theory.KitaevSpin.DensityBound.staged' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevSpin.DensityBound.staged {c : ℝ} (hc : KitaevSpin.DensityBound 0 c) :
   ∃ p,
@@ -493,13 +597,22 @@ Theory.KitaevSpin.first_zero_staged :
       p < 0.499247 ∧
         IsLeast {α | α ∈ Icc 0 (1 / 2) ∧ KitaevPauli.restored α} p ∧
           ∀ α ∈ Icc (10000000 / 20030167) (1 / 2), KitaevPauli.restored α
-Audited 7645 declarations in 237 Kitaev modules
+'Theory.KitaevStrict.JW.Stages.Midpoint.density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.DensityBound.staged_4992' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.first_zero_staged_4992' depends on axioms: [propext, Classical.choice, Quot.sound]
+Theory.KitaevSpin.first_zero_staged_4992 :
+  ∃ p,
+    0.4584 < p ∧
+      p < 0.4992 ∧
+        IsLeast {α | α ∈ Icc 0 (1 / 2) ∧ KitaevPauli.restored α} p ∧
+          ∀ α ∈ Icc (2500000 / 5008013) (1 / 2), KitaevPauli.restored α
+Audited 11369 declarations in 287 Kitaev modules
 
-real	0m8.798s
-user	0m5.456s
-sys	0m3.715s
+real	0m11.845s
+user	0m7.639s
+sys	0m4.666s
 $ lake env lean -j1 checks/Negative.lean
 
-real	0m31.368s
-user	0m26.863s
-sys	0m4.372s
+real	0m40.936s
+user	0m35.046s
+sys	0m5.797s

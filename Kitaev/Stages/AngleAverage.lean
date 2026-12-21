@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [CompleteSpace E]
 
 theorem brief_average (cert : Burst.Bounds) (w : Window a 1 l)
-    (p : Probe L A (crossCost (Burst.narrow l))) (hn : 7 < N) (hs : s ∈ Icc 0 (1/640)) :
+    (p : Probe L A (crossCost (Burst.narrow l))) (hn : 7 < N) (hs : s ∈ Icc 0 (1/620)) :
     ‖L (slice N a s (box (2/3)))‖ ≤ (585*a+1470*a^2/l)*A := by
   have b (t : ℝ) (_ht : t ∈ Ioc (-6:ℝ) 6) :
       ‖f t • L (evolve (scaled N a s) (timeScale*t) (piece N))‖ ≤
@@ -45,7 +45,7 @@ theorem brief_average (cert : Burst.Bounds) (w : Window a 1 l)
   linarith [show 0 ≤ A*l by positivity,show 0 ≤ a*A by positivity]
 
 theorem primary_average (w : Window a q l)
-    (p : Probe L A (crossCost (width l q))) (hn : 7 < N) (hs : s ∈ Icc 0 (1/640)) :
+    (p : Probe L A (crossCost (width l q))) (hn : 7 < N) (hs : s ∈ Icc 0 (1/620)) :
     ‖L (slice N a s (box q))‖ ≤ (600*a+630*a^2/l)*A := by
   let Z := (box q).indicator fun t => f t • L (evolve (scaled N a s) (timeScale*t) (piece N))
   have hz : Integrable Z volume := (slice_int _ (show 2 < N by omega) a s).indicator measurableSet_Ioc

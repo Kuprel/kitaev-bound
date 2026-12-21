@@ -1,6 +1,6 @@
 import Kitaev.Stages.Sandwich
 import Kitaev.Upper.LocalFlow
-import Kitaev.Stages.Source
+import Kitaev.Stages.ThreeTerms
 
 /-!
 # Squares of local approximants
@@ -55,12 +55,10 @@ theorem Approx.square (L : Tier) (h : IsSelfAdjoint x) (e : tail r x ≤ d) :
   refine ⟨y*y,?_,square_nonneg k,square_order L h k (by rw [norm_sub_rev];exact t),square_order L k h t⟩
   exact fun i g hg hi => (hy i g hg hi).mul_right (hy i g hg hi)
 
-theorem source_size (hv : v ∈ Icc 0 (1/96)) (B : TaperBlock) :
-    ‖source N B v‖ ≤ 1041/1000 := by
+theorem source_size (hN : 2 < N) (hv : v ∈ Icc 0 (1/96)) (B : TaperBlock) :
+    ‖source N B v‖ ≤ 702/1000 := by
   rw [source,Shift.norm_t]
-  have z := Midpoint.estimate (v:=v) (F:=LinearMap.id (R:=ℝ) (M:=Register N)) (size_min B) hv
-    (by norm_num : (0:ℝ) ≤ 103/100) (fun x _ h i _ => by rw [LinearMap.id_apply,Shift.norm_t];exact h)
-  exact z.trans (by norm_num)
+  exact Midpoint.density_bound hN (size_min B) hv
 
 theorem source_off (hv : v ∈ Icc 0 (1/96)) (B : TaperBlock) :
     Off 0 (B.half+2) (source N B v) := by

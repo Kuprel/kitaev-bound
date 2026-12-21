@@ -36,8 +36,8 @@ def target : ℝ := 100002/10000*gap
 
 structure Step (X Y : Node) (d h : ℝ) (R : ℕ) (B : TaperBlock) : Prop where
   dt : 0 ≤ h
-  duration : h ≤ 1/20000
-  stop : Y.s ≤ 1/640
+  duration : h ≤ 1/1000000
+  stop : Y.s ≤ 1/620
   time : X.s+h = Y.s
   scale : X.a ≤ Y.a
   cap : Y.a ≤ 10
@@ -46,17 +46,17 @@ structure Step (X Y : Node) (d h : ℝ) (R : ℕ) (B : TaperBlock) : Prop where
   extra : X.K + extraCost Y.a h ≤ Y.K
   fifth : X.U + fifthCost Y.a h ≤ Y.U
   seventeenth : X.V + seventeenthCost Y.a h ≤ Y.V
-  small : 2800 ≤ R
+  small : 2500 ≤ R
   large : R ≤ 850000
-  broad : 100 + (↑(B.half+4:ℕ):ℝ) + 975*(Y.a*(29+Y.J)+Y.K) ≤ ↑(3*R+4096:ℕ)
-  contains : ∃ C : ℝ, 104 + (↑(B.half+4:ℕ):ℝ) + 585*(Y.a*(C+(979/1000*Y.J+(87/100*Y.K)/Y.a+Y.U/Y.a^3+Y.V/Y.a^15)/2)) ≤ R ∧
-    d*(63/10^9+21/10*exp (-C)) ≤ 20/1000
+  broad : 100 + (↑(B.half+6:ℕ):ℝ) + 975*(Y.a*(29+Y.J)+Y.K) ≤ ↑(3*R+4096:ℕ)
+  contains : ∃ C : ℝ, 104 + (↑(B.half+6:ℕ):ℝ) + 585*(Y.a*(C+(979/1000*Y.J+(87/100*Y.K)/Y.a+Y.U/Y.a^3+Y.V/Y.a^15)/2)) ≤ R ∧
+    d*(51/10^9+171/100*exp (-C)) ≤ 20/1000
   lo : 210 ≤ d
   hi : d ≤ 6500
   pos : 0 ≤ Y.k
   mono : Y.k ≤ X.k
   enough : target ≤ Y.a*Y.k*(123874/1000000)
-  pays : factor d h*Y.k + (33356/1000*R+2820+12171*Y.a)*charge B d h ≤ X.k
+  pays : factor d h*Y.k + (33370/1000*R+2714+12280*Y.a)*charge B d h ≤ X.k
 
 variable {N : ℕ} [NeZero N] {u : Register N} {a b c₀ c d t h J K U V : ℝ} {R : ℕ} {B : TaperBlock} {X Y : Node}
 
@@ -108,9 +108,9 @@ theorem charge_nn (hd : 0 < d) (hh : 0 ≤ h) : 0 ≤ charge B d h := by
   positivity
 
 theorem charge_low (B : TaperBlock) (hd : 0 < d) (hh : 0 ≤ h) :
-    (171/400/d)*h ≤ charge B d h := by
-  have f : (171/400/d)*h ≤ drift d h := by
-    rw [drift,curvature,show 171/400/d*h = 171/400*(h/d) by ring]
+    (1521/4000/d)*h ≤ charge B d h := by
+  have f : (1521/4000/d)*h ≤ drift d h := by
+    rw [drift,curvature,show 1521/4000/d*h = 1521/4000*(h/d) by ring]
     exact mul_le_mul (le_add_of_nonneg_right (by positivity))
       ((le_add_of_nonneg_right (sq_nonneg h)).trans (le_add_of_nonneg_right (by positivity)))
       (by positivity) (by positivity)
@@ -118,8 +118,8 @@ theorem charge_low (B : TaperBlock) (hd : 0 < d) (hh : 0 ≤ h) :
     (le_add_of_nonneg_right (by positivity)))
 
 theorem charge_tail (hd : 0 < d) (hu : d ≤ 6500) (hh : 0 ≤ h) :
-    d*(13/10^13)*h ≤ charge B d h / 7700 := by
-  have z : d*(13/10^13)*7700 ≤ 171/400/d := by
+    d*(88/10^14)*h ≤ charge B d h / 10200 := by
+  have z : d*(88/10^14)*10200 ≤ 1521/4000/d := by
     field_simp
     nlinarith
   linarith only [mul_le_mul_of_nonneg_right z hh,charge_low B hd hh]
@@ -134,11 +134,11 @@ theorem d_pos : 0 < d := by linarith [e.lo]
 theorem scaled_ok (p : Travel u X.a X.s X.J X.K X.U X.V) : Scale Y.a :=
   ⟨p.lo.trans e.scale,e.cap⟩
 
-theorem stop_at (ht : t ∈ Icc 0 h) : X.s+t ≤ 1/640 := by
+theorem stop_at (ht : t ∈ Icc 0 h) : X.s+t ≤ 1/620 := by
   linarith [e.time,ht.2,e.stop]
 
 theorem reach (p : Travel u X.a X.s X.J X.K X.U X.V) (hn : 1073741824 ≤ N) (ht : t ∈ Icc 0 h) :
-    Inside (along u Y.a X.s t) Y.a (X.s+t) Y.J Y.K Y.U Y.V d R (B.half+4) := by
+    Inside (along u Y.a X.s t) Y.a (X.s+t) Y.J Y.K Y.U Y.V d R (B.half+6) := by
   have k := p.advance (by omega) (e.scaled_ok p) e.scale ht.1
     (e.stop_at ht)
   have le : X.J + baseCost Y.a t ≤ Y.J := by

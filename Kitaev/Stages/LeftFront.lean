@@ -46,10 +46,10 @@ theorem left_triple (hN : 2 < N) (hx : Off 0 (w+1) x) (ha : a ≤ -((w:ℤ)-1)-2
       (tb (by omega) (by omega))
   exact (triple_here _).left (triple_even _) ((inside_one hx).mono ha hb) (by omega) he
 
-theorem left_step (hN : 2 < N) (hs : s ∈ Icc 0 (1/640)) (hx : Off 0 (w+1) x)
+theorem left_step (hN : 2 < N) (hs : s ∈ Icc 0 (1/620)) (hx : Off 0 (w+1) x)
     (ha : a ≤ -((w:ℤ)-1)-4) (hb : ((w:ℤ)-1)+3 ≤ b) (he : b ≤ a-1+N) (t : ℝ) :
     fluxAt x (leftMid N s a b) (restricted N s (a-1) b) t ≤
-      321/640*distAt x (restricted N s a b) (leftMid N s a b) t +
+      311/620*distAt x (restricted N s a b) (leftMid N s a b) t +
       1/2*distAt x (leftMid N s (a+2) b) (leftMid N s a b) t := by
   rw [fluxAt,left_eq (by omega),br_add']
   apply (norm_add_le ..).trans
@@ -76,10 +76,10 @@ theorem left_extra (hN : 2 < N) (hx : Off 0 (w+1) x)
     br_eq ((bond_here _).left (bond_even _) y (by omega) (by omega)),zero_add,zero_add,add_zero]
 
 set_option maxHeartbeats 500000 in
-theorem left_edge (hN : 2 < N) (hs : s ∈ Icc 0 (1/640)) (hx : Off 0 (w+1) x)
+theorem left_edge (hN : 2 < N) (hs : s ∈ Icc 0 (1/620)) (hx : Off 0 (w+1) x)
     (ha : a ≤ -((w:ℤ)-1)-4) (hb : ((w:ℤ)-1)+3 ≤ b) (he : b ≤ a-2+N) (t : ℝ) :
     fluxAt x (restricted N s a b) (restricted N s (a-2) b) t ≤
-      (321/640+1/2)*distAt x (leftMid N s (a+1) b) (restricted N s a b) t +
+      (311/620+1/2)*distAt x (leftMid N s (a+1) b) (restricted N s a b) t +
       1/2*distAt x (leftMid N s (a+2) b) (restricted N s a b) t := by
   have y : Within a b (evolve (restricted N s a b) t x) :=
     restricted_here.flow ((inside_one hx).mono (by omega) hb) (restricted_sa hN) _
@@ -106,7 +106,7 @@ theorem left_edge (hN : 2 < N) (hs : s ∈ Icc 0 (1/640)) (hx : Off 0 (w+1) x)
   ring
 
 set_option maxHeartbeats 680000 in
-theorem left_travel (hn : 4 < N) (hs : s ∈ Icc 0 (1/640)) (hx : Off 0 (w+1) x)
+theorem left_travel (hn : 4 < N) (hs : s ∈ Icc 0 (1/620)) (hx : Off 0 (w+1) x)
     (nx : ‖x‖ ≤ D) (lo : ((w:ℤ)-1)+3 ≤ b) (hi : b ≤ a-2+N) (ha : a = -((w:ℤ)-1)-4-(m:ℤ)) (t : ℝ) :
     ‖br (restricted N s (a-2) b-restricted N s a b) (evolve (restricted N s a b) t x)‖ ≤
       573/250 * (112/1000*(D/(9/5)^m)*Real.exp (573/250*|t|)) := by

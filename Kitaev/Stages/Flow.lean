@@ -101,7 +101,7 @@ theorem cutEvolution (hN : 2 < N) (a b q : ℝ) :
   have c : Continuous (cutSkew N a b q) :=
     (continuous_const (y:=Complex.I)).smul
       ((Rotor.cut_cont hN a q).comp (continuous_const.add continuous_id))
-  have d (t : ℝ) : ‖cutSkew N a b q t‖ ≤ N*(‖a‖*(‖group N‖*timeScale*64))+N*‖Rotor.piece N‖ := by
+  have d (t : ℝ) : ‖cutSkew N a b q t‖ ≤ N*(‖a‖*(203/800*timeScale*64))+N*(7/20+‖Rotor.piece N‖) := by
     rw [cutSkew,norm_smul,Complex.norm_I,one_mul]
     exact Rotor.cut_norm hN _ _ _
   apply Evolution.of_deriv (Ordered.solve_zero c d) (fun _ => Rotor.cut_sa hN a q _)

@@ -1,3 +1,13 @@
+import Kitaev.Stages.Direct
+import Kitaev.Stages.AngleData
+import Kitaev.Stages.WordsBase
+import Kitaev.Stages.RotorBaseData
+import Kitaev.Stages.WordsShifted
+import Kitaev.Stages.RotorShiftedData
+import Kitaev.Stages.WordsLoFeed
+import Kitaev.Stages.RotorLoFeedData
+import Kitaev.Stages.WordsHiFeed
+import Kitaev.Stages.RotorHiFeedData
 import Kitaev.Stages.Schedule
 import Kitaev.Upper.PinData
 import Kitaev.Seven
@@ -26,52 +36,68 @@ example : Theory.KitaevStrict.Pin.check 128 (fun i j => credit i j - if i = 127 
 namespace StageTests
 open Theory.KitaevStrict.JW.Stages.Cert
 
-private def one : Row := ⟨⟨604,41100,4508,2017,359,4006,99973510⟩,210,604,2927,400,201⟩
+private def one : Row := ⟨⟨604,41100,4086,1833,323,3606,99974917⟩,210,604,2869,400,196⟩
 example : accepts first one = true := by decide +kernel
 example : accepts first {one with t := 605} = false := by decide +kernel
-example : accepts first {one with out.j := 4507} = false := by decide +kernel
-example : accepts first {one with out.k := 99973511} = false := by decide +kernel
-example : accepts first {one with r := 2926} = false := by decide +kernel
-example : accepts first {one with out.l := 2016} = false := by decide +kernel
-example : accepts first {one with out.u := 358} = false := by decide +kernel
-example : accepts first {one with out.v := 4005} = false := by decide +kernel
-example : accepts first {one with c := 196} = false := by decide +kernel
+example : accepts first {one with out.j := 4085} = false := by decide +kernel
+example : accepts first {one with out.k := 99974918} = false := by decide +kernel
+example : accepts first {one with r := 2868} = false := by decide +kernel
+example : accepts first {one with out.l := 1832} = false := by decide +kernel
+example : accepts first {one with out.u := 322} = false := by decide +kernel
+example : accepts first {one with out.v := 3605} = false := by decide +kernel
+example : accepts first {one with c := 195} = false := by decide +kernel
 example : accepts first {one with b := 398} = false := by decide +kernel
 example : check first one.out [] = false := by decide +kernel
 example : accepts first {one with d := 209} = false := by decide +kernel
-example : accepts first {one with t := 50001} = false := by decide +kernel
+example : accepts first {one with t := 1001} = false := by decide +kernel
 
 -- Cross-check the compact record against the independently specified first row.
-private def input : Input := ⟨604, 41100, 210, 400, 201⟩
+private def input : Input := ⟨604, 41100, 210, 400, 196⟩
 example : (expandRow first input).out = one.out := by decide +kernel
 example : check first one.out (expandRows first [input]) = true := by decide +kernel
 example : check first one.out (expandRows first [{input with ticks := 605}]) = false := by
   decide +kernel
-example : check first one.out (expandRows first [{input with reserve := 196}]) = false := by
+example : check first one.out (expandRows first [{input with reserve := 195}]) = false := by
   decide +kernel
 example : check first one.out (expandRows first [input, input]) = false := by decide +kernel
 end StageTests
 
--- An independent spot check at each endpoint. Changing just the last
--- entry of the specified row must invalidate its packed identity.
--- We also check the last coordinate of each 129-row Gram factor.
+-- Each local matrix must have the certified row and Gram entry.
+-- Perturbing a single coefficient must fail each test.
 namespace RotationTests
-open Theory.KitaevStrict Theory.KitaevStrict.JW.Stages.Rotor
+open Theory.KitaevStrict Theory.KitaevStrict.JW.Stages.Rotor.Formula
+open Theory.KitaevStrict.JW.Stages.Rotor.Formula.Words
 
-example : Formula.testBase.agrees 7 Formula.tableBase 0 = true := by decide +kernel
-example : Formula.testBase.agrees 7
-    (fun k j => Formula.tableBase k j + if j = 127 then 1 else 0) 0 = false := by decide +kernel
+example : validRow termsBase tableBase 0 = true := by decide +kernel
+example : validRow termsBase
+    (fun k j => tableBase k j + if j = 511 then 1 else 0) 0 = false := by decide +kernel
+example : Pin.Direct.cell 512 tableBase gramBase 511 511 = true := by decide +kernel
+example : Pin.Direct.cell 512 (fun i j => tableBase i j +
+    if i = 511 ∧ j = 511 then 1 else 0) gramBase 511 511 = false := by decide +kernel
 
-example : Pin.cell 129 (Formula.pad Formula.tableBase) Formula.gramBase 128 128 = true := by decide +kernel
-example : Pin.cell 129 (fun i j => Formula.pad Formula.tableBase i j +
-    if i = 128 ∧ j = 128 then 1 else 0) Formula.gramBase 128 128 = false := by decide +kernel
+example : validRow termsShifted tableShifted 511 = true := by decide +kernel
+example : validRow termsShifted
+    (fun k j => tableShifted k j + if j = 511 then 1 else 0) 511 = false := by decide +kernel
+example : Pin.Direct.cell 512 tableShifted gramShifted 511 511 = true := by decide +kernel
+example : Pin.Direct.cell 512 (fun i j => tableShifted i j +
+    if i = 511 ∧ j = 511 then 1 else 0) gramShifted 511 511 = false := by decide +kernel
 
-example : Formula.testShifted.agrees 7 Formula.tableShifted 127 = true := by decide +kernel
-example : Formula.testShifted.agrees 7
-    (fun k j => Formula.tableShifted k j + if j = 127 then 1 else 0) 127 = false := by decide +kernel
+example : validRow termsLoFeed tableLoFeed 0 = true := by decide +kernel
+example : validRow termsLoFeed
+    (fun k j => tableLoFeed k j + if j = 511 then 1 else 0) 0 = false := by decide +kernel
+example : Pin.Direct.cell 512 tableLoFeed gramLoFeed 511 511 = true := by decide +kernel
+example : Pin.Direct.cell 512 (fun i j => tableLoFeed i j +
+    if i = 511 ∧ j = 511 then 1 else 0) gramLoFeed 511 511 = false := by decide +kernel
 
-example : Pin.cell 129 (Formula.pad Formula.tableShifted) Formula.gramShifted 128 128 = true := by decide +kernel
-example : Pin.cell 129 (fun i j => Formula.pad Formula.tableShifted i j +
-    if i = 128 ∧ j = 128 then 1 else 0) Formula.gramShifted 128 128 = false := by decide +kernel
+example : validRow termsHiFeed tableHiFeed 511 = true := by decide +kernel
+example : validRow termsHiFeed
+    (fun k j => tableHiFeed k j + if j = 511 then 1 else 0) 511 = false := by decide +kernel
+example : Pin.Direct.cell 512 tableHiFeed gramHiFeed 511 511 = true := by decide +kernel
+example : Pin.Direct.cell 512 (fun i j => tableHiFeed i j +
+    if i = 511 ∧ j = 511 then 1 else 0) gramHiFeed 511 511 = false := by decide +kernel
+
+example : squareAngle.agrees 6 angleTable.entry 63 = true := by decide +kernel
+example : squareAngle.agrees 6
+    (fun k j => angleTable.entry k j + if j = 63 then 1 else 0) 63 = false := by decide +kernel
 
 end RotationTests
