@@ -1,1 +1,5 @@
-real 10.70 user 5.82 sys 4.37 maxrss 6893412
+$ lake env lean -j1 checks/Negative.lean
+
+real	0m31.368s
+user	0m26.863s
+sys	0m4.372s

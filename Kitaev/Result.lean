@@ -84,9 +84,7 @@ theorem critical_window (a : ℝ)
   refine ⟨lt_of_not_ge fun hle => ?_, critical_le_half a h⟩
   have hi : (457/1000 : ℝ) ∈ Icc 0 (1/2) := ⟨by norm_num, by norm_num⟩
   obtain ⟨E, e, hE, he, _, hz⟩ := h _ hi
-  have eq : E = ringE (457/1000) := funext fun n => ground_unique (hE n) (ring_ground _ _)
-  subst E
-  have hzero := (tendsto_nhds_unique (ring_limit hi) he).trans (hz hle)
+  have hzero := (tendsto_nhds_unique (ground_limit hi hE) he).trans (hz hle)
   exact (density_positive (α := 457/1000) ⟨by norm_num, le_rfl⟩).ne' hzero
 
 end Theory.Kitaev457

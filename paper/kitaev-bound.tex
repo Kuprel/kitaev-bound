@@ -1,4 +1,4 @@
-% Typeset with Tectonic or XeLaTeX.
+% Compile with pdfLaTeX, XeLaTeX or Tectonic. Run until references settle.
 \documentclass[11pt,a4paper]{article}
 \usepackage{iftex,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,microtype}
 \usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=14pt,headsep=16pt,footskip=29pt]{geometry}
@@ -37,11 +37,11 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}Supersymmetry restoration in the interacting Kitaev chain}
-\fancyhead[R]{\sffamily\footnotesize\color{sea}Preprint}
+\fancyhead[R]{\sffamily\footnotesize\color{sea}Regular Article}
 \fancyfoot[L]{\sffamily\footnotesize\color{muted}Brett Kuprel\quad\textcolor{ruleline}{/}\quad Periodic Kitaev chain}
 \fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
 \fancypagestyle{opening}{\fancyhead[L]{\sffamily\small\bfseries\color{sea}SUPERSYMMETRY IN ONE DIMENSION}
-\fancyhead[R]{\sffamily\small\color{muted}20 December 2026}}
+\fancyhead[R]{\sffamily\small\color{muted}21 December 2026}}
 \raggedbottom
 \linespread{1.026}
 \newcommand{\partline}{\clearpage{\color{ruleline}\hrule height .55pt}\vspace{8pt}}
@@ -63,7 +63,7 @@
 \newcommand{\SP}{\operatorname{span}}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\diam}{\operatorname{diam}}
-\newcommand{\om}{\alpha_*}
+\newcommand{\om}{p}
 \newcommand{\sumtr}[1]{\mathcal S(#1)}
 \newcommand{\loc}{\mathrm{loc}}
 \newcommand{\abs}[1]{\lvert #1\rvert}
@@ -73,7 +73,6 @@
 \newcommand{\pos}[1]{\langle #1\rangle}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\upper}{\tfrac12-\eps}
-\newcommand{\epsdef}{10^{-6}}
 \newcommand{\support}{\mathcal A}
 \newcommand{\vacp}{P_p}
 \newcommand{\vacq}{P_q}
@@ -87,12 +86,10 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{E}
 \newcommand{\repo}{https://github.com/Kuprel/kitaev-bound}
-\newcommand{\source}[2]{\href{\repo/blob/v1.2.1/#1}{\texttt{#2}}}
 \let\newpart\partline
 \colorlet{teal}{sea}
 \colorlet{slate}{muted}
 \colorlet{rulegrey}{ruleline}
-\newcommand{\loresult}{0.46}
 \newcommand{\br}[2]{[#1,#2]_+}
 \newcommand{\Zpre}[1]{Z_{<#1}}
 \newcommand{\Id}{\one}
@@ -105,21 +102,23 @@ Two-sided bounds on supersymmetry\\
 restoration in the interacting Kitaev chain\par}
 \vspace{2pt}
 {\sffamily\large Brett Kuprel}\hfill
-{\sffamily\small\href{\repo/tree/v1.2.1}{Lean proofs and certificates, v1.2.1}}\par
-{\sffamily\small\color{muted}Stanford University}\par
+{\sffamily\small\href{\repo}{Project repository}}\par
+{\sffamily\small\color{muted}Stanford University\quad
+\href{mailto:kuprel@cs.stanford.edu}{kuprel@cs.stanford.edu}\hfill
+\href{https://orcid.org/0000-0002-5714-3972}{ORCID 0000-0002-5714-3972}}\par
 \vspace{3pt}
 
-\lead{Abstract}For the periodic interacting Kitaev chain, we prove that the first
-zero $\alpha_*$ of the thermodynamic ground energy per site satisfies
-$0.46<\alpha_*<\tfrac12-\eps$ with $\eps=\epsdef$.
-We do not assume a single phase transition.
-A boundary correction lets us test a fourteen-site spin inequality using
-matrices of order 4096. Integer certificates prove strict positivity
-through $0.46$. Near $\alpha=1/2$, we transport the two ground states
-and control the gap above them. Parity and locality give a bound of
-$2^{-49}/N^2$ on the total ground energy for all $N\ge2^{30}$ throughout
-an interval of width $\eps/(1-\eps)$. Both strict bounds, including the finite
-matrix tests, are formalized in Lean~4.
+\lead{Abstract}For the periodic interacting Kitaev chain, the first zero
+$p$ of the thermodynamic ground energy density satisfies
+$0.4601<p<0.49925$. A local spin inequality on fifteen sites gives the
+lower bound. To obtain the upper bound we transport the two ground
+states from $\alpha=1/2$, adjusting the frequency cutoff as the gap
+estimate changes. Throughout $[0.49925,1/2]$ the density vanishes and
+the excitation gap has a positive lower bound uniform in the ring
+size. For $N\ge2^{30}$ the gap exceeds $0.00628$. Lean~4 verifies
+these results. We also prove that a positive energy density forces
+the gap to close. For the Sannomiya--Katsura Majorana chain we prove
+supersymmetry breaking for $|g|\ge1.225$.
 
 \section{The first zero of the energy density}
 Consider the chain of Miura, Shimomura and Totsuka~\cite{mst}.
@@ -139,26 +138,26 @@ With bond indices read modulo $L$,
  H_L=\sum_{j=0}^{L-1}\left[\frac{(1-\alpha)^2+\alpha^2}{2}\one
  +\alpha(1-\alpha)(Z_j-J_{j+1})-\alpha^2 Z_jJ_{j+1}\right].
 \end{equation}
-Write $E_L(\alpha)=\lambda_{\min}(H_L)$. Following Refs.~\cite{mst,mt},
-a positive limiting energy density means spontaneous supersymmetry breaking.
-With this criterion, a single transition would occur at the first zero.
-We state the result using that zero to allow for other phase diagrams.
+Write $E_L(\alpha)$ for the least eigenvalue. For $0<\alpha\le1/2$,
+let $\Delta_L(\alpha)$ be the gap to the next distinct eigenvalue.
+Positive limiting energy density means spontaneous supersymmetry
+breaking~\cite{mst,mt}. We allow the density to have more than one zero.
 
-\lead{Theorem 1}The limit $e(\alpha)=\lim_{L\to\infty}E_L(\alpha)/L$
-exists uniformly on $[0,1/2]$ and is continuous. Its zero set is nonempty.
-The first zero $\om=\min\{\alpha\in[0,1/2]:e(\alpha)=0\}$ satisfies
+\lead{Theorem 1 (formalized bounds)}The limit $e(\alpha)=\lim_{L\to\infty}E_L(\alpha)/L$
+exists uniformly on $[0,1/2]$ and is continuous. The first zero
+$p=\min\{\alpha\in[0,1/2]:e(\alpha)=0\}$ exists and satisfies
 \begin{equation}\label{eq:bound}
- \boxed{\quad 0.46<\om<\tfrac12-\eps \quad}\qquad \eps=\epsdef .
+ \boxed{\quad 0.4601<p<0.49925 \quad}.
 \end{equation}
-In fact $e(\alpha)>10^{-55}$ throughout $[0,0.46]$.
-Put $\alpha_-=\tfrac12-\eps/(1-\eps)$.
-For every $N\ge2^{30}$ and $\alpha\in[\alpha_-,1/2]$,
+In fact $e(\alpha)>10^{-55}$ throughout $[0,0.4601]$. On $I=[0.49925,1/2]$
+the density vanishes and $\inf_{\alpha\in I,\,N\ge3}\Delta_N(\alpha)>0$.
+For $\alpha\in I$ and $N\ge2^{30}$ the ground space has dimension two
+and $\Delta_N(\alpha)>0.00628$. The ground energy satisfies
 \begin{equation}\label{eq:rate}
              0\le E_N(\alpha)\le \frac{2^{-49}}{N^2}.
 \end{equation}
-Thus $e$ vanishes on this whole interval and $\alpha_-<\tfrac12-\eps$.
-The width is independent of the ring size. We assume neither
-monotonicity of $e$ nor a gap along the path.
+We also write $\alpha_*=p$. We do not assume monotonicity of $e$ or
+that the zero set is an interval.
 
 \partline
 \section{Relation to earlier work and outline of the proof}
@@ -169,18 +168,15 @@ $\alpha_c\simeq0.463$ from a finite-size analysis~\cite[Eq.~(10) and Fig.~3]{mt}
 Sannomiya obtained the lower bound in a different parametrization
 and investigated restoration near the solvable point by exact
 diagonalization~\cite[Secs.~4.2.2 and 4.2.3]{sannomiya}.
-The earlier six- and seven-site proof~\cite{data} gave
-$\alpha_*>0.457$. The fourteen-site calculation below reduces the
-distance from this lower bound to the numerical estimate by about half.
-The estimate is a guide to the search and plays no role in verification.
-
+The six- and seven-site argument~\cite{data} gave $p>0.457$.
+The fifteen-site bound leaves a difference of $0.0029$ to the
+numerical estimate. The proof uses only exact inequalities.
 \begin{center}
 \includegraphics[width=0.99\linewidth]{figures/spin-bounds.pdf}
-\captionof{figure}{Coupling values on a common scale. The solid segment
-extends to zero on the left. The lower bound excludes a zero through
-$0.46$. The dashed marker gives the numerical estimate~\cite{mt}.
-The interval of proved restoration at the right endpoint is too narrow
-to resolve on this scale. The filled green point belongs to the interval of proved positivity.}
+\captionof{figure}{Bounds on the first zero. The left segment marks
+positive density through $0.4601$. The right segment marks zero
+density from $0.49925$ to $1/2$. The dashed line gives the numerical
+estimate~\cite{mt}. Theorem~1 places $p$ in the gray interval.}
 \label{fig:bounds}
 \end{center}
 
@@ -193,7 +189,7 @@ To go further, we replace the linear charge by translates of a local
 operator. A correction at the two ends strengthens the local inequality
 but cancels in the bulk. Sections~\ref{sec:test}--\ref{sec:certificates}
 show how to reduce the order of a test by a factor of four and give
-a chain of exact tests from zero through $0.46$.
+a chain of exact tests from zero through $0.4601$.
 
 \subsection{Upper bound}
 A gap above two states controls their separation from the other states.
@@ -203,14 +199,19 @@ ground space. Local estimates control the change in the gap during
 transport. Supersymmetry and parity then express the common energy
 through a single matrix element between states of opposite parity.
 Locality makes this matrix element small on long rings.
-Section~\ref{sec:cancel} closes the continuation argument and
-establishes~\eqref{eq:rate}.
+Section~\ref{sec:cancel} closes the argument on a short interval.
+Appendices~\ref{app:wide}--\ref{app:close} improve the reference gap
+and propagation estimates. Appendices~\ref{app:stages}--\ref{app:certificate}
+allow both the frequency cutoff and the size of the local region to
+change along the path. This gives the interval in Theorem~1.
 
-\subsection{Verification}
-The lower bound uses a numerical search to find test operators.
-Only the stored integers enter the proof. The upper bound uses explicit
-estimates uniform in ring size. Section~\ref{sec:verification} explains
-how to check the arguments and locate their formal statements.
+\subsection{Verification and extensions}
+Section~\ref{sec:verification} describes the Lean checks.
+Appendix~\ref{app:wide} gives a small additional improvement by integer
+arithmetic. Appendices~\ref{app:sk}--\ref{app:majorana-check} treat the
+Majorana chain. Appendices~\ref{app:pairing}--\ref{app:exponential}
+relate the density to the excitation gap. Appendices~\ref{app:amplitudes}--\ref{app:swapsum}
+develop tests for extending restoration toward $p$.
 
 \partline
 \section{A uniform boundary estimate}\label{sec:limit}
@@ -280,10 +281,8 @@ $O(1)$, so the cut in~\eqref{cut}, the earlier cut retaining only the left
 linear term~\cite{data} and the cut omitting both end linear terms
 in Eq.~(5) of Ref.~\cite{mst} give the same limit.\hfill$\square$
 
-
 Each $E_L(\alpha)$ is continuous. Uniform convergence implies continuity of
 $e$. By Section~\ref{sec:cancel} its zero set is nonempty, hence compact.
-
 
 \partline
 \section{How far the linear charge reaches}\label{sec:analytic}
@@ -410,7 +409,6 @@ The two parity sectors have order eight. Checking \eqref{test} at the
 two endpoints gives $\mu=1/100$. With $V=108$, \eqref{density} gives
 $e(\alpha)\ge 1/1\,632\,960\,000$ on this interval.
 
-
 \partline
 \section{Reducing the endpoint matrices}\label{sec:sum}
 Put $n=m+2$ and $d=2^m$. Write $E_p(W)$ for an extension of a matrix on
@@ -466,18 +464,17 @@ Only $b$ varies in the data. The expression for $K$ is affine in $\alpha$,
 as required. For $V$ one may add the maximum absolute row sums of $U$ and
 $S$, since each row of $C$ copies a row of $S$ with zeros inserted.
 
-At $n=14$, the full matrix has order 16,384. Removing the last site
-and then choosing one eigenspace of the remaining last flip leaves a
-test of order 4096. This second reduction uses the anticommuting
-symmetries, so no spectral estimate is lost.
+At $n=15$ the full matrix has order $32\,768$. Removing the last site
+halves this order. The two sectors of the remaining end spin flip are
+unitarily equivalent, so a single matrix of order $8192$ suffices.
+The corresponding order at $n=14$ is $4096$.
 
 \partline
 \section{Exact certificates and reproduction}\label{sec:certificates}
 The entries in each file are integers. In the first four rows the files
 list spin words, and the test separates by parity. In the remaining rows
-the files encode $U,S,b$ of Section~\ref{sec:sum}. The table gives one sufficient
-chain. The last row uses only the part of the certified interval
-through $0.46$.
+the files encode $U,S,b$ of Section~\ref{sec:sum}. Consecutive
+intervals overlap or share an endpoint.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.10}
@@ -493,7 +490,8 @@ $[0.457,0.4584]$   &9 &256&\texttt{spin\_45840.txt}\\
 $[0.4584,0.459]$   &11&512&\texttt{block\_45900.txt.gz}\\
 $[0.459,0.4595]$   &12&1024&\texttt{block\_45950.txt.gz}\\
 $[0.4595,0.4598]$  &13&2048&\texttt{block\_45980.txt.gz}\\
-$[0.4598,0.46]$    &14&4096&\texttt{block\_46001.txt.gz}\\
+$[0.4598,0.46001]$ &14&4096&\texttt{block\_46001.txt.gz}\\
+$[0.46001,0.4601]$ &15&8192&\texttt{block\_46010.txt.gz}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -511,9 +509,9 @@ and $50{,}000$ for the first four rows, respectively.
 
 \subsection{Verifying positivity}
 Subtract the prescribed positive margin and clear denominators. For
-\eqref{small} set $H=2\cdot10^5(T_+-\mu\Id)$, with $\mu=2800$ for all four
-reduced matrices. For each
-integer matrix $H$, the checker constructs a positive integer $s$ and an
+\eqref{small} use $H=2\cdot10^5(T_+-\mu\Id)$ with $\mu=2800$ through
+fourteen sites and $\mu=100$ on fifteen. For each $H$ the checker
+constructs a positive integer $s$ and an
 integer lower triangular $G$. It verifies, for $D=sH-GG^{\mathsf T}$,
 \[
            D_{ii}\ \ge\ \sum_{j\ne i}|D_{ij}| \qquad\text{for every }i.
@@ -522,21 +520,20 @@ Since $D$ is symmetric, $2|x_i x_j|\le x_i^2+x_j^2$ implies $D\succeq0$.
 Thus $H\succeq0$. The inequalities are exact even though the search
 used approximate eigenvectors and the factors were rounded.
 
-In \href{\repo/tree/v1.2.1}{version 1.2.1} run \texttt{python3 -B checks/spin/verify.py -{}-paper}.
-It checks both endpoints and coverage using Python and a C++17 compiler
-with signed 128-bit integers. Add \texttt{-{}-python} for the independent
-reduced test with unbounded integers. The resulting bound in
-\eqref{density} exceeds $10^{-33}$ in every row.
-This proves $e(\alpha)>0$ throughout $[0,0.46]$, including the right endpoint.
-Thus any nonnegative zero $p$ satisfies $p>0.46$.
-Section~\ref{sec:verification} gives the independent Lean test.
+Run \code{python3 -B checks/spin/verify.py -{}-through 46010}.
+The checker uses Python and a C++17 compiler with signed 128-bit integers.
+It also checks a redundant fourteen-site interval ending at $0.46004$.
+The lower bound in \eqref{density} exceeds $10^{-33}$ through
+$0.46001$ and $10^{-36}$ through $0.4601$. Thus every nonnegative
+zero exceeds $0.4601$. Section~\ref{sec:verification} gives the Lean proof.
 
 \partline
 \section{Two vacua at the solvable point}\label{sec:vacua}
 
 Write $N$ for the ring size. Put $s=(1-2\alpha)/(2\alpha)$, so $\alpha=1/[2(1+s)]$ and $s=0$ at
-$\alpha=1/2$. To prove the strict upper bound, we extend the path past
-$s=2\eps/(1-2\eps)$ to $s_0=2\eps/(1-3\eps)$. Define site and bond projections
+$\alpha=1/2$. We first give the argument for a short path with
+$\eps_0=10^{-6}$. We extend the path past $s=2\eps_0/(1-2\eps_0)$
+to $s_0=2\eps_0/(1-3\eps_0)$. Define site and bond projections
 \[
  p_j=\tfrac12(\one-Z_j)=\tfrac12(\one+i b_j c_j),\qquad
  q_j=\tfrac12(\one+J_j)=\tfrac12(\one-i b_{j+1}c_j).
@@ -988,6 +985,7 @@ under translation. With $F_s=U_s^\dagger K_sU_s$,
 In a spectral basis, $\mathcal L_K$ removes all entries with energy
 difference at least $10\gamma$ in absolute value, including equality,
 since $10\gamma T=20$.
+
 \subsection{A smaller local generator}
 For $s\ge0$ there is a useful choice of summand for $G_s$. Put
 \[
@@ -1393,7 +1391,7 @@ $128rb=0.23552$. Combining \eqref{eq:ysum} and \eqref{eq:strong} yields
  \ge \frac{1-128rb}{30\sigma(s_0)}(\one-P)
  \ge \frac{23}{2}\gamma(\one-P).
 \end{equation}
-The last inequality uses $s_0=2\eps/(1-3\eps)$ and $\gamma=1/512$.
+The last inequality uses $s_0=2\eps_0/(1-3\eps_0)$ and $\gamma=1/512$.
 This leaves a margin above the separation needed by the frequency cutoff.
 
 \partline
@@ -1452,7 +1450,6 @@ Here $m\ge357\,913\,941$ gives $4M\lambda^{14}/m^{12}\le2^{-31}$.
 Also $16m^2\,2^{-\lfloor m/4\rfloor}\le2^{-36}$ for $m\ge1024$.
 Together with $N\le4m$ these give the last inequality. Hence $N^2c_s\le2^{-49}$, and in particular $c_s\le\gamma/2$.
 
-
 \partline
 \section{Cancellation and continuation}\label{sec:cancel}
 
@@ -1499,19 +1496,22 @@ to the right at every point smaller than $s_0$, and $J=[0,s_0]$.
 \subsection{Why the upper inequality is strict}
 The common energy $c_s$ is the least eigenvalue of $K_s$. Multiplying
 by $(2\alpha)^2\le1$ proves~\eqref{eq:rate} along the entire path.
-At its leftmost coupling we have
+At the leftmost coupling of this shorter path,
 \[
- \alpha_-=\frac{1}{2(1+s_0)}
- =\frac12-\frac{\eps}{1-\eps}
- <\frac12-\eps ,
+ \alpha_{-,0}=\frac{1}{2(1+s_0)}
+ =\frac12-\frac{\eps_0}{1-\eps_0}
+ <\frac12-\eps_0 .
 \]
-since $0<\eps<1$. Dividing~\eqref{eq:rate} by $N$ and passing to the limit
-gives $e(\alpha)=0$ for every $\alpha\in[\alpha_-,1/2]$. In particular,
-$\alpha_*\le\alpha_-<\upper$.\hfill$\square$
-
+Dividing~\eqref{eq:rate} by $N$ and passing to the limit gives
+$e(\alpha)=0$ for $\alpha\in[\alpha_{-,0},1/2]$. Thus
+$\alpha_*\le\alpha_{-,0}<\tfrac12-\eps_0$. Appendices~\ref{app:wide}--\ref{app:close}
+extend the path to $s_*=2/9997$. The variable scales in
+Appendices~\ref{app:stages}--\ref{app:certificate} take it past
+$s=3/1997$, the value corresponding to $\alpha=0.49925$.
 
 \partline
 \section{Methods and verification}\label{sec:verification}
+
 \subsection{Finding the witnesses}
 For the initial small blocks we used semidefinite optimization, including
 Clarabel~\cite{clarabel} for the six- and seven-site inequalities. Given
@@ -1555,21 +1555,19 @@ The two packed witness matrices $U+C$ and $S$ have entries of absolute
 value at most $2^{71}$. Expressing $U=(U+C)-C$ gives three terms in
 $A$, each with the same entry bound. The unreduced tests use $2^{51}$.
 Thus $V=32768\cdot 3\cdot 2^{71}$ suffices in~\eqref{density}, giving
-$e(\alpha)>10^{-55}$ on $[0,0.46]$. The file \code{checks/spin/Paper.lean}
-proves this estimate. The sharper $10^{-33}$ in Section~\ref{sec:certificates}
-uses the actual row sums and larger margins.\footnote{A separate fifteen-site
-\href{\repo/blob/v1.2.1/checks/spin/lean/Bound46010.lean}{Lean proof}
-gives $\om>0.4601$.}
+$e(\alpha)>10^{-55}$ on $[0,0.4601]$. The integer check of
+Section~\ref{sec:certificates} gives larger lower bounds by using the
+actual row sums and larger margins.
 
 \subsection{Reproducing the result}
-The \href{\repo/tree/v1.2.1}{standalone project} pins Lean and Mathlib
+The verification project pins Lean and Mathlib
 to 4.33.0. From its root, with Elan, Python and a C++17 compiler, run
 \begin{quote}
 \small\ttfamily
 lake exe cache get\\
 export LEAN\_NUM\_THREADS=1\\
 lake build\\
-lake env python3 -B checks/spin/kernel.py -{}-paper -{}-jobs 4
+lake env python3 -B checks/spin/kernel.py -{}-through 46010 -{}-jobs 3
 \end{quote}
 The final command writes and checks the large interval proofs in
 \code{.lake/spin/}. It checks Theorem~1 and audits its axiom
@@ -1578,47 +1576,38 @@ No numerical optimization is required.
 
 \partline
 \section{Formal checks and discussion}
-\href{https://github.com/Kuprel/kitaev-bound/tree/v1.2.1}{Version 1.2.1 of the standalone Lean project}
-contains both proofs. In \code{Kitaev/Model.lean}, \code{ground} requires
+In \code{Kitaev/Model.lean}, \code{ground} requires
 a nonzero eigenvector of energy $E$ and $H_N-E\one\ge0$. The limit theorem
 covers every ground-energy sequence on rings of sizes $3,4,\ldots$.
 
 \subsection{Where to find the proofs}
-The files in \code{Kitaev/Upper/} use the namespace \code{Theory.KitaevStrict}.
+The first four rows of Section~\ref{sec:certificates} give
+\code{Theory.KitaevSpin.start}. The lemma \code{DensityBound.join}
+combines intervals even when their witnesses differ. Four joins in
+\code{checks/spin/Paper.lean} reach $0.46001$. The last join in
+\code{checks/spin/lean/Bound46010.lean} reaches $0.4601$.
+
 \begin{center}
-\renewcommand{\arraystretch}{1.065}
+\renewcommand{\arraystretch}{1.08}
 \begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
 File & Declaration & Conclusion\\
 \midrule
-\code{Directed} & \code{Pair.directed\_gap} & Pinned estimate \eqref{eq:pinned}\\
-\code{LongArc} & \code{JW.reference\_long} & Periodic gap \eqref{eq:strong}\\
-\code{Pointwise} & \code{System.pointwise} & Relative bound of Section~\ref{sec:site}\\
-\code{Front} & \code{JW.physical\_light} & Propagation bound \eqref{eq:light}\\
-\code{Stretch} & \code{JW.increment\_sum} & Transport identity \eqref{eq:change}\\
-\code{Site} & \code{JW.site\_cancellation} & Cancellation of one summand\\
-\code{Continuation} & \code{JW.gap\_above} & Gap above the common energy\\
-\code{Restoration} & \code{path\_rate} & Finite-ring bound \eqref{eq:rate}\\
- & \code{restoration} & Zero limiting density\\
- & \code{zero\_before\_upper} & A zero strictly below $\upper$\\
- & \code{path\_exact} & Exact endpoint $\alpha_-$\\
+\code{SpinBase} & \code{pauli\_estimates} & Limit and error \eqref{rate}\\
+\code{Reduced} & \code{full\_test} & One sector suffices\\
+\code{PinLift} & \code{Pair.pin\_gap\_strong} & Seven-bond estimate $991/8000$\\
+\code{SpinGap} & \code{restored\_and\_gapped} & Fixed-scale bound \eqref{eq:wide}\\
+\code{Stages/Check} & \code{Cert.check\_covers} & Validity of a list of steps\\
+\code{Stages/Milestones} & \code{span\_49925} & Gap and energy on a closed interval\\
+\code{Stages/Result} & \code{least\_zero\_lt\_49925} & $p<0.49925$\\
+\code{Bound46010} & \code{first\_zero} & Both strict bounds in \eqref{eq:bound}\\
+ & \code{paper} & Theorem~1 and \eqref{rate}\\
 \bottomrule
 \end{tabular*}
 \end{center}
-
-The lower proof uses \code{SpinModel}, \code{SpinEstimate} and
-\code{SpinTests} for the finite Hamiltonian, its limiting density and
-the equivalence of~\eqref{eq:model} and~\eqref{eq:polynomial}.
-\code{Reduced} proves the matrix reduction in Section~\ref{sec:sum}.
-In \code{SpinInterval}, \code{DensityBound} records the same lower bound
-on each closed interval. Its \code{join} lemma combines adjacent or
-overlapping intervals even when the witnesses differ.
-\code{Theory.KitaevSpin.start} covers the first four rows of Section~\ref{sec:certificates}.
-Four more joins in \code{Paper.lean} complete the lower bound.
-\source{checks/spin/Paper.lean}{Theory.KitaevPaper.paper} states Theorem~1 and the error
-bound~\eqref{rate} for the Pauli Hamiltonian~\eqref{eq:polynomial}.
-\code{first\_zero\_pauli} bounds the least zero,
-and \code{pauli\_zero\_gt\_46} gives $p>0.46$ for every nonnegative zero~$p$.
+The last two declarations belong to \code{Theory.KitaevSpin46010}.
+The statement \code{Theory.KitaevPaper.Bounds} includes the uniform
+gap for all sizes and the numerical bound for large rings.
 
 \subsection{Checks on the formalization}
 The final audit allows only propositional extensionality
@@ -1633,39 +1622,56 @@ same kernel. The separately generated interval modules have their own
 axiom audit in the last step of Section~\ref{sec:verification}.
 
 \subsection{What remains open}
-The numerical estimate $\alpha_c\simeq0.463$ in Ref.~\cite{mt} lies
-inside~\eqref{eq:bound}. Is $\alpha_*<0.47$? Does $e(\alpha)$ vanish
-throughout $[\alpha_*,1/2]$? The finite-size estimate near $1/2$ does
-not determine the critical behavior at the first zero.
+The bounds $0.4601<p<0.49925$ leave open whether $p<0.47$.
+Does $e$ vanish throughout $[p,1/2]$? Is
+$\liminf_{N\to\infty}\Delta_N(\alpha)>0$ for each $\alpha\in(p,1/2]$?
+Theorem~1 proves both properties on $[0.49925,1/2]$. By Theorem~8
+a positive limiting gap at a fixed coupling implies zero density there.
+Theorems~10--12 give tests using ground vectors. Theorem~13 relates
+the gap at $p$ to the approach of the density to zero.
+Theorems~14 and~15 use rings with two couplings. Theorem~16
+characterizes restoration using real roots of explicit polynomials,
+and Theorem~17 gives a sufficient gap test using two copies.
+
+\input{extensions}
+\input{stages}
+
 \partline
-\section*{Data availability}
-The Lean proofs, integer certificates, verification programs, figure
-sources and logs accompany this paper in the
-\href{\repo/tree/v1.2.1}{versioned project}~\cite{data}.
-The directory \source{checks/spin/README.md}{checks/spin/} describes
-the integer formats, the matrix reduction and the two independent
-arithmetic tests. Section~\ref{sec:verification} gives the Lean commands.
+\lead{Data availability}The Lean proofs, numerical certificates and
+verification scripts are publicly available in
+\href{\repo/tree/v1.3.0}{version 1.3.0 of the project repository}~\cite{data}.
+The directory \code{verification/} contains logs and source checksums.
 
-\section*{Scope of the formal proof}
-Theorem~1 and Proposition~2 are checked together. In
-\source{verification/Paper.log}{the printed theorem}, $L=n+3$ ranges
-over every ring length from three onward. The predicate
-\code{sumGround} specifies the ground energy of~\eqref{eq:polynomial}.
-The density estimate with the larger margins in
-Section~\ref{sec:certificates} is a separate integer calculation.
+\lead{Scope of the formal proof}Lean verifies Theorem~1,
+Proposition~2, the fixed-scale result \eqref{eq:wide}, Theorems~7 and~8,
+the local criterion in Appendix~\ref{app:sign} and all eight intervals in
+Appendix~\ref{app:stages}. The extension to $0.46010005$ and Theorem~6
+combine integer checks with analytic arguments. Theorems~9--17,
+including the exponential energy estimates, are analytic.
 
-\section*{AI Use Disclosure}
-Brett Kuprel set the research objective, directed the work and requested
+\section*{Acknowledgments}
+I thank Urei Miura for asking how far the interval of vanishing energy
+density and positive gap extends, for discussion of the open-chain
+convention and for suggesting the application to the Majorana chain of
+Sannomiya and Katsura~\cite{sk}.
+
+\lead{Funding}The author received no external support for this research.
+
+\lead{Conflicts of interest}The author is the founder of Neurvona and Orchestra. The author reports
+no other relevant interests.
+
+\lead{AI use disclosure}Brett Kuprel set the research objective, directed the work and requested
 a standalone formal proof. Anthropic Claude Fable 5.2 assisted with the
 initial analytic estimate and its formalization. OpenAI Codex Astra 6.3
 developed the initial block argument and the upper bound, implemented
 the checks, assisted with the literature review and drafted the two
 earlier working papers. OpenAI GPT-6 helped combine and edit those papers.
 OpenAI Codex (GPT-6) assisted with the spin formulation, the larger
-witnesses, their search and verification, the Lean proofs, the figures
-and this manuscript. The author directed the formalization, the replay of
-the root project and independent checks with integer arithmetic.
-The author takes responsibility for the results and their presentation.
+witnesses, their search and verification, the Lean proofs, the figures,
+the arguments in the appendices and this manuscript. The author directed
+the formalization, the replay of the root project and independent checks
+with integer arithmetic. The author takes responsibility for the results
+and their presentation.
 
 \begingroup
 \small
@@ -1685,8 +1691,9 @@ Emergent spacetime supersymmetry in an interacting Kitaev chain with explicit su
 Spontaneous supersymmetry breaking and Nambu-Goldstone modes in interacting Majorana chains,
 doctoral thesis, University of Tokyo. \href{https://arxiv.org/abs/2401.07419}{arXiv:2401.07419}.
 \bibitem{data} B. Kuprel, Bounds on supersymmetry restoration in the interacting
-Kitaev chain, \href{\repo/tree/v1.1.1}{earlier calculation, version 1.1.1} and
-\href{\repo/tree/v1.2.1}{Lean proof and data, version 1.2.1 (2026)}.
+Kitaev chain, \href{\repo/tree/v1.3.0}{Lean proofs and data, version 1.3.0 (2026)}.
+Earlier calculations are in \href{\repo/tree/v1.1.1}{version 1.1.1}
+and \href{\repo/tree/v1.2.1}{version 1.2.1}.
 \bibitem{bmns} S. Bachmann, S. Michalakis, B. Nachtergaele, and R. Sims,
 Automorphic equivalence within gapped phases of quantum lattice systems,
 \href{https://doi.org/10.1007/s00220-011-1380-0}{Commun. Math. Phys. \textbf{309}, 835 (2012)}.
@@ -1698,6 +1705,13 @@ Contemp. Math. \textbf{717}, 93 (2018).
 \bibitem{clarabel} P. J. Goulart and Y. Chen,
 Clarabel: An interior-point solver for conic programs with quadratic objectives
 (2024). \href{https://arxiv.org/abs/2405.12762}{arXiv:2405.12762}.
+\bibitem{sk} N. Sannomiya and H. Katsura,
+Supersymmetry breaking and Nambu-Goldstone fermions in interacting Majorana chains,
+\href{https://doi.org/10.1103/PhysRevD.99.045002}{Phys. Rev. D \textbf{99}, 045002 (2019)}.
+\href{https://arxiv.org/abs/1712.01148}{arXiv:1712.01148}.
+\bibitem{levin} M. Levin, Constraints on order and disorder parameters in quantum spin chains,
+\href{https://doi.org/10.1007/s00220-020-03802-4}{Commun. Math. Phys. \textbf{378}, 1081 (2020)}.
+\href{https://arxiv.org/abs/1903.09028v3}{arXiv:1903.09028v3}.
 \end{thebibliography}
 \endgroup
 \end{document}

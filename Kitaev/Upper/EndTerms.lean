@@ -45,13 +45,17 @@ theorem br_close (hx : Commute x z) :
   have h := br_norm x (z-y)
   rwa [br_sub,br_eq hx,zero_sub,norm_neg] at h
 
-theorem flux {u v w B C E : Register N}
+/-- The second three-site term enters only for a two-site extension. -/
+def nearFlux (k : ℕ) : ℝ := if k = 1 then 13/25 else 51/50
+
+theorem flux (k : ℕ) {u v w B C E : Register N}
     (a : Commute B v) (b : Commute C w) (c : Commute E v)
     (p : ‖B‖ ≤ 13/50) (q : ‖C‖ ≤ 1/4) (r : ‖E‖ ≤ 1/4)
-    (e : ‖y‖ ≤ ‖br B u‖ + ‖br C u‖ + ‖br E u‖) :
-    ‖y‖ ≤ 51/50*‖v-u‖ + 1/2*‖w-u‖ := by
+    (e : ‖y‖ ≤ ‖br B u‖ + ‖br C u‖ + (if k = 1 then 0 else ‖br E u‖)) :
+    ‖y‖ ≤ nearFlux k*‖v-u‖ + 1/2*‖w-u‖ := by
   apply e.trans
-  linarith [br_close (y:=u) a,br_close (y:=u) b,br_close (y:=u) c,
+  unfold nearFlux
+  split <;> linarith [br_close (y:=u) a,br_close (y:=u) b,br_close (y:=u) c,
     mul_le_mul_of_nonneg_right p (norm_nonneg (v-u)),mul_le_mul_of_nonneg_right q (norm_nonneg (w-u)),
     mul_le_mul_of_nonneg_right r (norm_nonneg (v-u))]
 
@@ -59,8 +63,8 @@ theorem right_flux (hs : s ∈ Icc 0 (1/96)) (lo : a+2 ≤ b) (hi : b+2 ≤ a+N)
     (u : Within a b x) (v : Within a (b-1) y) (w : Within a (b-2) z)
     {k : ℕ} (hk : k=1 ∨ k=2) :
     ‖br (restricted N s a (b+k)-restricted N s a b) x‖ ≤
-      51/50*‖y-x‖ + 1/2*‖z-x‖ := by
-  apply flux ((bond_here (s:=s) (b-1)).right (bond_even _) v le_rfl (by omega))
+      nearFlux k*‖y-x‖ + 1/2*‖z-x‖ := by
+  apply flux k ((bond_here (s:=s) (b-1)).right (bond_even _) v le_rfl (by omega))
     ((triple_here (b-2)).right (triple_even _) w le_rfl (by omega))
     ((triple_here (b-1)).right (triple_even _) v le_rfl (by omega))
     (bond_small hs _) (triple_small _) (triple_small _)
@@ -73,7 +77,7 @@ theorem right_flux (hs : s ∈ Icc 0 (1/96)) (lo : a+2 ≤ b) (hi : b+2 ≤ a+N)
     exact norm_add_le ..
   rcases hk with rfl|rfl
   · push_cast
-    exact h.trans (le_add_of_nonneg_right (norm_nonneg _))
+    simpa only [if_true,add_zero] using h
   push_cast
   rw [show b+2=b+1+1 by omega,
     show restricted N s a (b+1+1)-restricted N s a b =
@@ -87,8 +91,8 @@ theorem left_flux (hs : s ∈ Icc 0 (1/96)) (lo : a+2 ≤ b) (hi : b ≤ a-2+N)
     (u : Within a b x) (v : Within (a+1) b y) (w : Within (a+2) b z)
     {k : ℕ} (hk : k=1 ∨ k=2) :
     ‖br (restricted N s (a-k) b-restricted N s a b) x‖ ≤
-      51/50*‖y-x‖ + 1/2*‖z-x‖ := by
-  apply flux ((bond_here (s:=s) (a-1)).left (bond_even _) v (by omega) (by omega))
+      nearFlux k*‖y-x‖ + 1/2*‖z-x‖ := by
+  apply flux k ((bond_here (s:=s) (a-1)).left (bond_even _) v (by omega) (by omega))
     ((triple_here (a-1)).left (triple_even _) w (by omega) (by omega))
     ((triple_here (a-2)).left (triple_even _) v (by omega) (by omega))
     (bond_small hs _) (triple_small _) (triple_small _)
@@ -101,7 +105,7 @@ theorem left_flux (hs : s ∈ Icc 0 (1/96)) (lo : a+2 ≤ b) (hi : b ≤ a-2+N)
     exact norm_add_le ..
   rcases hk with rfl|rfl
   · push_cast
-    exact h.trans (le_add_of_nonneg_right (norm_nonneg _))
+    simpa only [if_true,add_zero] using h
   push_cast
   rw [show a-2=a-1-1 by omega,
     show restricted N s (a-1-1) b-restricted N s a b =
@@ -151,4 +155,3 @@ end JW
 
 end
 end Theory.KitaevStrict
-

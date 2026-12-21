@@ -43,12 +43,6 @@ structure Weight where
   mono : Monotone w
   mul : ∀ a b, w (a+b) ≤ w a * w b
 
-def exponential : Weight where
-  w d := 2^d
-  lo d := one_le_pow₀ (by norm_num)
-  mono _ _ h := pow_le_pow_right₀ (by norm_num) h
-  mul a b := (pow_add (2:ℝ) a b).le
-
 namespace Weight
 variable (W : Weight)
 theorem pos (d : ℕ) : 0 < W.w d := lt_of_lt_of_le zero_lt_one (W.lo _)

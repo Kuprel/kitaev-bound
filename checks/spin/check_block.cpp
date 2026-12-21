@@ -122,7 +122,23 @@ static Z dot(const Row& x, const Row& y, int n) {
     return sum;
 }
 
-static void verify(const Block& a) {
+// Continue the same witness and affine boundary beyond the right endpoint.
+// Scale the whole matrix (including the subtracted margin), without
+// rounding a single entry of the extrapolated boundary. With the fixed
+// headers below, the two 128-bit products stay below 2^110 in magnitude.
+struct Extension {
+    const Block &left, &right;
+    int d;
+    static constexpr int den = 1800 * 100000;
+    static constexpr int t = 1800 * 46010 + 9;
+
+    Z operator()(int i, int j) const {
+        return 1801 * right(i,j) - left(i,j);
+    }
+};
+
+template<class Test>
+static void verify(const Test& a) {
     int d = a.d;
     const Z cap = Z(1) << 125;
     Z peak = 0;
@@ -167,9 +183,10 @@ static void verify(const Block& a) {
 }
 
 int main(int argc, char** argv) try {
-    require(argc <= 2, "supply at most one positive integer margin");
-    int margin = 1;
-    if (argc == 2) {
+    require(argc <= 2, "supply a positive integer margin or --extend");
+    bool extend = argc == 2 && std::string(argv[1]) == "--extend";
+    int margin = extend ? 10 : 1;
+    if (argc == 2 && !extend) {
         std::string arg(argv[1]);
         std::size_t count = 0;
         margin = std::stoi(arg, &count);
@@ -185,11 +202,25 @@ int main(int argc, char** argv) try {
     Matrix a = witness(h), s = symmetric(h);
     Z bound = norm_bound(a) + norm_bound(s);
     require(bound > 0, "zero witness");
+    if (extend) {
+        require(m == 13 && den == 100000 && lo == 46001 && hi == 46010,
+                "extension requires the fifteen-site certificate");
+        Matrix bl = symmetric(h), br = symmetric(h);
+        std::cin >> std::ws;
+        require(std::cin.eof() && !std::cin.bad(), "unexpected trailing data or read error");
+        const Block l{d,h,den,lo,margin,a,s,bl}, r{d,h,den,hi,margin,a,s,br};
+        std::cout << "Witness norm at most " << decimal(bound) << "\n";
+        std::cout << "15 sites, reduced dimension " << d << ", local margin " << margin << std::endl;
+        verify(l);
+        verify(Extension{l,r,d});
+        std::cout << "Verified [46001/100000, 82818009/180000000]" << std::endl;
+        return 0;
+    }
     std::cout << "Witness norm at most " << decimal(bound) << "\n";
     std::cout << m+2 << " sites, reduced dimension " << d << ", local margin " << margin << std::endl;
     for (int t : {lo,hi}) {
         Matrix b = symmetric(h);
-        verify({d,h,den,t,margin,a,s,b});
+        verify(Block{d,h,den,t,margin,a,s,b});
     }
     std::cin >> std::ws;
     require(std::cin.eof() && !std::cin.bad(), "unexpected trailing data or read error");

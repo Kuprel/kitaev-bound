@@ -1,4 +1,4 @@
-import Kitaev.Upper.Moment
+import Kitaev.Upper.Generator
 
 open Matrix Filter Set Theory Theory.ManyBitPauli UnsolvedTargets UnsolvedTargets.Kitaev
 open scoped ComplexOrder Topology Real Kronecker MatrixOrder Matrix.Norms.L2Operator
@@ -19,6 +19,7 @@ open Band
 /-! ### Removing the commuting part of the transport generator -/
 
 section
+variable [SpectralWeight]
 variable {A : Type*} [CStarAlgebra A] {H x : A}
 
 theorem drive_add (h : IsSelfAdjoint H) (x y : A) :
@@ -40,8 +41,7 @@ theorem drive_zero_comm (h : IsSelfAdjoint H) (c : Commute x H) : drive H x = 0 
     adj_fixed (adj_star_mem (wave_unit h _)) (by rw [wave_star h]; exact wave_comm c _)
   have v : (∫ t : ℝ, f t * (timeScale*t)) = 0 := by
     have z := integral_neg_eq_self (fun t : ℝ => f t * (timeScale*t)) volume
-    simp only [f,mul_neg, Real.sinc_neg,integral_neg] at z
-    unfold f
+    simp only [f_neg,mul_neg,integral_neg] at z
     linarith
   simp only [drive,window,e,intervalIntegral.integral_const,sub_zero,smul_smul,
     integral_smul_const,v,zero_smul]
@@ -109,14 +109,7 @@ theorem reduced_even (hN : 2 < N) (s : ℝ) : EvenOp (reduced N s) :=
 theorem reduced_sa (hN : 2 < N) (s : ℝ) : IsSelfAdjoint (reduced N s) :=
   (IsSelfAdjoint.all _).smul (drive_sa (Hself hN _) (residual_sa hN))
 
-theorem reduced_norm (hN : 2 < N) (hs : 0 ≤ s) : ‖reduced N s‖ ≤ 11/40*timeScale := by
-  rw [reduced,norm_smul,Real.norm_eq_abs,abs_of_pos (by positivity)]
-  apply (mul_le_of_le_one_left (norm_nonneg _) (inv_le_one_of_one_le₀ (by linarith))).trans
-  apply (drive_first (Hself hN _) _).trans
-  linarith [mul_le_mul_of_nonneg_right (residual_norm hN) timeScale_pos.le]
-
 end JW
 
 end
 end Theory.KitaevStrict
-

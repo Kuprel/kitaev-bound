@@ -1,0 +1,13 @@
+block-1225-1230.json  g in [1225/1000, 1230/1000]  E/N > 845000000/1915182159688006783  (~4.4121e-10)
+block-1230-1245.json  g in [1230/1000, 1245/1000]  E/N > 4900000000/123784099327927926919  (~3.9585e-11)
+block-1245-1255.json  g in [1245/1000, 1255/1000]  E/N > 1406250000/46378435702910063  (~3.0321e-08)
+block-1254-1274.json  g in [1254/1000, 1274/1000]  E/N > 21025000000/1663797838244158251  (~1.2637e-08)
+Together with the analytic estimate, E/N is positive for all g >= 1225/1000.
+test_pauli_action (__main__.CertificateTests.test_pauli_action) ... ok
+test_periodic_identity_and_rejection (__main__.CertificateTests.test_periodic_identity_and_rejection) ... ok
+test_walsh_assembly (__main__.CertificateTests.test_walsh_assembly) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 192.451s
+
+OK

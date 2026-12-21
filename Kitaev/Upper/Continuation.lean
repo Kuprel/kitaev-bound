@@ -25,19 +25,19 @@ theorem sandwich_smul (hp : IsStarProjection p) (c : ℝ) :
   rw [mul_smul_comm,mul_one,smul_mul_assoc,pm hp]
 
 theorem margin (hp : IsStarProjection p) (h : IsSelfAdjoint E) (k : IsSelfAdjoint F)
-    (small : p*E*p ≤ (gap/2) • p)
-    (large : (23/2*gap) • (1-p) ≤ E)
-    (v : ‖F-E‖ ≤ gap/2) : Separated p F := by
+    (small : p*E*p ≤ (gap/20000) • p)
+    (large : (41/4*gap) • (1-p) ≤ E)
+    (v : ‖F-E‖ ≤ gap/20000) : Separated p F := by
   have a := star_right_conjugate_le_conjugate (leR (k.sub h) v) p
   rw [ps hp,sandwich_smul hp,mul_sub,sub_mul] at a
   have b := star_right_conjugate_le_conjugate (leR (h.sub k)
-    (by rw [norm_sub_rev];exact v : ‖E-F‖ ≤ gap/2)) (1-p)
+    (by rw [norm_sub_rev];exact v : ‖E-F‖ ≤ gap/20000)) (1-p)
   rw [ps hp.one_sub,sandwich_smul hp.one_sub,mul_sub (1-p) E F,sub_mul] at b
   have w := star_right_conjugate_le_conjugate large (1-p)
   rw [ps hp.one_sub,mul_smul_comm,pm hp.one_sub,smul_mul_assoc,pm hp.one_sub] at w
   constructor
   · exact (sub_le_iff_le_add.mp a).trans ((add_le_add le_rfl small).trans_eq
-      (by rw [← add_smul,add_halves]))
+      (by rw [← add_smul,show gap/20000+gap/20000=gap/10000 by ring]))
   · apply le_trans _ (sub_le_comm.mp b)
     rw [le_sub_iff_add_le,← add_smul]
     exact (smul_le_smul_of_nonneg_right (by linarith [gap_pos]) hp.one_sub.nonneg).trans w
@@ -54,25 +54,25 @@ theorem good_zero (hN : 1073741824 ≤ N) : Good N 0 := by
   refine ⟨u.trans h.symm, margin hp (Hself (by omega) 0) (Hself (by omega) _) ?_ ?_ ?_⟩
   · rw [u,zero_mul]; exact smul_nonneg (by have := gap_pos; positivity) hp.nonneg
   · exact (smul_le_smul_of_nonneg_right (by norm_num [gap]) hp.one_sub.nonneg).trans
-      (reference_long (show 65536 ≤ N by omega))
+      (reference_long hN)
   · rw [sub_self,norm_zero];have := gap_pos;positivity
 
 theorem improved (hN : 1073741824 ≤ N) (hs : s ∈ Icc 0 stepSize) (g : History N s) :
-    (23/2*gap) • (1-P N) ≤ moved N s - level N s • (1:Register N) := by
+    (41/4*gap) • (1-P N) ≤ moved N s - level N s • (1:Register N) := by
   apply upgraded hN hs (site_cancellation hN hs.1 g)
   rw [abs_of_nonneg level_nonneg]
-  exact level_small hN hs
+  exact (level_small hN hs).trans (by have := gap_pos; linarith)
 
 theorem next (hN : 1073741824 ≤ N) (hs : s ∈ Icc 0 stepSize) (g : History N s) :
     ∀ᶠ t in 𝓝 s, Separated (P N) (moved N t) := by
   have now := (history_iff hs.1).mp g s (right_mem_Icc.mpr hs.1)
   have hp := proj (show 1 < N by omega)
-  have u : P N * moved N s * P N ≤ (gap/2) • P N := by
+  have u : P N * moved N s * P N ≤ (gap/20000) • P N := by
     rw [now.1.eq,mul_assoc,pm hp,level_eq (by omega) now]
     exact smul_le_smul_of_nonneg_right (level_small hN hs) hp.nonneg
   have h : 2 < N := by omega
   have v := Metric.tendsto_nhds.mp ((moved_cont h).tendsto s)
-    (gap/2) (by have := gap_pos; positivity)
+    (gap/20000) (by have := gap_pos; positivity)
   have large := (improved hN hs g).trans (sub_le_self _ (smul_nonneg level_nonneg zero_le_one))
   filter_upwards [v] with t ht
   rw [dist_eq_norm] at ht
@@ -115,7 +115,7 @@ theorem exact_level (hN : 1073741824 ≤ N) (hs : s ∈ Icc 0 stepSize) :
   level_eq (by omega) (good hN hs)
 
 theorem gap_above (hN : 1073741824 ≤ N) (hs : s ∈ Icc 0 stepSize) :
-    (23/2*gap) • (1-P N) ≤ moved N s - level N s • (1:Register N) :=
+    (41/4*gap) • (1-P N) ≤ moved N s - level N s • (1:Register N) :=
   improved hN hs (history hN hs)
 
 /-- A rigorous finite-ring upper bound on the energy in the transported sector. -/

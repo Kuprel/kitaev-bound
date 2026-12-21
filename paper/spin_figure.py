@@ -38,4 +38,4 @@ def draw():
 
 if __name__ == "__main__":
     draw()
-    bounds("spin-bounds", 0.46)
+    bounds("spin-bounds", 0.4601, 0.49925)

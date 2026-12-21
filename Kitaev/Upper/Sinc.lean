@@ -1,4 +1,4 @@
-import Kitaev.Upper.PhysicalTime
+import Kitaev.Limit
 
 open Matrix Filter Set Theory Theory.ManyBitPauli UnsolvedTargets UnsolvedTargets.Kitaev
 open scoped ComplexOrder Topology Real Kronecker MatrixOrder Matrix.Norms.L2Operator
@@ -154,6 +154,91 @@ theorem band_complex (n : ℕ) (hn : 2 ≤ n) (w : ℝ) (h : (n:ℝ) ≤ |w|) :
     (g := fun t => ↑(sin (w*t)*sinc t^n)*Complex.I)
     ((sinc_cos_int n hn w).ofReal (𝕜 := ℂ)) (u.ofReal.mul_const Complex.I),integral_mul_const,integral_complex_ofReal,
     integral_complex_ofReal,band n hn w h,v]
+  simp
+
+
+/-! ### Four wider factors and sixteen narrower factors -/
+
+def mixed (k : ℕ) (t : ℝ) := sinc (6*t)^k * sinc t^16
+
+theorem mixed_int (k : ℕ) : Integrable (mixed k) volume := by
+  apply (sinc_int 16 (by decide)).bdd_mul (c:=1) (f:=fun t => sinc (6*t)^k) (by fun_prop)
+  exact ae_of_all _ fun t => by
+    rw [Real.norm_eq_abs,abs_pow]
+    exact pow_le_one₀ (abs_nonneg _) (abs_sinc_le_one _)
+
+theorem mixed_band (k : ℕ) (w : ℝ) (h : 16+6*(k:ℝ) ≤ |w|) :
+    (∫ t : ℝ, cos (w*t) * mixed k t) = 0 := by
+  induction k generalizing w with
+  | zero =>
+    simpa only [mixed,pow_zero,one_mul] using band 16 (by decide) w (by norm_num at h ⊢; exact h)
+  | succ k ih =>
+    let μ := volume.restrict (Ioc (-1:ℝ) 1)
+    let g (t u : ℝ) := cos ((w+6*u)*t) * mixed k t
+    have hz : Integrable (fun _ : ℝ => (1:ℝ)) μ :=
+      integrableOn_const (measure_Ioc_lt_top ..).ne
+    have hg : Integrable (Function.uncurry g) (volume.prod μ) := by
+      apply ((mixed_int k).mul_prod hz).bdd_mul (f := fun p : ℝ × ℝ => cos ((w+6*p.2)*p.1))
+        (c := 1) (by fun_prop) (ae_of_all _ fun _ => abs_cos_le_one _) |>.congr
+      exact ae_of_all _ fun p => by simp [g,Function.uncurry]
+    have e (t : ℝ) : ∫ u, g t u ∂μ = 2*(cos (w*t)*mixed (k+1) t) := by
+      dsimp only [μ,g]
+      have a := average (w/6) (6*t)
+      simp_rw [show ∀ u : ℝ, (w/6+u)*(6*t) = (w+6*u)*t by intro u; ring,
+        show w/6*(6*t)=w*t by ring] at a
+      rw [integral_mul_const,a,mixed,mixed,pow_succ]
+      ring
+    have v : (∫ u, ∫ t, g t u ∂volume ∂μ) = 0 := by
+      apply integral_eq_zero_of_ae
+      filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ)) measurableSet_Ioc] with u hu
+      apply ih
+      push_cast at h
+      have b : |6*u| ≤ 6 := abs_le.mpr ⟨by linarith [hu.1],by linarith [hu.2]⟩
+      have s := abs_sub (w+6*u) (6*u)
+      rw [add_sub_cancel_right] at s
+      linarith
+    rw [← integral_integral_swap hg] at v
+    simp_rw [e] at v
+    rw [integral_const_mul] at v
+    linarith
+
+def profile (t : ℝ) := sinc (3*t)^4 * sinc (t/2)^16
+
+theorem profile_eq (t : ℝ) : profile t = mixed 4 ((1/2)*t) := by
+  rw [profile,mixed,show 6*(1/2*t)=3*t by ring,show (1/2:ℝ)*t=t/2 by ring]
+
+theorem profile_int : Integrable profile volume := by
+  simp_rw [funext profile_eq]
+  exact (integrable_comp_mul_left_iff (mixed 4) (by norm_num : (1/2:ℝ) ≠ 0)).2 (mixed_int 4)
+
+theorem profile_nn (t : ℝ) : 0 ≤ profile t := by unfold profile; positivity
+theorem profile_neg (t : ℝ) : profile (-t) = profile t := by
+  simp only [profile,mul_neg,neg_div,sinc_neg]
+
+theorem profile_band (w : ℝ) (h : 20 ≤ |w|) :
+    (∫ t : ℝ, profile t • Complex.exp (↑(w*t)*Complex.I)) = 0 := by
+  have c : (∫ t : ℝ, cos (w*t)*profile t) = 0 := by
+    have z := Measure.integral_comp_mul_left (fun t => cos (2*w*t)*mixed 4 t) (1/2:ℝ)
+    simp_rw [show ∀ t : ℝ, 2*w*(1/2*t)=w*t by intro t; ring,← profile_eq] at z
+    rw [z,mixed_band 4 _ (by rw [abs_mul]; norm_num;linarith),smul_zero]
+  have v : (∫ t : ℝ, sin (w*t)*profile t) = 0 := by
+    have z := integral_neg_eq_self (fun t : ℝ => sin (w*t)*profile t) volume
+    simp only [mul_neg,sin_neg,profile_neg,neg_mul,integral_neg] at z
+    linarith
+  have hi : Integrable (fun t : ℝ => cos (w*t)*profile t) volume :=
+    profile_int.bdd_mul (c := 1) (by fun_prop) (ae_of_all _ fun _ => abs_cos_le_one _)
+  have u : Integrable (fun t : ℝ => sin (w*t)*profile t) volume :=
+    profile_int.bdd_mul (c := 1) (by fun_prop) (ae_of_all _ fun _ => abs_sin_le_one _)
+  have e (t : ℝ) : profile t • Complex.exp (↑(w*t)*Complex.I) =
+      ↑(cos (w*t)*profile t) + ↑(sin (w*t)*profile t)*Complex.I := by
+    simp only [Complex.real_smul,Complex.exp_mul_I,Complex.ofReal_mul,
+      Complex.ofReal_cos,Complex.ofReal_sin]
+    ring
+  simp_rw [e]
+  rw [integral_add (f := fun t => (↑(cos (w*t)*profile t):ℂ))
+    (g := fun t => ↑(sin (w*t)*profile t)*Complex.I)
+    (hi.ofReal (𝕜 := ℂ)) (u.ofReal.mul_const Complex.I),integral_mul_const,
+    integral_complex_ofReal,integral_complex_ofReal,c,v]
   simp
 
 end Band

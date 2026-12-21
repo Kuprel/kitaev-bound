@@ -98,20 +98,15 @@ variable (C : Pair T) [NeZero N]
 
 theorem arc (a : ℤ) {k n : ℕ} (h : k+n<N) (hn : 1 ≤ n) (hN : 2 < N) :
     Commute (C.p.V a k) (C.q.V (a+k) n) ∧
-    T.S ((1-C.p.V a k)*(1-C.q.V (a+k) n)) ≤ (29*N:ℝ) • T.S (C.h0 0) := by
+    T.S ((1-C.p.V a k)*(1-C.q.V (a+k) n)) ≤ (8000/991*N:ℝ) • T.S (C.h0 0) := by
   refine ⟨C.p.Vcom (fun i hi hk => C.ep_com _ (by omega) (by omega)), ?_⟩
-  have b : C.PinnedBound (N-1) (1/29) := by
-    intro i j hj hj'
-    exact (smul_le_smul_of_nonneg_right (by norm_num : (1/29:ℝ) ≤ 23/660)
-      (C.q.vP ..).one_sub.nonneg).trans (C.directed_gap i j hj (by omega))
-  have z := C.zone a (k:=k) (n:=n) (by omega) hn h (by norm_num) b
-  apply le_of_smul_le_smul_left _ (by norm_num : (0:ℝ)<1/29)
-  rw [← T.S_real,smul_smul,show (1/29:ℝ)*(29*N)=N by ring,← C.sum_H a N]
-  exact T.S_mono (z.trans (C.H_le hN _ (by omega)))
+  have z := C.ordered_cost a hn h
+  rw [mul_smul, ← C.sum_H a N, ← T.S_real]
+  exact T.S_mono (z.trans (smul_le_smul_of_nonneg_left (C.H_le hN _ (by omega)) (by norm_num)))
 
 theorem arc_total (hN : 512 < N) (m n : ℕ) (e : m+1+(n+1)=N)
     (hl : N ≤ 3*(m+1)) (hr : N ≤ 3*(n+1)) :
-    ((997/1000:ℝ)*N-6) • (1:A) - (N:ℝ) • C.groundP ≤ (58*N:ℝ) • T.S (C.h0 0) := by
+    ((997/1000:ℝ)*N-6) • (1:A) - (N:ℝ) • C.groundP ≤ (16000/991*N:ℝ) • T.S (C.h0 0) := by
   let i : ℤ := ↑(m+1)
   have a := C.arc (k:=m+1) (n:=n) 0 (by omega) (by omega) (by omega)
   have b := C.arc (k:=n+1) (n:=m) i (by omega) (by omega) (by omega)
@@ -134,29 +129,35 @@ theorem arc_total (hN : 512 < N) (m n : ℕ) (e : m+1+(n+1)=N)
   apply le_trans _ s
   exact le_of_eq (by rw [groundP]; module)
 
-/-- The two arcs cover the periodic chain, leaving two omitted bond tests.
-Averaging the cuts costs at most six identities before dividing by the length. -/
-theorem ring_gap (hN : 512 < N) (h : T.S (C.h0 0) * C.groundP = 0) :
-    (1/60:ℝ) • (1-C.groundP) ≤ T.S (C.h0 0) := by
+/-- Compress an arc estimate to the orthogonal complement of the two
+vacua. Only the scalar inequality on the coefficients depends on the arc. -/
+theorem gap_from_total (hN : 2 < N) (h : T.S (C.h0 0) * C.groundP = 0)
+    {x y δ : ℝ} (r : x • (1:A) - (N:ℝ) • C.groundP ≤ y • T.S (C.h0 0))
+    (hy : 0 < y) (bound : y * δ ≤ x) :
+    δ • (1-C.groundP) ≤ T.S (C.h0 0) := by
   let E := 1-C.groundP
   let K := T.S (C.h0 0)
   have he : IsStarProjection E := C.gp.one_sub
   have hk : IsSelfAdjoint K :=
-    (show 0 ≤ K from (T.S_zero.symm.le.trans (T.S_mono (C.h0_pos (by omega) _)))).isSelfAdjoint
-  have r := C.arc_total hN (N/2-1) (N-N/2-1) (by omega) (by omega) (by omega)
+    (show 0 ≤ K from (T.S_zero.symm.le.trans (T.S_mono (C.h0_pos hN _)))).isSelfAdjoint
   have g := star_left_conjugate_le_conjugate r E
-  have z : E * C.groundP = 0 := by rw [show E=1-C.groundP by rfl,sub_mul,one_mul,pm C.gp,sub_self]
-  have right : K * E = K := by rw [show E=1-C.groundP by rfl,mul_sub,mul_one,
-    show K*C.groundP=0 from h,sub_zero]
+  have z : E * C.groundP = 0 := by dsimp [E]; rw [sub_mul, one_mul, pm C.gp, sub_self]
+  have right : K * E = K := by dsimp [E, K]; rw [mul_sub, mul_one, h, sub_zero]
   have left : E * K = K := by simpa only [star_mul,hk.star_eq,ps he] using congrArg star right
-  change star E * _ * E ≤ star E * ((58*N:ℝ) • K) * E at g
-  rw [ps he,mul_sub E,mul_smul_comm,mul_smul_comm,mul_one,z,smul_zero,sub_zero,smul_mul_assoc,
-    pm he,mul_smul_comm,left,smul_mul_assoc,right] at g
-  apply le_of_smul_le_smul_left _ (by positivity : (0:ℝ)<58*N)
+  change star E * _ * E ≤ star E * (y • K) * E at g
+  rw [ps he, mul_sub E, mul_smul_comm, mul_smul_comm, mul_one, z, smul_zero, sub_zero,
+    smul_mul_assoc, pm he, mul_smul_comm, left, smul_mul_assoc, right] at g
+  apply le_of_smul_le_smul_left _ hy
   rw [smul_smul]
-  apply le_trans _ g
+  exact (smul_le_smul_of_nonneg_right bound he.nonneg).trans g
+
+/-- The two arcs cover the periodic chain, leaving two omitted bond tests.
+Averaging the cuts costs at most six identities before dividing by the length. -/
+theorem ring_gap (hN : 512 < N) (h : T.S (C.h0 0) * C.groundP = 0) :
+    (1/60:ℝ) • (1-C.groundP) ≤ T.S (C.h0 0) := by
+  have total := C.arc_total hN (N/2-1) (N-N/2-1) (by omega) (by omega) (by omega)
   have hn : (512:ℝ) < N := by exact_mod_cast hN
-  exact smul_le_smul_of_nonneg_right (by linarith) he.nonneg
+  exact C.gap_from_total (by omega) h total (by positivity) (by linarith)
 
 end Pair
 

@@ -14,6 +14,7 @@ open MeasureTheory
 open scoped BigOperators Interval
 
 open Band
+variable [SpectralWeight]
 
 
 /-! ### Linearity, positivity and continuity of the frequency filter -/

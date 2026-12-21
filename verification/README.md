@@ -1,20 +1,35 @@
 # Verification records
 
-The [full proof instructions](../README.md#verify-the-proofs) start from a clean checkout. All endpoint numerators below have denominator 100,000. The [source manifest](sources.sha256) covers the Lean and Python files, C++ checkers, certificate data, search example and pinned build inputs. From the repository root, run `shasum -a 256 -c verification/sources.sha256` or `sha256sum -c verification/sources.sha256`.
+The [full proof instructions](../README.md#verify-the-proofs) start from a clean checkout. The original spin filenames use denominator 100,000. The [source manifest](sources.sha256) covers the Lean and Python files, C++ checkers, certificate data, search example and pinned build inputs. From the repository root, run `shasum -a 256 -c verification/sources.sha256` or `sha256sum -c verification/sources.sha256`.
+
+## Version 1.3.0
+
+| Record | Scope | Where to reproduce |
+| --- | --- | --- |
+| [SpinExtended](SpinExtended.log) | Exact spin inequalities and overlaps through $0.46010005$, with $e>10^{-38}$. | [Spin verifier](../checks/spin/README.md), `--extend` |
+| [GapLean](GapLean.log) | Build, root axiom audit, and negative tests for the restored interval and gap. | [Gap proof](../checks/gap/README.md) |
+| [GapArithmetic](GapArithmetic.log) | Five- and seven-bond tests, nine Gram factors, 4,002 continuation steps, both exponential bounds and 25 regression tests. | [Gap checks](../checks/gap/README.md) |
+| [Majorana](Majorana.log) | All four interval certificates, the table bounds and periodic Pauli tests. | [Appendices H–I](../checks/majorana/README.md) |
+
+Lean verifies the upper bound and the physical gap in [Theorem 1](../Kitaev/Stages/Result.lean) and the fixed-cutoff estimates of [Theorem 5](../Kitaev/SpinGap.lean). The stronger lower bound in Theorem 5, the Majorana result and the analytic Theorems 9–17 have a different scope. The integer and small-size tests verify finite calculations associated with those arguments.
 
 ## Lean 4
+
+The root audit checked 7,645 declarations in 237 modules. The optional replay command below rechecks the safe, nonpartial declarations with the Lean kernel. The root project and the generated spin modules have separate audits.
+
+The [definition of Bounds](Paper.log) covers both strict bounds, the density, the limit and finite-size error, the numerical gap and multiplicity for large rings and a positive gap uniform in all sizes from three onward. [SpinAudit46010](SpinAudit46010.log) applies this definition with lower endpoint $0.4601$.
 
 The [spin audit](../checks/spin/lean/ProofAudit.lean) checks that the named declarations are theorems. It rejects dependencies on any axiom outside `propext`, `Classical.choice` and `Quot.sound`. The statements printed below the audit are the types reported by Lean.
 
 | Record | Result | How to reproduce |
 | --- | --- | --- |
-| [Paper](Paper.log) | [`Theory.KitaevPaper.paper`](../checks/spin/Paper.lean) proves $0.46<p<\tfrac12-\varepsilon$ with $\varepsilon=10^{-6}$, positivity through $0.46$, the least zero, continuity, the zero interval and both finite-size estimates. | Use `--paper` in the [kernel command](../checks/spin/README.md#checking-the-full-result-with-lean). |
-| [SpinAudit46004](SpinAudit46004.log) | A second fourteen-site certificate extends the result to $p>0.46004$. | Replace `--paper` by `--through 46004`. |
-| [SpinAudit46010](SpinAudit46010.log) | The [fifteen-site calculation](../checks/spin/lean/Bound46010.lean) proves $0.4601<p<\tfrac12-\varepsilon$, the zero interval and $e(\alpha)>10^{-55}$ through $0.4601$. | Replace `--paper` by `--through 46010`. |
+| [Paper](Paper.log) | [Bounds and the fourteen-site corollary](../checks/spin/Paper.lean). | `lake env python3 -B checks/spin/kernel.py --through 46001 --jobs 3` |
+| [SpinAudit46004](SpinAudit46004.log) | A second fourteen-site certificate extends the result to $p>0.46004$. | Use `--through 46004`. |
+| [SpinAudit46010](SpinAudit46010.log) | [Theorem 1](../checks/spin/lean/Bound46010.lean) proves $0.4601<p<0.49925$. | `lake env python3 -B checks/spin/kernel.py --through 46010 --jobs 3` |
 | [Ten](Ten.log) | The optional ten-site witness extends positivity through $0.4586$. | Run the [separate ten-site test](../checks/spin/README.md#supplementary-intervals). |
 | [Audit](Audit.log) | The root library includes the upper bound, spin identities and smaller lower-bound certificates through $0.4584$. | `lake env lean checks/Audit.lean` after `lake build`. |
 | [Replay script](../checks/Replay.lean) | This optional command starts with Mathlib and rechecks the declarations of the root library in a separate kernel pass. | `lake env lean --run checks/Replay.lean` after `lake build`. |
-| [Negative](Negative.log) | Lean rejects a changed entry, a changed coupling and a zero Gram factor. Only timing is printed on success. | `time lake env lean checks/Negative.lean` after `lake build`. |
+| [Negative](Negative.log) | Lean rejects altered witnesses, pinning data and invalid continuation steps. | `lake env lean -j1 checks/Negative.lean` |
 
 The fifteen-site calculation goes from $0.4584$ directly to $0.459$ and from $0.46001$ directly to $0.4601$. The ten-site interval through $0.4586$ and the fourteen-site interval through $0.46004$ overlap these steps. The generated modules in `.lake/spin/` have their own audits and are outside the root replay.
 

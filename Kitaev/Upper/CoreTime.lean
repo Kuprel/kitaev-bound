@@ -1,148 +1,148 @@
-import Kitaev.Upper.Excess
-import Kitaev.Upper.LocalFlow
+import Kitaev.Upper.CutRate
+
+/-!
+# Integrating the crossing bound in physical time
+
+On the central interval we use the exact primitive of the exponential.
+Beyond that interval, convexity controls the endpoint of each retained
+window. For discarded windows only the full commutator estimate is needed.
+-/
 
 open Matrix Filter Set Theory Theory.ManyBitPauli UnsolvedTargets UnsolvedTargets.Kitaev
 open scoped ComplexOrder Topology Real Kronecker MatrixOrder Matrix.Norms.L2Operator
 
-namespace Theory.KitaevStrict
-open KitaevBound KitaevLimit
+namespace Theory.KitaevStrict.JW
+open Band Real MeasureTheory
+open scoped Interval
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 
-open MeasureTheory
-open scoped BigOperators Interval
+variable {q t : ℝ} {m : ℕ}
 
-open Band
+theorem chord {x y b : ℝ} (hx : x ≤ b*y) (hp : 0 ≤ b) (hu : b ≤ 1) :
+    exp x - 1 ≤ b*(exp y - 1) := by
+  have h := convexOn_exp.2 (Set.mem_univ y) (Set.mem_univ (0:ℝ)) hp
+    (sub_nonneg.mpr hu) (add_sub_cancel ..)
+  rw [smul_eq_mul,smul_eq_mul,mul_zero,add_zero,smul_eq_mul,smul_eq_mul,exp_zero] at h
+  linarith [exp_le_exp.mpr hx]
 
+def envelope (u : ℝ) := exp (2/25+16/5*(u/400))-1
 
-namespace JW
-variable {N : ℕ} [NeZero N] {s : ℝ} {m : ℕ}
+theorem cross_cost_main (hq : 1 ≤ q) (u : ℝ) :
+    crossCost q (front u) ≤ 1301 * envelope |u| := by
+  have p : 0 < q := one_pos.trans_le hq
+  have h : 2*(front u:ℝ)/(1300*q) ≤ (1/q)*(2/25+16/5*(|u|/400)) := by
+    rw [div_le_iff₀ (by positivity)]
+    field_simp
+    linarith [front_hi u]
+  unfold crossCost envelope
+  have z := chord h (by positivity) ((div_le_one p).mpr hq)
+  have a : 0 ≤ exp (2*(front u:ℝ)/(1300*q))-1 := sub_nonneg.mpr (one_le_exp_iff.mpr (by positivity))
+  apply (mul_le_mul (by linarith : 1300*q+1 ≤ 1301*q) z a (by positivity)).trans_eq
+  field_simp
 
-/-! ### Two shorter radii for the spectral-flow generator -/
+theorem exp_ceiling : exp (802/25) ≤ 90000000000000 := by
+  rw [show (802/25:ℝ)=2/25+↑(32:ℕ)*1 by norm_num,exp_add,exp_nat_mul]
+  apply (mul_le_mul Grid.exp_small
+    (pow_le_pow_left₀ (exp_pos 1).le exp_one_lt_d9.le 32) (by positivity) (by norm_num)).trans
+  norm_num
 
-theorem early (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (hm : 3200 ≤ m)
-    {t : ℝ} (ht : 25/4*|t| ≤ m) :
-    tail m (evolve (H N s) t (residual N)) ≤ 1/20000 := by
-  have v := physical_light hN hs residual_off (residual_norm hN) (by omega : 6 ≤ m) t
-  let n := m+1-24
-  have e : Real.exp (41/10 * |t|) ≤ (2:ℝ)^n := by
-    have a : (3200:ℝ) ≤ m := by exact_mod_cast hm
-    have b : (n:ℝ)+24 = m+1 := by exact_mod_cast (by dsimp [n];omega : n+24=m+1)
-    have c : Real.exp (69/100) ≤ 2 :=
-      (Real.le_log_iff_exp_le (by norm_num)).mp (by linarith [Real.log_two_gt_d9])
-    apply (Real.exp_le_exp.mpr (show 41/10*|t| ≤ (n:ℝ)*(69/100) by linarith)).trans
-    rw [Real.exp_nat_mul]
-    gcongr
-  apply le_of_mul_le_mul_right _ (by positivity : 0 < (2:ℝ)^(m+1))
-  apply v.trans
-  rw [show m+1=n+24 by dsimp [n];omega,pow_add]
-  linarith [Real.exp_pos (41/10 * |t|)]
+theorem cross_cost_far (hq : 1 ≤ q) (ht : 10 ≤ t) (htq : t ≤ 10*q)
+    {u : ℝ} (hu : |u| ≤ 400*t) :
+    crossCost q (front u) ≤ 1301 * (t/10) * 90000000000000 := by
+  have p : 0 < q := one_pos.trans_le hq
+  have a : 0 ≤ t := by linarith
+  have h : 2*(front u:ℝ)/(1300*q) ≤ (t/(10*q))*(802/25) := by
+    field_simp
+    linarith [front_hi u]
+  have z := chord h (by positivity) ((div_le_one (by positivity)).mpr htq)
+  unfold crossCost
+  have b : 0 ≤ exp (2*(front u:ℝ)/(1300*q))-1 := sub_nonneg.mpr (one_le_exp_iff.mpr (by positivity))
+  apply (mul_le_mul (by linarith : 1300*q+1 ≤ 1301*q) z b (by positivity)).trans
+  apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+    (by linarith [exp_ceiling] : exp (802/25)-1 ≤ 90000000000000)
+    (by positivity : 0 ≤ t/(10*q))) (by positivity : 0 ≤ 1301*q)).trans_eq
+  field_simp
 
-theorem pick_time {a : ℝ} (ha : 0 ≤ a) (t : ℝ) :
-    ∃ u : ℝ, |u| ≤ a ∧ |u| ≤ |t| ∧ |t-u| = remain a t := by
-  rcases le_total |t| a with v|v
-  · exact ⟨t,v,le_rfl,by rw [remain,max_eq_left (sub_nonpos.mpr v),sub_self,abs_zero]⟩
-  rw [remain,max_eq_right (sub_nonneg.mpr v)]
-  rcases le_total 0 t with p|p
-  · rw [abs_of_nonneg p] at v ⊢
-    exact ⟨a,(abs_of_nonneg ha).le,by rwa [abs_of_nonneg ha],abs_of_nonneg (sub_nonneg.mpr v)⟩
-  rw [abs_of_nonpos p] at v ⊢
-  refine ⟨-a,by rw [abs_neg,abs_of_nonneg ha],by rwa [abs_neg,abs_of_nonneg ha],?_⟩
-  rw [abs_of_nonpos (by linarith : t- -a ≤ 0)]
-  ring
+theorem full_cost_far (hq : 1 ≤ q) (hm : (m:ℝ) = 140000*q^2)
+    (ht : 10*q ≤ t) {u : ℝ} (hu : |u| ≤ 400*t) :
+    fullCost q m (front u) ≤ 18000*q*t := by
+  rw [fullCost,hm]
+  have hp : 0 ≤ t := by linarith
+  nlinarith [front_hi u,mul_le_mul_of_nonneg_left ht (by linarith : 0 ≤ q),
+    mul_le_mul_of_nonneg_right hq hp,one_le_pow₀ hq (n:=2)]
 
-def allowance (a t : ℝ) := 1/20000*|t| + 1/2*remain a t
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem window_split (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (hm : 3200 ≤ m)
-    {a : ℝ} (ha : 0 ≤ a) (h : 25/4*(timeScale*a) ≤ m) (t : ℝ) :
-    tail m (window (H N s) (residual N) t) ≤ timeScale * allowance a t := by
-  obtain ⟨u,p,q,r⟩ := pick_time ha t
-  have j := tail_interval m (evol_int (H N s) (residual N) 0 (timeScale*u)) (C:=1/20000)
-    (fun v hv => early hN hs hm (by
-      apply le_trans _ h
-      have := timeScale_pos
-      apply mul_le_mul_of_nonneg_left _ (by norm_num)
-      exact (interval_length hv).trans (mul_le_mul_of_nonneg_left p this.le)))
-  have k := tail_interval m (evol_int (H N s) (residual N) (timeScale*u) (timeScale*t))
-    (C:=1/2) (fun v _ => by
-      apply (tail_norm ..).trans
-      rw [evolve_norm (Hself hN _)]
-      exact residual_norm hN)
-  rw [sub_zero,abs_mul,abs_of_pos timeScale_pos] at j
-  rw [← mul_sub,abs_mul,abs_of_pos timeScale_pos,r] at k
-  rw [window,← intervalIntegral.integral_add_adjacent_intervals
-    (evol_int _ _ 0 (timeScale*u)) (evol_int _ _ _ _)]
-  have b (x z : Register N) : tail m (x+z) ≤ tail m x + tail m z := by
-    rw [tail,map_add]
-    exact norm_add_le ..
-  apply (b ..).trans
-  unfold allowance
-  linarith [mul_le_mul_of_nonneg_left q timeScale_pos.le]
+theorem norm_symmetric {F : ℝ → E} {g : ℝ → ℝ} (cg : Continuous g)
+    (b : ∀ u, ‖F u‖ ≤ g |u|) (a : ℝ) :
+    ‖∫ u in 0..a, F u‖ ≤ ∫ u in 0..|a|, g u := by
+  have h (G : ℝ → E) (k : ∀ u, ‖G u‖ ≤ g |u|) :
+      ‖∫ u in 0..|a|, G u‖ ≤ ∫ u in 0..|a|, g u := by
+    apply intervalIntegral.norm_integral_le_of_norm_le (abs_nonneg a)
+      (ae_of_all _ (fun u hu => ?_)) (cg.intervalIntegrable _ _)
+    simpa only [abs_of_pos hu.1] using k u
+  rcases le_total 0 a with p|p
+  · simpa only [abs_of_nonneg p] using h F b
+  have z := h (fun u => F (-u)) (fun u => by simpa only [abs_neg] using b (-u))
+  rw [intervalIntegral.integral_comp_neg,neg_zero,abs_of_nonpos p,neg_neg,
+    intervalIntegral.integral_symm,norm_neg] at z
+  rwa [abs_of_nonpos p]
 
-theorem first_int : Integrable (fun t : ℝ => f t * |t|) volume := by
-  apply moment_int.mono' (f_cont.mul continuous_id.abs).aestronglyMeasurable
-  exact ae_of_all _ fun t => by
-    change ‖f t * |t|‖ ≤ moment t
-    rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (f_nn _) (abs_nonneg _))]
-    exact moment_one t
+variable {N : ℕ} [NeZero N] [CompleteSpace E] {s D : ℝ} {L : Register N →L[ℝ] E}
 
-theorem beyond (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (hm : 3200 ≤ m)
-    {a b : ℝ} (ha : 0 ≤ a) (h : 25/4*(timeScale*a) ≤ m)
-    (hcost : (∫ t, f t * remain a t) ≤ 2*b) :
-    tail m (reduced N s) ≤ (1/20000+b)*timeScale := by
-  have d : Integrable (fun t : ℝ => f t * remain a t) volume := by
-    apply first_int.mono' (f_cont.mul (by unfold remain; fun_prop : Continuous (remain a))).aestronglyMeasurable
-    refine ae_of_all _ fun t => ?_
-    change ‖f t * remain a t‖ ≤ f t * |t|
-    rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (f_nn _) (remain_nn _ _))]
-    exact mul_le_mul_of_nonneg_left (remain_le ha t) (f_nn _)
-  let g (t : ℝ) := 1/20000*(f t*|t|)+1/2*(f t * remain a t)
-  have i : Integrable g volume := (first_int.const_mul _).add (d.const_mul _)
-  have q (t : ℝ) : tail m (f t • window (H N s) (residual N) t) ≤ g t * timeScale := by
-    rw [tail_smul (f_nn t)]
-    exact (mul_le_mul_of_nonneg_left (window_split hN hs hm ha h t) (f_nn t)).trans_eq
-      (by unfold allowance g;ring)
-  have z : 0 ≤ s := hs.1
-  rw [reduced,tail_smul (by positivity)]
-  apply (mul_le_of_le_one_left (tail_nn ..) (inv_le_one_of_one_le₀ (by linarith))).trans
-  apply (tail_int m (drive_int (Hself hN s) (residual N)) (i.mul_const _) q).trans
-  rw [integral_mul_const]
-  apply mul_le_mul_of_nonneg_right _ timeScale_pos.le
-  unfold g
-  rw [integral_add (first_int.const_mul _) (d.const_mul _),integral_const_mul,integral_const_mul]
-  linarith [avg_first]
+theorem window_main (hq : 1 ≤ q) (p : Probe L D (crossCost q))
+    (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (t : ℝ) :
+    ‖L (window (H N s) (residual N) t)‖ ≤ 1044000*D*area |t| := by
+  have hd := p.pos
+  have b (u : ℝ) : ‖L (evolve (H N s) u (residual N))‖ ≤
+      (2004/1000*D*1301)*envelope |u| := by
+    apply (p.physical hN hs u).trans
+    rw [mul_assoc (2004/1000*D)]
+    exact mul_le_mul_of_nonneg_left (cross_cost_main hq u) (by positivity)
+  have c : Continuous envelope := by unfold envelope;fun_prop
+  have a (u : ℝ) : HasDerivAt (fun x => 400*area (x/400)) (envelope u) u := by
+    have v := (hasDerivAt_id' u).div_const (400:ℝ)
+    convert ((area_deriv (u/400)).comp u v).const_mul (400:ℝ) using 1 <;>
+      first | rfl | unfold envelope; ring
+  rw [window,← L.intervalIntegral_comp_comm (evol_int ..)]
+  apply (norm_symmetric (continuous_const.mul c) b _).trans
+  change (∫ u in 0..|timeScale*t|, (2004/1000*D*1301)*envelope u) ≤ _
+  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun u _ => a u) (c.intervalIntegrable _ _),abs_mul,abs_of_pos timeScale_pos,
+    timeScale,show (400:ℝ)* |t|/400 = |t| by ring,zero_div,
+    show area 0=0 by simp [area] ]
+  linarith [mul_nonneg hd (area_nn (abs_nonneg t))]
 
-theorem core_norm (hN : 2 < N) (hs : 0 ≤ s) : ‖reduced N s‖ ≤ 206/1000*timeScale := by
-  have a (t : ℝ) :
-      ‖f t • window (H N s) (residual N) t‖ ≤ 1/2*timeScale*(f t * |t|) := by
-    rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (f_nn _)]
-    apply (mul_le_mul_of_nonneg_left (window_norm (Hself hN _) (residual N) t) (f_nn _)).trans
-    have := timeScale_pos
-    apply (mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_right (residual_norm hN) (by positivity : 0 ≤ timeScale*|t|)) (f_nn _)).trans_eq
-    ring
-  rw [reduced,norm_smul,Real.norm_eq_abs,abs_of_nonneg (by positivity)]
-  apply (mul_le_of_le_one_left (norm_nonneg _) (inv_le_one_of_one_le₀ (by linarith))).trans
-  apply (norm_integral_le_of_norm_le (first_int.const_mul _) (ae_of_all _ a)).trans
-  rw [integral_const_mul]
-  linarith [mul_le_mul_of_nonneg_left avg_first timeScale_pos.le]
+theorem window_far (hq : 1 ≤ q) (p : Probe L D (crossCost q))
+    (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (ht : 10 ≤ |t|) (g : |t| ≤ 10*q) :
+    ‖L (window (H N s) (residual N) t)‖ ≤ 10^19*D*t^2 := by
+  have hd := p.pos
+  have b (u : ℝ) (hu : u ∈ Ι 0 (timeScale*t)) :
+      ‖L (evolve (H N s) u (residual N))‖ ≤
+      2004/1000*D*(1301*(|t|/10)*90000000000000) :=
+    (p.physical hN hs u).trans (mul_le_mul_of_nonneg_left
+      (cross_cost_far hq ht g (interval_length hu)) (by positivity))
+  rw [window,← L.intervalIntegral_comp_comm (evol_int ..)]
+  apply (intervalIntegral.norm_integral_le_of_norm_le_const b).trans
+  rw [sub_zero,abs_mul,abs_of_pos timeScale_pos,timeScale,← sq_abs t]
+  linarith [show 0 ≤ D* |t|^2 by positivity]
 
-theorem core_half (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) :
-    tail 3200 (reduced N s) ≤ 32/1000*timeScale := by
-  apply (beyond hN hs le_rfl (by norm_num : (0:ℝ) ≤ 1/2)
-    (by norm_num [timeScale]) excess_half).trans
-  norm_num [timeScale]
-
-theorem core_one (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) :
-    tail 6400 (reduced N s) ≤ 1/1000*timeScale := by
-  apply (beyond hN hs (by norm_num : 3200 ≤ 6400) zero_le_one
-    (by norm_num [timeScale]) excess_one).trans
-  norm_num [timeScale]
-
-end JW
+theorem window_late (hq : 1 ≤ q) (p : Probe L D (fullCost q m))
+    (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (hm : (m:ℝ) = 140000*q^2)
+    (ht : 10*q ≤ |t|) :
+    ‖L (window (H N s) (residual N) t)‖ ≤ 15000000*q*D*t^2 := by
+  have hd := p.pos
+  have hp : 0 < q := one_pos.trans_le hq
+  have b (u : ℝ) (hu : u ∈ Ι 0 (timeScale*t)) :
+      ‖L (evolve (H N s) u (residual N))‖ ≤ 2004/1000*D*(18000*q* |t|) :=
+    (p.physical hN hs u).trans (mul_le_mul_of_nonneg_left
+      (full_cost_far hq hm ht (interval_length hu)) (by positivity))
+  rw [window,← L.intervalIntegral_comp_comm (evol_int ..)]
+  apply (intervalIntegral.norm_integral_le_of_norm_le_const b).trans
+  rw [sub_zero,abs_mul,abs_of_pos timeScale_pos,timeScale,← sq_abs t]
+  linarith [show 0 ≤ q*D* |t|^2 by positivity]
 
 end
-end Theory.KitaevStrict
-
+end Theory.KitaevStrict.JW

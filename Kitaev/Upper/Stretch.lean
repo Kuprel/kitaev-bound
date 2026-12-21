@@ -23,29 +23,30 @@ variable {N : ℕ} [NeZero N] {s : ℝ}
 
 /-! ### Differentiating the transported Hamiltonian with a scalar factor -/
 
-def extent : ℕ := 393216
-def gain : ℝ := 65536
+def gain : ℝ := 2200
 def stretch (s : ℝ) := 1 + gain*s
 def sample (s : ℝ) := 2*s + gain⁻¹
 def offset (s : ℝ) := s/(2*gain)+s^2/2+gain*s^3/6
 
 lemma gain_pos : 0 < gain := by norm_num [gain]
-lemma extent_big : 2 ≤ extent := by decide
 
-def inputH (N : ℕ) [NeZero N] (s : ℝ) := localH N (sample s) extent
+def inputH (N : ℕ) [NeZero N] (s : ℝ) :=
+  (shift N).t (-12000) (localH N (sample s) extent)
 def portion (N : ℕ) [NeZero N] (s : ℝ) :=
   gain • adj (U N s) (low (H N s) (inputH N s))
 def increment (N : ℕ) [NeZero N] (s : ℝ) := ∫ t in (0:ℝ)..s, portion N t
 
 theorem input_sa (hN : extent < N) (s : ℝ) : IsSelfAdjoint (inputH N s) :=
-  local_sa (by have := extent_big;omega) hN _
+  (local_sa (by have := extent_big;omega) hN _).map ((shift N).t (-12000))
 
 theorem portion_sa (hN : extent < N) (s : ℝ) : IsSelfAdjoint (portion N s) :=
   (IsSelfAdjoint.all _).smul (adj_sa _ (low_sa (Hself (by have := extent_big;omega) _) (input_sa hN _)))
 
 theorem portion_cont (hN : 2 < N) : Continuous (portion N) := by
-  have z : Continuous (inputH N) := (local_cont (show 1 < N by omega) extent).comp
-    (by unfold sample;fun_prop : Continuous sample)
+  have z : Continuous (inputH N) :=
+    (autoL ((shift N).t (-12000))).continuous.comp
+      ((local_cont (show 1 < N by omega) extent).comp
+        (by unfold sample;fun_prop : Continuous sample))
   have a := (path hN).cont
   exact (continuous_const (y:=gain)).smul
     ((a.star.mul (low_joint continuous_H (Hself hN) z)).mul a)
@@ -74,7 +75,7 @@ theorem portion_sum (hN : 2 < N) (s : ℝ) :
       stretch s • (low (moved N s) (tangent N s) + (s*N) • (1:Register N)) +
       ((stretch s^2/(2*gain))*N) • (1:Register N) := by
   rw [portion,Shift.S_real,translate_adj hN,low_translate _ (Hself hN _) (fun _ => Shift.t_S ..),
-    inputH,local_total extent_big,low_adj (Hself hN _) ((path hN).unit _),transported_sample hN]
+    inputH,Shift.S_t,local_total extent_big,low_adj (Hself hN _) ((path hN).unit _),transported_sample hN]
   let L := lowL (moved_sa hN s)
   have hh : L (moved N s) = moved N s := low_fixed (moved_sa hN _) (Commute.refl _)
   have ht : L 1 = 1 := low_fixed (moved_sa hN _) (Commute.one_left _)
@@ -95,8 +96,8 @@ theorem stretch_deriv (s : ℝ) : HasDerivAt stretch gain s := by
 theorem offset_deriv (s : ℝ) : HasDerivAt offset (stretch s^2/(2*gain)) s := by
   unfold offset stretch gain
   have a := (hasDerivAt_id' s)
-  convert ((a.div_const (2*65536:ℝ)).add ((a.pow 2).div_const (2:ℝ))).add
-    (((a.pow 3).const_mul (65536:ℝ)).div_const (6:ℝ)) using 1 <;> first | rfl | norm_num;ring
+  convert ((a.div_const (2*2200:ℝ)).add ((a.pow 2).div_const (2:ℝ))).add
+    (((a.pow 3).const_mul (2200:ℝ)).div_const (6:ℝ)) using 1 <;> first | rfl | norm_num;ring
 
 theorem increment_sum (hN : 2 < N) (s : ℝ) :
     (shift N).S (increment N s) =
@@ -127,16 +128,19 @@ theorem sum_errorSite (hN : 2 < N) (s c : ℝ) :
 theorem errorSite_sa (hN : extent < N) (s c : ℝ) : IsSelfAdjoint (errorSite N s c) :=
   ((IsSelfAdjoint.all _).smul (star_one _)).sub (increment_sa hN s)
 
-theorem sample_mem (hs : s ∈ Icc 0 (1/10000)) : sample s ∈ Icc 0 (1/96) := by
+theorem sample_mem (hs : s ∈ Icc 0 stepSize) : sample s ∈ Icc 0 (1/96) := by
   have a := hs.1
   have b := hs.2
+  unfold stepSize at b
   unfold sample gain
   constructor <;> linarith
 
-theorem small_source (hN : extent < N) (hs : s ∈ Icc 0 (1/10000)) :
+theorem small_source (hN : extent < N) (hs : s ∈ Icc 0 stepSize) :
     (-(gain*5/(((extent:ℝ)+1)^2-4))) • (1:Register N) ≤ portion N s := by
   have k : 2 < N := by have := extent_big;omega
-  have a := low_lower k (local_lower k extent_big hN (sample_mem hs)) s
+  have e₀ := (shift N).t_mono (-12000) (local_lower k extent_big hN (sample_mem hs))
+  rw [Shift.t_real,map_one] at e₀
+  have a := low_lower k e₀ s
   have e := star_left_conjugate_le_conjugate a (U N s)
   change adj (U N s) _ ≤ adj (U N s) _ at e
   rw [adj_smul,adj_fixed ((path k).unit _) (Commute.one_left _)] at e
@@ -144,7 +148,7 @@ theorem small_source (hN : extent < N) (hs : s ∈ Icc 0 (1/10000)) :
   rw [smul_smul,mul_neg,← mul_div_assoc] at t
   exact t
 
-theorem increment_lower (hN : extent < N) (hs : s ∈ Icc 0 (1/10000)) :
+theorem increment_lower (hN : extent < N) (hs : s ∈ Icc 0 stepSize) :
     (-(gain*5/(((extent:ℝ)+1)^2-4))*s) • (1:Register N) ≤ increment N s := by
   have k : 2 < N := by have := extent_big;omega
   let b := (-(gain*5/(((extent:ℝ)+1)^2-4))) • (1:Register N)
@@ -161,4 +165,3 @@ end JW
 
 end
 end Theory.KitaevStrict
-

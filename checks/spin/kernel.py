@@ -151,7 +151,7 @@ class Build:
             self.build(mod)
         for m, lo, hi in STEPS:
             # The last two certificates share a left endpoint. Bound46010
-            # extends the paper directly, without the intermediate test at 46004.
+            # uses 46001 directly, without the optional test at 46004.
             if hi == 46004 and self.args.through == 46010:
                 continue
             self.data(m, lo, hi)
@@ -199,7 +199,7 @@ def main():
         dest="through",
         action="store_const",
         const=46001,
-        help="check the paper's bound p > 0.46 using blocks of at most fourteen sites",
+        help="check p > 0.46 on fourteen sites (use --through 46010 for p > 0.4601)",
     )
     parser.add_argument(
         "--pure", action="store_true", help="use only Python to prepare Gram columns"

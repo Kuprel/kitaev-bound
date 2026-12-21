@@ -9,6 +9,6 @@ Theory.KitaevSpin46004.pauli {α : ℝ} (h : α ∈ Set.Icc 0 0.46004) {E : ℕ 
 Checked Theory.KitaevSpin46004.first_zero_pauli with axioms [propext, Classical.choice, Quot.sound]
 Theory.KitaevSpin46004.first_zero_pauli :
   ∃ p > 0.46004,
-    p < 1 / 2 - Theory.KitaevPaper.ε ∧
+    p < 0.499247 ∧
       IsLeast {α | α ∈ Set.Icc 0 (1 / 2) ∧ Theory.KitaevPauli.restored α} p ∧
-        ∀ α ∈ Set.Icc (1 / 2 - Theory.KitaevPaper.ε / (1 - Theory.KitaevPaper.ε)) (1 / 2), Theory.KitaevPauli.restored α
+        ∀ α ∈ Set.Icc (10000000 / 20030167) (1 / 2), Theory.KitaevPauli.restored α

@@ -62,6 +62,7 @@ theorem block_separated (hp : IsStarProjection p) (v : Separated p E) :
 end Compression
 
 section Uniqueness
+variable [SpectralWeight]
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {p E x : Mat ι}
 
 theorem commutator_control (hp : IsStarProjection p) (h : IsSelfAdjoint E)
@@ -118,8 +119,8 @@ theorem good_closed (hN : 2 < N) : IsClosed {s : ℝ | Good N s} := by
     (continuous_const.mul h).mul continuous_const
   have v := (isClosed_eq ((continuous_const (y := P N)).mul h)
     (h.mul (continuous_const (y := P N)))).inter
-    ((isClosed_le (k (P N)) (continuous_const (y := gap • P N))).inter
-    (isClosed_le (continuous_const (y := (11*gap) • (1-P N))) (k (1-P N))))
+    ((isClosed_le (k (P N)) (continuous_const (y := (gap/10000) • P N))).inter
+    (isClosed_le (continuous_const (y := (100001/10000*gap) • (1-P N))) (k (1-P N))))
   convert v using 1
   ext s
   exact ⟨fun u => ⟨u.1,u.2.small,u.2.large⟩,

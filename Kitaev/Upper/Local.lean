@@ -197,11 +197,11 @@ theorem near_D {a i : ℤ} {m n : ℕ}
   exact Near.one.sub (q.add (((v.mul z).mul v).real _))
 
 theorem near_defect {w : ℕ} :
-    S.Near (-1) (w+259) (S.defect w) := by
-  have E : S.Near (-1) (w+259) (S.endpoint w) :=
+    S.Near (-1) (w+131) (S.defect w) := by
+  have E : S.Near (-1) (w+131) (S.endpoint w) :=
     (S.near_cells (C:=S.p) (Or.inl rfl) (by omega) (by omega)).sub
     (S.near_cells (C:=S.p) (Or.inl rfl) (by omega) (by omega))
-  have D : S.Near (-1) (w+259) (S.D 0 (w+256)) := S.near_D (by omega) (by omega)
+  have D : S.Near (-1) (w+131) (S.D 0 (w+128)) := S.near_D (by omega) (by omega)
   exact (D.real _).sub (E.sub ((D.mul E).mul D))
 
 end System

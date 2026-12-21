@@ -1,4 +1,13 @@
 import Kitaev.Upper.Continuation
+import Kitaev.Upper.GroundSpace
+
+/-!
+# Supersymmetry restoration on a closed interval
+
+Conjugate the isolated block back to the original basis, restore the
+physical normalization and take the thermodynamic limit. The slightly
+longer parameter path supplies a strict upper bound on the first zero.
+-/
 
 open Matrix Filter Set Theory Theory.ManyBitPauli UnsolvedTargets UnsolvedTargets.Kitaev
 open scoped ComplexOrder Topology Real Kronecker MatrixOrder Matrix.Norms.L2Operator
@@ -7,7 +16,6 @@ namespace Theory.KitaevStrict
 open KitaevBound KitaevLimit
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 
 open Band
@@ -15,7 +23,7 @@ namespace JW
 set_option exponentiation.threshold 2048
 variable {N : ℕ} [NeZero N] {s : ℝ}
 
-/-! ### Return to the exact Hamiltonian and ground predicate of U6 -/
+/-! ### The ground space of the periodic Hamiltonian -/
 
 theorem make_ground {α E : ℝ} {w : Register N} (nw : w ≠ 0)
     (ps : 0 ≤ hamiltonian N α - E • (1 : Register N))
@@ -31,39 +39,52 @@ theorem make_ground {α E : ℝ} {w : Register N} (nw : w ≠ 0)
   funext i
   exact congrArg (fun x : Register N => x i j) act
 
-theorem exact_ground (hN : 1073741824 ≤ N) (hs : s ∈ Icc 0 stepSize)
-    {α : ℝ} (e : 2*(1+s)*α = 1) : ground N α ((2*α)^2 * level N s) := by
-  have h : 2 < N := by omega
-  have t := (path h).unit s
-  have w : U N s * P N ≠ 0 := by
-    intro a
-    have k := congrArg (star (U N s) * ·) a
-    rw [← mul_assoc,t.1,one_mul,mul_zero] at k
-    exact P_ne k
-  apply make_ground w
-  · have z : 0 ≤ moved N s - level N s • (1:Register N) :=
-      (smul_nonneg (by have := gap_pos;positivity)
-        (proj (show 1 < N by omega)).one_sub.nonneg).trans (gap_above hN hs)
-    have v : 0 ≤ adj (star (U N s)) (moved N s - level N s • (1:Register N)) :=
-      star_left_conjugate_nonneg z _
-    rw [adj_sub,moved,adj_cancel' t,adj_smul,adj_fixed (adj_star_mem t) (Commute.one_left _)] at v
-    rw [ham_rescale h _ _ e,← smul_smul,← smul_sub]
-    exact smul_nonneg (by positivity) v
-  · have k := congrArg (U N s * ·) (exact_level hN hs)
-    rw [moved,adj,← mul_assoc,← mul_assoc,← mul_assoc,t.2,one_mul,mul_smul_comm,mul_assoc] at k
-    rw [ham_rescale h _ _ e,smul_mul_assoc,k,smul_smul]
+/-- Transport both vacua back to the physical Hamiltonian. This one
+calculation supplies the energy and the gap in the same normalization. -/
+theorem exact_doublet (hN : 2^30 ≤ N) (hs : s ∈ Icc 0 stepSize)
+    {α : ℝ} (e : 2 * (1+s) * α = 1) :
+    GroundDoublet (hamiltonian N α) (adj (star (U N s)) (P N))
+      ((2*α)^2 * level N s) ((2*α)^2 * (41/800)) := by
+  have hn : 2 < N := by omega
+  have hu := (path hn).unit s
+  have hv := adj_star_mem hu
+  have hp := proj (show 1 < N by omega)
+  rw [ham_rescale hn _ _ e]
+  refine ⟨⟨?_, adj_sa _ hp.isSelfAdjoint⟩, ?_, ?_, ?_⟩
+  · change adj _ _ * adj _ _ = _
+    rw [← adj_mul hv, pm hp]
+  · rw [adj, star_star, Matrix.trace_mul_comm, ← mul_assoc, hu.1, one_mul, P,
+      Matrix.trace_add, tr_q, tr_p]
+    norm_num
+  · have act := congrArg (adj (star (U N s))) (exact_level hN hs)
+    rw [adj_mul hv, moved, adj_cancel' hu, adj_smul] at act
+    rw [smul_mul_assoc, act, smul_smul]
+  · have bound : adj (star (U N s)) ((41/4*gap) • (1-P N)) ≤
+        adj (star (U N s)) (moved N s - level N s • (1 : Register N)) :=
+      star_left_conjugate_le_conjugate (gap_above hN hs) _
+    rw [adj_smul, adj_sub, adj_sub, moved, adj_cancel' hu, adj_smul,
+      adj_fixed hv (Commute.one_left _), show 41/4*gap = 41/800 by norm_num [gap] ] at bound
+    rw [← smul_smul, ← smul_smul, ← smul_sub]
+    exact smul_le_smul_of_nonneg_left bound (sq_nonneg _)
+
+theorem exact_ground (hN : 2^30 ≤ N) (hs : s ∈ Icc 0 stepSize)
+    {α : ℝ} (e : 2 * (1+s) * α = 1) : ground N α ((2*α)^2 * level N s) := by
+  have h := exact_doublet hN hs e
+  exact make_ground h.nonzero
+    ((smul_nonneg (by positivity) h.proj.one_sub.nonneg).trans h.gap) h.energy
 
 end JW
 
 /-- The width used in the statement of the theorem. -/
-def epsilonWidth : ℝ := 1/10^6
+def epsilonWidth : ℝ := 1/10^4
 
 /-- Left endpoint of the interval stated in the paper. -/
 def upper : ℝ := 1/2 - epsilonWidth
 
 theorem upper_pos : 0 < upper := by norm_num [upper,epsilonWidth]
 theorem upper_lt : upper < 1/2 := by norm_num [upper,epsilonWidth]
-theorem upper_exact : upper = 1/2 - 1/10^6 := rfl
+theorem upper_exact : upper = 1/2 - 1/10^4 := rfl
+theorem upper_decimal : upper = 0.4999 := by norm_num [upper_exact]
 theorem upper_width : 1/2 - upper = epsilonWidth := sub_sub_cancel _ _
 
 /-- The proof continues to a coupling strictly smaller than the stated endpoint. -/
@@ -71,6 +92,9 @@ def pathLeft : ℝ := 1/(2*(1+JW.stepSize))
 
 theorem path_exact : pathLeft = 1/2 - epsilonWidth/(1-epsilonWidth) := by
   norm_num [pathLeft,JW.stepSize,epsilonWidth]
+
+theorem path_numeric : pathLeft = 1/2 - 1/9999 := by
+  norm_num [path_exact, epsilonWidth]
 
 theorem path_pos : 0 < pathLeft := by norm_num [pathLeft,JW.stepSize]
 
@@ -93,7 +117,7 @@ theorem path_parametrization (ha : α ∈ Icc pathLeft (1/2:ℝ)) :
   ring
 
 /-- On the entire interval the unscaled ring energy decays at least quadratically. -/
-theorem path_rate {N : ℕ} [NeZero N] (hN : 1073741824 ≤ N)
+theorem path_rate {N : ℕ} [NeZero N] (hN : 2^30 ≤ N)
     (ha : α ∈ Icc pathLeft (1/2:ℝ)) {E : ℝ} (g : ground N α E) :
     0 ≤ E ∧ (N:ℝ)^2 * E ≤ (1/2:ℝ)^49 := by
   obtain ⟨s,hs,e⟩ := path_parametrization ha
@@ -109,7 +133,7 @@ theorem path_zero (ha : α ∈ Icc pathLeft (1/2:ℝ)) : densityE α = 0 := by
     tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 3))
   refine le_antisymm (le_of_tendsto_of_tendsto (ring_limit (path_mem ha)) v ?_)
     (density_nonneg (path_mem ha))
-  filter_upwards [eventually_ge_atTop 1073741824] with n hn
+  filter_upwards [eventually_ge_atTop (2^30 : ℕ)] with n hn
   obtain ⟨e,h⟩ := path_rate (by omega) ha (ring_ground α n)
   have k : (1:ℝ) ≤ ((n+3:ℕ):ℝ) := by exact_mod_cast (show 1 ≤ n+3 by omega)
   exact div_le_div_of_nonneg_right
@@ -120,9 +144,7 @@ theorem path_zero (ha : α ∈ Icc pathLeft (1/2:ℝ)) : densityE α = 0 := by
 theorem path_restoration (ha : α ∈ Icc pathLeft (1/2:ℝ)) {E : ℕ → ℝ}
     (g : ∀ n, ground (n+3) α (E n)) :
     Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 0) := by
-  have h : E = ringE α := funext fun n => ground_unique (g n) (ring_ground _ _)
-  rw [h,← path_zero ha]
-  exact ring_limit (path_mem ha)
+  exact path_zero ha ▸ ground_limit (path_mem ha) g
 
 /-- Restrict the extended path to the interval in the theorem. -/
 theorem in_path (ha : α ∈ Icc upper (1/2:ℝ)) : α ∈ Icc pathLeft (1/2:ℝ) :=
@@ -135,7 +157,7 @@ theorem parametrization (ha : α ∈ Icc upper (1/2:ℝ)) :
     ∃ s ∈ Icc 0 JW.stepSize, 2*(1+s)*α = 1 :=
   path_parametrization (in_path ha)
 
-theorem ring_rate {N : ℕ} [NeZero N] (hN : 1073741824 ≤ N)
+theorem ring_rate {N : ℕ} [NeZero N] (hN : 2^30 ≤ N)
     (ha : α ∈ Icc upper (1/2:ℝ)) {E : ℝ} (g : ground N α E) :
     0 ≤ E ∧ (N:ℝ)^2 * E ≤ (1/2:ℝ)^49 :=
   path_rate hN (in_path ha) g
@@ -148,17 +170,31 @@ theorem restoration (ha : α ∈ Icc upper (1/2:ℝ)) {E : ℕ → ℝ}
     Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 0) :=
   path_restoration (in_path ha) g
 
+/-- Vanishing density on the closed interval with decimal endpoints. -/
+theorem zero_from_4999 (ha : α ∈ Icc (0.4999 : ℝ) (1/2)) : densityE α = 0 :=
+  zero_interval (by rwa [upper_decimal])
+
 /-- A zero strictly to the left of the displayed cutoff. -/
 theorem zero_before_upper :
-    ∃ α : ℝ, 0 ≤ α ∧ α < 1/2 - 1/10^6 ∧ densityE α = 0 :=
+    ∃ α : ℝ, 0 ≤ α ∧ α < 1/2 - 1/10^4 ∧ densityE α = 0 :=
   ⟨pathLeft,path_pos.le,path_lt_upper,path_zero ⟨le_rfl,path_lt_half.le⟩⟩
+
+/-- The path supplies a zero above the least one. -/
+theorem least_zero_le {p : ℝ}
+    (h : IsLeast {α : ℝ | α ∈ Icc 0 (1/2 : ℝ) ∧ densityE α = 0} p) : p ≤ pathLeft :=
+  h.2 ⟨⟨path_pos.le, path_lt_half.le⟩, path_zero ⟨le_rfl, path_lt_half.le⟩⟩
+
+/-- The extended path puts the first zero strictly below the decimal cutoff. -/
+theorem least_zero_lt_4999 {p : ℝ}
+    (h : IsLeast {α : ℝ | α ∈ Icc 0 (1/2 : ℝ) ∧ densityE α = 0} p) : p < 0.4999 :=
+  (least_zero_le h).trans_lt (path_lt_upper.trans_eq upper_decimal)
 
 theorem first_zero_le :
     ∃ a : ℝ, π/(π+4) ≤ a ∧ a ≤ upper ∧ densityE a = 0 ∧
       ∀ α : ℝ, 0 ≤ α → α < a → 0 < densityE α := by
-  obtain ⟨a,h,_,z,p⟩ := first_zero
-  exact ⟨a,h,le_of_not_gt (fun t => (p upper upper_pos.le t).ne'
-    (zero_interval ⟨le_rfl,upper_lt.le⟩)),z,p⟩
+  obtain ⟨a, ha, hp⟩ := least_zero
+  exact ⟨a, le_of_not_gt fun h => (density_pos ha.1.1 h).ne' ha.1.2,
+    (least_zero_le ha).trans path_lt_upper.le, ha.1.2, hp⟩
 
 
 end

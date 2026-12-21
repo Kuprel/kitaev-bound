@@ -76,27 +76,34 @@ theorem edge_nil (s : ℝ) : edge N s * edge N s = 0 := by
     _ = edge N s * (q N).vac * ((p N).vac * edge N s) := by rw [edge_left,edge_right]
     _ = 0 := by rw [← mul_assoc,mul_assoc _ (q N).vac,tqp,mul_zero,zero_mul]
 
-theorem edge_sq (hN : 2 < N) (s : ℝ) :
-    (edge N s + star (edge N s)) * (edge N s + star (edge N s)) =
-      ‖edge N s‖^2 • P N := by
-  let v := edge N s
+theorem vacua_square (hN : 2 < N) {v : Register N}
+    (left : (p N).vac * v = v) (right : v * (q N).vac = v) :
+    (v + star v) * (v + star v) = ‖v‖^2 • P N := by
   have a : v * star v = ‖v‖^2 • (p N).vac := by
     have g : star v * (p N).vac = star v := by
-      simpa only [ps (p N).vP_all,star_mul] using! congrArg star (edge_left (N := N) s)
-    have t : (p N).vac * v = v := edge_left s
+      simpa only [ps (p N).vP_all,star_mul] using! congrArg star left
+    have t : (p N).vac * v = v := left
     rw [pow_two,← CStarRing.norm_self_mul_star]
     exact scalar_positive (p N).vP_all pne (system (show 1 < N by omega)).fz.single
       (mul_star_self_nonneg _) (by rw [← mul_assoc,t,mul_assoc,g])
   have b : star v * v = ‖v‖^2 • (q N).vac := by
     have g : (q N).vac * star v = star v := by
-      simpa only [ps (q N).vP_all,star_mul] using! congrArg star (edge_right (N := N) s)
-    have t : v * (q N).vac = v := edge_right s
+      simpa only [ps (q N).vP_all,star_mul] using! congrArg star right
+    have t : v * (q N).vac = v := right
     rw [pow_two,← CStarRing.norm_star_mul_self]
     exact scalar_positive (q N).vP_all qne (system (show 1 < N by omega)).fx.single
       (star_mul_self_nonneg _) (by rw [← mul_assoc,g,mul_assoc,t])
-  have z : v*v=0 := edge_nil s
+  have z : v*v=0 := by
+    calc
+      _ = v * (q N).vac * ((p N).vac * v) := by rw [left,right]
+      _ = 0 := by rw [← mul_assoc,mul_assoc _ (q N).vac,tqp,mul_zero,zero_mul]
   change (v+star v)*(v+star v) = ‖v‖^2 • P N
   rw [add_mul,mul_add,mul_add,z,← star_mul,z,star_zero,zero_add,add_zero,a,b,P,smul_add,add_comm]
+
+theorem edge_sq (hN : 2 < N) (s : ℝ) :
+    (edge N s + star (edge N s)) * (edge N s + star (edge N s)) =
+      ‖edge N s‖^2 • P N :=
+  vacua_square hN (edge_left s) (edge_right s)
 
 theorem level_eq (hN : 2 < N) (h : Good N s) :
     moved N s * P N = level N s • P N := by

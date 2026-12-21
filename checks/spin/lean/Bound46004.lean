@@ -13,11 +13,10 @@ theorem covered : DensityBound 0 0.46004 :=
   toCertificateEndpoint.join Batched46004.bound
 
 theorem first_zero_pauli :
-    ∃ p : ℝ, p > 0.46004 ∧ p < 1/2 - ε ∧
+    ∃ p : ℝ, p > 0.46004 ∧ p < 0.499247 ∧
       IsLeast {α : ℝ | α ∈ Icc 0 (1/2 : ℝ) ∧ KitaevPauli.restored α} p ∧
-      ∀ α ∈ Icc (1/2 - ε/(1-ε) : ℝ) (1/2), KitaevPauli.restored α := by
-  rw [← KitaevStrict.path_exact]
-  exact covered.pauli
+      ∀ α ∈ Icc (10000000/20030167 : ℝ) (1/2), KitaevPauli.restored α :=
+  covered.staged
 
 theorem uniform {α : ℝ} (h : α ∈ Icc 0 (0.46004 : ℝ)) : 1 / 10^55 < densityE α :=
   covered h
@@ -25,7 +24,7 @@ theorem uniform {α : ℝ} (h : α ∈ Icc 0 (0.46004 : ℝ)) : 1 / 10^55 < dens
 theorem pauli {α : ℝ} (h : α ∈ Icc 0 (0.46004 : ℝ)) {E : ℕ → ℝ}
     (g : ∀ n, KitaevPauli.sumGround (n+3) α (E n)) :
     ∃ e : ℝ, Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) ∧ 1 / 10^55 < e :=
-  covered.limit (by norm_num) h fun n => (KitaevPauli.sumGround_iff (by omega) _ _).mp (g n)
+  covered.pauli_limit (by norm_num) h g
 
 end Theory.KitaevSpin46004
 

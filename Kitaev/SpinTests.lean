@@ -206,10 +206,8 @@ theorem restored_iff {α : ℝ} (h : α ∈ Icc 0 (1/2 : ℝ)) :
     restored α ↔ densityE α = 0 := by
   constructor
   · rintro ⟨E, hg, hz⟩
-    have he : E = ringE α := funext fun n =>
-      ground_unique ((sumGround_iff (by omega) _ _).mp (hg n)) (ring_ground α n)
-    rw [he] at hz
-    exact tendsto_nhds_unique (ring_limit h) hz
+    exact tendsto_nhds_unique (ground_limit h fun n =>
+      (sumGround_iff (by omega) _ _).mp (hg n)) hz
   · intro he
     refine ⟨ringE α, fun n => (sumGround_iff (by omega) _ _).mpr (ring_ground _ _), ?_⟩
     exact he ▸ ring_limit h

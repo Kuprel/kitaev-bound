@@ -588,6 +588,13 @@ theorem ring_limit {α : ℝ} (ha : α ∈ Icc 0 (1/2 : ℝ)) :
     Tendsto (fun n => ringE α n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 (densityE α)) :=
   uniform_limit.tendsto_at ha
 
+/-- Ground energies are unique, so the limit applies to any supplied sequence. -/
+theorem ground_limit {α : ℝ} (ha : α ∈ Icc 0 (1/2 : ℝ)) {E : ℕ → ℝ}
+    (h : ∀ n, ground (n+3) α (E n)) :
+    Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 (densityE α)) := by
+  rw [show E = ringE α from funext fun n => ground_unique (h n) (ring_ground α n)]
+  exact ring_limit ha
+
 /-- The thermodynamic-limit clause of U6, with the target's exact indexing. -/
 theorem thermodynamic_limit (α : ℝ) (ha : α ∈ Icc 0 (1/2 : ℝ)) :
     ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, ground (n+3) α (E n)) ∧
@@ -637,23 +644,27 @@ theorem density_pos {α : ℝ} (ha : α ∈ Icc 0 (1/2 : ℝ)) (hlt : α < π / 
   have := sub_pos.mpr hs
   positivity
 
-/-- A first zero exists. This leaves open whether every larger coupling up to
-one half also gives zero density. -/
-theorem first_zero :
-    ∃ a : ℝ, π / (π + 4) ≤ a ∧ a ≤ 1/2 ∧ densityE a = 0 ∧
+/-- The least zero exists by compactness. This argument also gives strict
+positivity to its left, without any assumption on the shape of the zero set. -/
+theorem least_zero :
+    ∃ a : ℝ, IsLeast {α : ℝ | α ∈ Icc 0 (1/2 : ℝ) ∧ densityE α = 0} a ∧
       ∀ α : ℝ, 0 ≤ α → α < a → 0 < densityE α := by
   let Z := Icc 0 (1/2 : ℝ) ∩ densityE ⁻¹' {0}
   have hc : IsClosed Z :=
     density_continuous.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton
   have hk : IsCompact Z := isCompact_Icc.of_isClosed_subset hc inter_subset_left
   have hn : Z.Nonempty := ⟨1/2, ⟨by norm_num, le_rfl⟩, density_half⟩
-  obtain ⟨a, ha, hmin⟩ := hk.exists_isLeast hn
-  have hz : densityE a = 0 := ha.2
-  refine ⟨a, ?_, ha.1.2, hz, ?_⟩
-  · exact le_of_not_gt fun h => (density_pos ha.1 h).ne' hz
-  · intro α h0 hlt
-    have hi : α ∈ Icc 0 (1/2 : ℝ) := ⟨h0, hlt.le.trans ha.1.2⟩
-    exact lt_of_le_of_ne (density_nonneg hi) fun h => hlt.not_ge (hmin ⟨hi, h.symm⟩)
+  obtain ⟨a, ha⟩ := hk.exists_isLeast hn
+  refine ⟨a, ha, ?_⟩
+  intro α h0 hlt
+  have hi : α ∈ Icc 0 (1/2 : ℝ) := ⟨h0, hlt.le.trans ha.1.1.2⟩
+  exact lt_of_le_of_ne (density_nonneg hi) fun h => hlt.not_ge (ha.2 ⟨hi, h.symm⟩)
+
+theorem first_zero :
+    ∃ a : ℝ, π / (π + 4) ≤ a ∧ a ≤ 1/2 ∧ densityE a = 0 ∧
+      ∀ α : ℝ, 0 ≤ α → α < a → 0 < densityE α := by
+  obtain ⟨a, ha, hp⟩ := least_zero
+  exact ⟨a, le_of_not_gt fun h => (density_pos ha.1.1 h).ne' ha.1.2, ha.1.1.2, ha.1.2, hp⟩
 
 /-! ## Finite-chain criteria for the remaining phase question -/
 
@@ -688,9 +699,7 @@ theorem target_iff :
   · rintro ⟨a, hlo, hhi, phases⟩
     refine ⟨a, hlo, hhi, fun α ha => ?_⟩
     obtain ⟨E, e, hE, he, hpos, hz⟩ := phases α ha
-    have h : E = ringE α := funext fun n => ground_unique (hE n) (ring_ground α n)
-    subst E
-    have heq := tendsto_nhds_unique he (ring_limit ha)
+    have heq := tendsto_nhds_unique he (ground_limit ha hE)
     rw [← zero_iff_bounded ha, ← heq]
     exact ⟨hz, fun hzero => le_of_not_gt fun hlt => (hpos hlt).ne' hzero⟩
   · rintro ⟨a, hlo, hhi, phases⟩

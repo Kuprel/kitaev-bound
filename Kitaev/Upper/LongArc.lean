@@ -18,7 +18,6 @@ variable [PartialOrder A] [StarOrderedRing A]
 namespace Cells
 variable (C : Cells T)
 
-
 theorem missing_tests [NeZero N] (a : ℤ) (m k : ℕ) (h : N ≤ 3*(m+1)) (hk : m+k=N) :
     T.S (C.V a m) ≤ (N:ℝ) • C.vac + (3*k:ℝ) • (1:A) := by
   have u : T.S (C.V a m) ≤ T.S (C.V a (m+k)) + (3*k:ℝ) • (1:A) := by
@@ -36,21 +35,6 @@ theorem missing_tests [NeZero N] (a : ℤ) (m k : ℕ) (h : N ≤ 3*(m+1)) (hk :
 
 end Cells
 
-namespace Pair
-variable (C : Pair T) [NeZero N]
-
-theorem ordered_cost (a : ℤ) {k n : ℕ} (hn : 1 ≤ n) (hN : k+n < N) :
-    (1-C.p.V a k)*(1-C.q.V (a+k) n) ≤ (29:ℝ) • C.H a (k+n-1) := by
-  have b : C.PinnedBound (N-1) (1/29) := by
-    intro i j hj hj'
-    exact (smul_le_smul_of_nonneg_right (by norm_num : (1/29:ℝ) ≤ 23/660)
-      (C.q.vP ..).one_sub.nonneg).trans (C.directed_gap i j hj (by omega))
-  have z := C.zone a (k:=k) (n:=n) (by omega) hn hN (by norm_num) b
-  apply le_of_smul_le_smul_left _ (by norm_num : (0:ℝ)<1/29)
-  rwa [smul_smul, show (1/29:ℝ)*29=1 by norm_num,one_smul]
-
-end Pair
-
 section Estimates
 variable {t x l u h : A}
 
@@ -66,13 +50,13 @@ theorem conditioned_cost (pt : IsStarProjection t) (px : IsStarProjection x)
   abel
 
 theorem bump (pt : IsStarProjection t) (tl : Commute t l) (tu : Commute t u)
-    (b : l ≤ u+(1/1024:ℝ) • (1:A)) : t*l ≤ t*u+(1/1024:ℝ) • (1:A) := by
+    (b : l ≤ u+(1/536870912:ℝ) • (1:A)) : t*l ≤ t*u+(1/536870912:ℝ) • (1:A) := by
   have a := mul_ord pt tl (tu.add_right ((Commute.one_right _).smul_right _)) b
   rw [mul_add,mul_smul_comm,mul_one] at a
   exact a.trans (add_le_add le_rfl (smul_le_smul_of_nonneg_left pt.le_one (by norm_num)))
 
 theorem nearly_disjoint (px : IsStarProjection x) (pl : IsStarProjection l)
-    (c : ‖x*l‖ ≤ (1/2:ℝ)^11) : x ≤ (1-l)+(1/1024:ℝ) • (1:A) := by
+    (c : ‖x*l‖ ≤ (1/2:ℝ)^30) : x ≤ (1-l)+(1/536870912:ℝ) • (1:A) := by
   have r := leR (px.isSelfAdjoint.add pl.isSelfAdjoint) (ppbound px pl c)
   apply (le_sub_iff_add_le.mpr r).trans_eq
   module
@@ -86,8 +70,8 @@ variable (C : Pair T) [NeZero N]
 The mismatches are bounded using only short pieces of the Hamiltonian. -/
 theorem mismatch (n : ℕ) (h : n+193=N) :
     C.p.V (-64) 64 * C.q.V (n+64) 64 + (1-C.p.V (-64) 64) * C.p.V 0 64 ≤
-      (29:ℝ) • C.H (n+64) 127 + (29:ℝ) • C.H (-64) 126 +
-      (3/1024:ℝ) • (1:A) := by
+      (8000/991:ℝ) • C.H (n+64) 127 + (8000/991:ℝ) • C.H (-64) 126 +
+      (3/536870912:ℝ) • (1:A) := by
   let T₀ := C.p.V (-64) 64
   let R := C.p.V 0 64
   let L := C.q.V (n+64) 64
@@ -104,28 +88,28 @@ theorem mismatch (n : ℕ) (h : n+193=N) :
   have bd : Commute B D := C.p.Vcom (fun i hi hk => C.ep_com i (by omega) (by omega))
   have te : Commute T₀ E := C.p.Vcom (fun i hi hk => C.ep_com i (by omega) (by omega))
   have tb : Commute T₀ B := C.p.comVV ..
-  have f : ‖B*L‖ ≤ (1/2:ℝ)^11 :=
+  have f : ‖B*L‖ ≤ (1/2:ℝ)^30 :=
     C.p_q (i:=n+64) (by omega) (by omega) (by omega) (by omega) (by omega)
-  have f' : ‖L*B‖ ≤ (1/2:ℝ)^11 := by
+  have f' : ‖L*B‖ ≤ (1/2:ℝ)^30 := by
     rw [← norm_star,star_mul,ps pb,ps pl]; exact f
-  have k : ‖T₀*D‖ ≤ (1/2:ℝ)^11 := by
+  have k : ‖T₀*D‖ ≤ (1/2:ℝ)^30 := by
     have eq : T₀ = C.p.V (n+129) 64 := by
       unfold T₀
       rw [← T.tn (C.p.V (-64) 64),C.p.shiftV,show (N:ℤ)+(-64)=n+129 by omega]
     rw [eq]
     exact C.p_q (i:=n+129) (by omega) (by omega) (by omega) (by omega) (by omega)
-  have v : ‖R*E‖ ≤ (1/2:ℝ)^11 :=
+  have v : ‖R*E‖ ≤ (1/2:ℝ)^30 :=
     C.p_q (i:=0) (by omega) (by omega) (by omega) (by omega) (by omega)
   have a := bump pt lt' (negR tb) (nearly_disjoint pl pb f')
   have b := bump pb.one_sub (negL tb.symm) (negLR bd) (nearly_disjoint pt pd k)
   rw [(negR tb).eq] at a
   have c := bump pt.one_sub (negL (show Commute T₀ R from C.p.comVV ..)) (negLR te)
     (nearly_disjoint pr pe v)
-  have l : (1-B)*(1-D) ≤ (29:ℝ) • C.H (n+64) 127 := by
+  have l : (1-B)*(1-D) ≤ (8000/991:ℝ) • C.H (n+64) 127 := by
     have e := C.ordered_cost (↑n+64) (k:=65) (n:=63) (by omega) (by omega)
     rw [show (n:ℤ)+64+↑(65:ℕ)=n+129 by omega] at e
     exact e
-  have r : (1-T₀)*(1-E) ≤ (29:ℝ) • C.H (-64) 126 := by
+  have r : (1-T₀)*(1-E) ≤ (8000/991:ℝ) • C.H (-64) 126 := by
     have e := C.ordered_cost (-64) (k:=64) (n:=63) (by omega) (by omega)
     rw [show (-64:ℤ)+↑(64:ℕ)=0 by omega] at e
     exact e
@@ -134,14 +118,14 @@ theorem mismatch (n : ℕ) (h : n+193=N) :
 
 theorem long_arc (n : ℕ) (h : n+193=N) (hn : 1 ≤ n) :
     (1:A) ≤ C.p.V 64 n + C.q.V 64 n +
-      ((29:ℝ) • C.H (n+64) 127 + (29:ℝ) • C.H (-64) 126 +
-      (3/1024:ℝ) • (1:A)) + (29:ℝ) • C.H 0 (n+127) := by
+      ((8000/991:ℝ) • C.H (n+64) 127 + (8000/991:ℝ) • C.H (-64) 126 +
+      (3/536870912:ℝ) • (1:A)) + (8000/991:ℝ) • C.H 0 (n+127) := by
   let t := C.p.V (-64) 64
   let x := C.p.V 64 n
   let y := C.q.V 64 n
   let l := C.q.V (n+64) 64
   let r := C.p.V 0 64
-  let H := (29:ℝ) • C.H 0 (n+127)
+  let H := (8000/991:ℝ) • C.H 0 (n+127)
   have pt : IsStarProjection t := C.p.vP ..
   have px : IsStarProjection x := C.p.vP ..
   have py : IsStarProjection y := C.q.vP ..
@@ -175,8 +159,8 @@ theorem long_arc (n : ℕ) (h : n+193=N) (hn : 1 ≤ n) :
     abel
 
 theorem long_total (hN : 65536 ≤ N) (n : ℕ) (h : n+193=N) :
-    ((1021/1024:ℝ)*N-1158) • (1:A) - (N:ℝ) • C.groundP ≤
-      (29*((N:ℝ)+187)) • T.S (C.h0 0) := by
+    ((536870909/536870912:ℝ)*N-1158) • (1:A) - (N:ℝ) • C.groundP ≤
+      (8000/991*((N:ℝ)+187)) • T.S (C.h0 0) := by
   have a := T.S_mono (C.long_arc n h (by omega))
   simp only [T.S_add,T.S_real,T.S_one,C.sum_H] at a
   have b := C.p.missing_tests 64 n 193 (by omega) h
@@ -190,41 +174,28 @@ theorem long_total (hN : 65536 ≤ N) (n : ℕ) (h : n+193=N) :
   module
 
 /-- At large ring sizes the loss at the ends of the long arc is small. -/
-theorem ring_gap_long (hN : 65536 ≤ N) (h : T.S (C.h0 0) * C.groundP = 0) :
-    (1/30:ℝ) • (1-C.groundP) ≤ T.S (C.h0 0) := by
-  let E := 1-C.groundP
-  let K := T.S (C.h0 0)
-  have he : IsStarProjection E := C.gp.one_sub
-  have hk : IsSelfAdjoint K :=
-    (show 0 ≤ K from (T.S_zero.symm.le.trans (T.S_mono (C.h0_pos (by omega) _)))).isSelfAdjoint
-  have r := C.long_total hN (N-193) (by omega)
-  have g := star_left_conjugate_le_conjugate r E
-  have z : E * C.groundP = 0 := by rw [show E=1-C.groundP by rfl,sub_mul,one_mul,pm C.gp,sub_self]
-  have right : K * E = K := by rw [show E=1-C.groundP by rfl,mul_sub,mul_one,
-    show K*C.groundP=0 from h,sub_zero]
-  have left : E * K = K := by simpa only [star_mul,hk.star_eq,ps he] using congrArg star right
-  change star E * _ * E ≤ star E * ((29*(N+187):ℝ) • K) * E at g
-  rw [ps he,mul_sub E,mul_smul_comm,mul_smul_comm,mul_one,z,smul_zero,sub_zero,smul_mul_assoc,
-    pm he,mul_smul_comm,left,smul_mul_assoc,right] at g
-  apply le_of_smul_le_smul_left _ (by positivity : (0:ℝ)<29*(N+187))
-  rw [smul_smul]
-  apply le_trans _ g
-  have hn : (65536:ℝ) ≤ N := by exact_mod_cast hN
-  exact smul_le_smul_of_nonneg_right (by linarith) he.nonneg
+theorem ring_gap_long (hN : 1073741824 ≤ N) (h : T.S (C.h0 0) * C.groundP = 0) :
+    (123874/1000000:ℝ) • (1-C.groundP) ≤ T.S (C.h0 0) := by
+  have total := C.long_total (by omega) (N-193) (by omega)
+  have hn : (1073741824:ℝ) ≤ N := by exact_mod_cast hN
+  exact C.gap_from_total (by omega) h total (by positivity) (by linarith)
 
 end Pair
 
 namespace JW
 variable [NeZero N]
 
-theorem reference_long (hN : 65536 ≤ N) : (1/30:ℝ) • (1-P N) ≤ H N 0 := by
+theorem reference_improved (hN : 1073741824 ≤ N) : (123874/1000000:ℝ) • (1-P N) ≤ H N 0 := by
   rw [H_0 (by omega)]
   apply (system (show 1 < N by omega)).ring_gap_long hN
   rw [← H_0]
   exact annihilate (by omega)
 
+theorem reference_long (hN : 1073741824 ≤ N) : (119/1000:ℝ) • (1-P N) ≤ H N 0 :=
+  (smul_le_smul_of_nonneg_right (by norm_num : (119/1000:ℝ) ≤ 123874/1000000)
+    (proj (by omega)).one_sub.nonneg).trans (reference_improved hN)
+
 end JW
 
 end
 end Theory.KitaevStrict
-

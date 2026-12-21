@@ -1,4 +1,5 @@
 import Kitaev.Upper.Filter
+import Kitaev.Upper.Propagation
 
 open Matrix Filter Set Theory Theory.ManyBitPauli UnsolvedTargets UnsolvedTargets.Kitaev
 open scoped ComplexOrder Topology Real Kronecker MatrixOrder Matrix.Norms.L2Operator
@@ -55,6 +56,7 @@ theorem br_interval {y : ℝ → A} (g : A) {a b : ℝ} (h : IntervalIntegrable 
 end Linear
 
 section Spectral
+variable [SpectralWeight]
 variable {A : Type*} [CStarAlgebra A] {H K x : A}
 
 /-- The low-frequency component. -/

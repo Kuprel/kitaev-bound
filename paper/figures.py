@@ -44,40 +44,44 @@ def line(c, x, y, u, v, color, width=1):
     c.line(x, y, u, v)
 
 
-def bounds(file='bounds', lower=.457):
-    c = figure(file, 85, 'Coupling values on a common linear scale')
+def bounds(file='spin-bounds', lower=.4601, upper=.49925):
+    """Show the two proved intervals on a single linear axis."""
+    c = figure(file, 86, 'Bounds on the first zero of the ground energy density')
 
     def pos(a):
-        return 13 + (a - 0.385) * (415 / 0.115)
+        return 15 + (a - .385) * (415 / .115)
 
-    y = 41
+    y = 42
     line(c, 11, y, pos(.5), y, GREY, 4)
     line(c, 11, y, pos(lower), y, GREEN, 4)
-    path = c.beginPath()
-    path.moveTo(3, y)
-    path.lineTo(13, y+5)
-    path.lineTo(13, y-5)
-    path.close()
+    tip = c.beginPath()
+    tip.moveTo(2, y)
+    tip.lineTo(12, y + 5)
+    tip.lineTo(12, y - 5)
+    tip.close()
     c.setFillColor(GREEN)
-    c.drawPath(path, fill=1, stroke=0)
+    c.drawPath(tip, fill=1, stroke=0)
     for value, number, label, color, up, adjust in [
         (pi/8, '0.3927', 'Prior bound', INK, True, 0),
-        (pi/(pi+4), '0.4399', 'Linear charge', INK, False, -11),
-        (lower, str(lower), 'Proved here', GREEN, True, -12),
-        (.463, '0.463', 'Numerical estimate', RUST, False, 18),
-        (.5, '0.500', 'Exact zero', INK, True, -13),
+        (pi/(pi+4), '0.4399', 'Linear charge', INK, False, -12),
+        (lower, str(lower), 'Positive density', GREEN, True, -15),
+        (.463, '0.463', 'Numerical estimate', RUST, False, 17),
+        (upper, str(upper), 'Zero density', INK, True, -16),
+        (.5, '0.5', 'Solvable point', INK, False, -16),
     ]:
         x = pos(value)
-        sign = 1 if up else -1
+        h = 13 if up else -13
         if value == .463:
             c.setDash(2, 1.5)
-        line(c, x, y, x, y+sign*13, color, 1)
+        line(c, x, y, x, y+h, color, 1)
         c.setDash()
-        c.setStrokeColor(color)
-        c.setFillColor(color if value in (lower, .5) else HexColor('#FFFFFF'))
-        c.circle(x, y, 3.6 if value in (lower, .5) else 2.9, fill=1, stroke=1)
-        text(c, x+adjust, 58 if up else 17, number, 10, color, True)
-        text(c, x+adjust, 71 if up else 5, label, 8.3, color)
+        if value not in (upper, .5):
+            c.setStrokeColor(color)
+            c.setFillColor(color if value == lower else HexColor('#FFFFFF'))
+            c.circle(x, y, 3.3 if value == lower else 2.6, fill=1, stroke=1)
+        text(c, x+adjust, 59 if up else 18, number, 10, color, True)
+        text(c, x+adjust, 72 if up else 6, label, 8.2, color)
+    line(c, pos(upper), y, pos(.5), y, INK, 6)
     c.save()
 
 

@@ -37,11 +37,11 @@ theorem cross (hN : 1 < N) {m : ℕ} (hm : 1024 ≤ m) (hn : 3*m ≤ N)
   exact (norm_mul_le ..).trans
     (mul_le_mul_of_nonneg_left bb (norm_nonneg _))
 
-theorem cross_approx (hN : 1 < N) {m : ℕ} (hm : 1024 ≤ m) (hn : 3*m ≤ N)
-    {x : Register N} (dx : tail (m-1) x ≤ (4*expansion)/weight.w (m-1+1)) (nx : ‖x‖ ≤ 2) :
-    ‖(p N).vac*x*(q N).vac‖ ≤ (4*expansion)*scale^14/(m:ℝ)^14 + 4*(1/2:ℝ)^(m/4) := by
+theorem local_corner {D : ℝ} (hN : 1 < N) {m : ℕ} (hm : 1024 ≤ m) (hn : 3*m ≤ N)
+    {x : Register N} (dx : tail (m-1) x ≤ D) (nx : ‖x‖ ≤ 2) :
+    ‖(p N).vac*x*(q N).vac‖ ≤ D + 4*(1/2:ℝ)^(m/4) := by
   obtain ⟨y,hy,t⟩ := closest (m-1) x
-  have dy := t.le.trans (dx.trans (reciprocal_weight (by omega)))
+  have dy := t.le.trans dx
   have ny : ‖y‖ ≤ 4 := by
     linarith [norm_le_norm_sub_add y x, norm_sub_rev x y, tail_norm (m-1) x]
   apply (norm_le_norm_sub_add _ ((p N).vac*y*(q N).vac)).trans
@@ -50,6 +50,11 @@ theorem cross_approx (hN : 1 < N) {m : ℕ} (hm : 1024 ≤ m) (hn : 3*m ≤ N)
     exact (mul_pn _ (q N).vP_all).trans ((pn_mul (p N).vP_all _).trans dy)
   · exact (cross hN hm hn (hy.near hN (by omega))).trans
       (mul_le_mul_of_nonneg_right ny (by positivity))
+
+theorem cross_approx (hN : 1 < N) {m : ℕ} (hm : 1024 ≤ m) (hn : 3*m ≤ N)
+    {x : Register N} (dx : tail (m-1) x ≤ 2/10^11*(radius:ℝ)^8/(m:ℝ)^8) (nx : ‖x‖ ≤ 2) :
+    ‖(p N).vac*x*(q N).vac‖ ≤ 2/10^11*(radius:ℝ)^8/(m:ℝ)^8 + 4*(1/2:ℝ)^(m/4) :=
+  local_corner hN hm hn dx nx
 
 theorem edge_sum (hN : 2 < N) (s : ℝ) :
     edge N s = -(shift N).S ((p N).vac * adj (U N s) (r N s 0 * parityOp N) * (q N).vac) := by
@@ -60,13 +65,15 @@ theorem edge_sum (hN : 2 < N) (s : ℝ) :
   rw [translate_adj hN,edge,odd,R,mul_assoc]
 
 theorem edge_bound (hN : 2 < N) (hs : s ∈ Icc 0 stepSize)
-    {m : ℕ} (hm : 1024 ≤ m) (hn : 3*m ≤ N) :
-    ‖edge N s‖ ≤ (N:ℝ) * ((4*expansion)*scale^14/(m:ℝ)^14 + 4*(1/2:ℝ)^(m/4)) := by
+    {m : ℕ} (hm : radius ≤ m) (hn : 3*m ≤ N) :
+    ‖edge N s‖ ≤ (N:ℝ) * (2/10^11*(radius:ℝ)^8/(m:ℝ)^8 + 4*(1/2:ℝ)^(m/4)) := by
   have z : ‖r N s 0 * parityOp N‖ ≤ 2 := (normR _ Pi_norm).trans (nr (short hs))
-  have t := moved_tail hN (narrow hs) (short_speed hs) (offr s) z (m-1)
+  obtain ⟨q,hq,eq⟩ := radius_scale hm
+  have t := moved_tail hN hs hq eq (by push_cast;linarith) (offr s) z
+  rw [path_power eq] at t
   rw [edge_sum hN,norm_neg]
   exact ((shift N).S_norm _).trans (mul_le_mul_of_nonneg_left
-    (cross_approx (by omega) hm hn t ((adj_norm ((path hN).unit _) _).le.trans z))
+    (cross_approx (by omega) (by have := radius_big;omega) hn t ((adj_norm ((path hN).unit _) _).le.trans z))
     (by positivity))
 
 theorem edge_decay (hN : 1073741824 ≤ N) (hs : s ∈ Icc 0 stepSize) :
@@ -77,22 +84,21 @@ theorem edge_decay (hN : 1073741824 ≤ N) (hs : s ∈ Icc 0 stepSize) :
     exact_mod_cast (by dsimp [m]; omega : 357913941 ≤ m)
   have p : 0 < (m:ℝ) := by linarith
   have e : (N:ℝ) ≤ 4*m := by exact_mod_cast (by dsimp [m];omega : N ≤ 4*m)
-  have a := edge_bound (show 2 < N by omega) hs hm (by dsimp [m];omega)
-  have he : 0 < expansion := by unfold expansion;positivity
+  have a := edge_bound (show 2 < N by omega) hs (m:=m) (by unfold radius m;omega) (by dsimp [m];omega)
   apply (mul_le_mul_of_nonneg_left a (Nat.cast_nonneg _)).trans
   rw [← mul_assoc, ← pow_two]
   apply (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) e 2)
     (by positivity)).trans
-  have b : (m:ℝ)^2 * ((4*expansion)*scale^14/(m:ℝ)^14) ≤ (1/2:ℝ)^31 := by
-    have f := pow_le_pow_left₀ (by norm_num) v 12
+  have b : (m:ℝ)^2 * (2/10^11*(radius:ℝ)^8/(m:ℝ)^8) ≤ (1/2:ℝ)^31 := by
+    have f := pow_le_pow_left₀ (by norm_num) v 6
     field_simp
-    norm_num [scale,reach,expansion] at f ⊢
+    norm_num [radius] at f ⊢
     linarith
   have k := System.poly_exp hm
   linarith
 
 theorem level_small (hN : 1073741824 ≤ N) (hs : s ∈ Icc 0 stepSize) :
-    level N s ≤ gap/2 := by
+    level N s ≤ gap/20000 := by
   have n : (16:ℝ) ≤ N := by exact_mod_cast (by omega : 16 ≤ N)
   have a : ‖edge N s‖ ≤ (1/2:ℝ)^26 := by
     linarith [edge_decay hN hs,mul_le_mul_of_nonneg_right n (norm_nonneg (edge N s))]
@@ -100,7 +106,6 @@ theorem level_small (hN : 1073741824 ≤ N) (hs : s ∈ Icc 0 stepSize) :
   nlinarith [norm_nonneg (edge N s)]
 
 end JW
-
 
 
 end

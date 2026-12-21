@@ -1,16 +1,29 @@
 import Kitaev.Reduced
 import Kitaev.SpinResult
+import Kitaev.SpinGap
+import Kitaev.Stages.Result
+import Kitaev.Gapless
+import Kitaev.Response
 
 /-!
 # Supersymmetry restoration in the periodic interacting Kitaev chain
 
-The root build proves `Theory.KitaevSpin.first_zero_pauli` in spin variables.
-`Theory.KitaevSpin.first_zero_strict` uses the original energy density.
-`Theory.KitaevSpin.first_zero_target` uses finite-ring ground energies.
-`Theory.KitaevStrict.zero_interval` proves vanishing on the terminal interval.
-`Theory.KitaevSpin.positive` proves positivity through 0.4584.
+The root build proves 0.4584 < p < 0.499247 for the first zero in spin
+variables (`Theory.KitaevSpin.first_zero_staged`). To replace 0.4584 by 0.4601,
+run `lake env python3 -B checks/spin/kernel.py --through 46010 --jobs 4`.
+The fourteen-site version uses `--paper` and gives 0.46 < p.
 
-Running checks/spin/kernel.py --paper from the Lake environment checks
-the larger certificates and proves both strict inequalities in
-`Theory.KitaevPaper.paper`. See checks/spin/Paper.lean.
+`Theory.KitaevStrict.span_499247` gives zero density from 10000000/20030167
+through 1/2, including both endpoints. The gap exceeds 0.00501 above a ground
+doublet for N ≥ 2^30. See `Kitaev/Stages/Milestones.lean` for the eight nested
+intervals and `Kitaev/Stages/Result.lean` for decimal bounds, the width
+ε = 3/4000, and the uniform positive gap for all N ≥ 3.
+The shorter fixed-scale argument is in `Kitaev/Upper`.
+
+`Theory.KitaevPauli.finite_doublet` proves strict positivity and multiplicity
+two for the finite-ring ground energy at interior couplings for N ≥ 3.
+`Theory.KitaevPauli.gapless` proves gap closure where the density is positive.
+`Theory.KitaevPauli.restored_of_gap` gives a sufficient spectral condition for
+restoration. `Theory.KitaevPauli.Response.interval_iff` reduces restoration
+on an interval to a bound on a local spin average on a dense set.
 -/

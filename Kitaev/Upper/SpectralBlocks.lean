@@ -13,6 +13,7 @@ noncomputable section
 open MeasureTheory
 open scoped Interval
 open Band
+variable [SpectralWeight]
 
 /-! ### Spectral matrix elements and the cutoff -/
 
@@ -101,13 +102,13 @@ section Splitting
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
 structure Separated (p E : A) : Prop where
-  small : p*E*p ≤ gap • p
-  large : (11*gap) • (1-p) ≤ (1-p)*E*(1-p)
+  small : p*E*p ≤ (gap/10000) • p
+  large : (100001/10000*gap) • (1-p) ≤ (1-p)*E*(1-p)
 
 variable {p E l r : A} {a b : ℝ}
 
 theorem left_bound (hp : IsStarProjection p) (v : Separated p E)
-    (h : l*E = a • l) (k : l*p=l) (e : l ≠ 0) : a ≤ gap := by
+    (h : l*E = a • l) (k : l*p=l) (e : l ≠ 0) : a ≤ gap/10000 := by
   have w : 0 < l * star l := lt_of_le_of_ne (mul_star_self_nonneg _) (by
     intro c;exact e ((CStarRing.mul_star_self_eq_zero_iff _).mp c.symm))
   have b : p * star l = star l := by simpa only [star_mul,ps hp] using congrArg star k
@@ -117,7 +118,7 @@ theorem left_bound (hp : IsStarProjection p) (v : Separated p E)
   exact (smul_le_smul_iff_of_pos_right w).mp z
 
 theorem right_bound (hp : IsStarProjection p) (v : Separated p E)
-    (h : E*r = b • r) (k : (1-p)*r=r) (e : r ≠ 0) : 11*gap ≤ b := by
+    (h : E*r = b • r) (k : (1-p)*r=r) (e : r ≠ 0) : 100001/10000*gap ≤ b := by
   have w : 0 < star r * r := lt_of_le_of_ne (star_mul_self_nonneg _) (by
     intro c;exact e ((CStarRing.star_mul_self_eq_zero_iff _).mp c.symm))
   have a : star r * (1-p) = star r := by

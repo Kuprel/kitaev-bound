@@ -1,5 +1,5 @@
 import ProofAudit
-import Kitaev.SpinBase
+import Kitaev.Stages.Result
 import Interval45900
 import Interval45950
 import Interval45980
@@ -10,17 +10,14 @@ import Interval46001
 
 `DensityBound x y` says the density exceeds 10⁻⁵⁵ everywhere on [x,y].
 Each interval has already been checked at both ends with the same witness.
-Only the four joins and a restriction to the stated endpoint remain.
+The four joins below suffice for the fourteen-site result. The fifteen-site
+case in Bound46010.lean adds a final interval and uses the same upper bound.
 -/
 
 set_option autoImplicit false
 namespace Theory.KitaevPaper
 open Filter Set UnsolvedTargets.Kitaev KitaevBound KitaevLimit KitaevSpin
 open scoped Topology
-
-noncomputable abbrev ε := KitaevStrict.epsilonWidth
-
-theorem epsilon_value : ε = 1 / 10^6 := rfl
 
 /-- The root library covers the first four intervals. The next four
 use blocks of eleven, twelve, thirteen and fourteen sites. -/
@@ -41,55 +38,55 @@ theorem pauli_zero_gt_46 {p : ℝ} (hp : 0 ≤ p) (hz : KitaevPauli.restored p) 
   lower.pauli_zero_gt (by norm_num) hp hz
 
 theorem first_zero_pauli :
-    ∃ p : ℝ, p > 0.46 ∧ p < 1/2 - ε ∧
+    ∃ p : ℝ, p > 0.46 ∧ p < 0.499247 ∧
       IsLeast {α : ℝ | α ∈ Icc 0 (1/2 : ℝ) ∧ KitaevPauli.restored α} p ∧
-      ∀ α ∈ Icc (1/2 - ε/(1-ε) : ℝ) (1/2), KitaevPauli.restored α := by
-  rw [← KitaevStrict.path_exact]
-  exact lower.pauli
+      ∀ α ∈ Icc (10000000/20030167 : ℝ) (1/2), KitaevPauli.restored α :=
+  lower.staged
 
 /-- The same density bound holds for any sequence of Pauli ground energies. -/
 theorem pauli {α : ℝ} (h : α ∈ Icc 0 (0.46 : ℝ)) {E : ℕ → ℝ}
     (g : ∀ n, KitaevPauli.sumGround (n+3) α (E n)) :
     ∃ e : ℝ, Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) ∧ 1 / 10^55 < e :=
-  lower.limit (by norm_num) h fun n => (KitaevPauli.sumGround_iff (by omega) _ _).mp (g n)
+  lower.pauli_limit (by norm_num) h g
 
-/-- Theorem 1, with the finite-size error and the quantitative lower bound. -/
-theorem paper :
-    ∃ (e : ℝ → ℝ) (p : ℝ), p > 0.46 ∧ p < 1/2 - ε ∧
+/-- Bounds in the normalization of the periodic spin Hamiltonian.
+The same statement applies to each certified lower endpoint. -/
+def Bounds (b : ℝ) : Prop :=
+    ∃ (e : ℝ → ℝ) (p : ℝ), b < p ∧ p < 0.49925 ∧
       IsLeast {α : ℝ | α ∈ Icc 0 (1/2 : ℝ) ∧ e α = 0} p ∧
       ContinuousOn e (Icc 0 (1/2 : ℝ)) ∧
-      (∀ α ∈ Icc 0 (0.46 : ℝ), 1 / 10^55 < e α) ∧
+      (∀ α ∈ Icc 0 b, 1 / 10^55 < e α) ∧
       (∀ α ∈ Icc 0 (1/2 : ℝ),
         (∃ E : ℕ → ℝ, ∀ n, KitaevPauli.sumGround (n+3) α (E n)) ∧
         ∀ E : ℕ → ℝ, (∀ n, KitaevPauli.sumGround (n+3) α (E n)) →
           Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 (e α)) ∧
           ∀ n, |E n / ((n+3 : ℕ) : ℝ) - e α| ≤ Real.sqrt 2 * α / ((n+3 : ℕ) : ℝ)) ∧
-      (∀ α ∈ Icc (1/2 - ε/(1-ε) : ℝ) (1/2), e α = 0 ∧
+      (∀ α ∈ Icc (0.49925 : ℝ) (1/2), e α = 0 ∧
         ∀ (N : ℕ) [NeZero N], 2^30 ≤ N → ∀ E : ℝ, KitaevPauli.sumGround N α E →
-          0 ≤ E ∧ E ≤ (1/2 : ℝ)^49 / (N : ℝ)^2) := by
-  rw [← KitaevStrict.path_exact]
-  obtain ⟨p, lo, hi, least⟩ := lower.least
-  refine ⟨densityE, p, lo, hi.trans_lt KitaevStrict.path_lt_upper, least,
-    density_continuous, fun _ ha => uniform ha, ?_, ?_⟩
-  · intro α ha
-    refine ⟨⟨ringE α, fun n => (KitaevPauli.sumGround_iff (by omega) _ _).mpr
-      (ring_ground α n)⟩, ?_⟩
-    intro E g
-    have he : E = ringE α := funext fun n =>
-      ground_unique ((KitaevPauli.sumGround_iff (by omega) _ _).mp (g n)) (ring_ground α n)
-    rw [he]
-    exact ⟨ring_limit ha, fun n => KitaevPauli.spin_error ha n
-      ((KitaevPauli.spinGround_iff _ _ _).mpr (ring_ground α n))⟩
-  · intro α ha
-    refine ⟨KitaevStrict.path_zero ha, ?_⟩
-    intro N inst hN E g
-    have b := KitaevStrict.path_rate (N := N) hN ha
-      ((KitaevPauli.sumGround_iff (by omega) _ _).mp g)
-    exact ⟨b.1, (le_div_iff₀ (by positivity)).2 ((mul_comm _ _).trans_le b.2)⟩
+          (0 ≤ E ∧ (N : ℝ)^2 * E ≤ (1/2 : ℝ)^49) ∧
+          Module.finrank ℂ (Module.End.eigenspace (KitaevPauli.spinSum N α).toLin' (E : ℂ)) = 2 ∧
+          ∀ L : ℝ, L ≠ E → Module.End.HasEigenvalue (KitaevPauli.spinSum N α).toLin' (L : ℂ) →
+            E + 0.00628 < L) ∧
+      (∃ δ : ℝ, 0 < δ ∧ ∀ α ∈ Icc (0.49925 : ℝ) (1/2),
+        ∀ (N : ℕ) [NeZero N], 2 < N → KitaevPauli.Separated N α δ)
+
+theorem combine {b : ℝ} (hb : DensityBound 0 b) : Bounds b := by
+  obtain ⟨p, lo, _, least⟩ := hb.least
+  obtain ⟨δ, hδ, hgap⟩ := KitaevStrict.span_49925.all_sizes
+  refine ⟨densityE, p, lo, KitaevStrict.least_zero_lt_49925 least, least,
+    density_continuous, fun _ ha => hb ha, pauli_estimates,
+    fun _ ha => ⟨KitaevStrict.zero_from_49925 ha,
+      (KitaevPauli.restored_and_gapped_49925 ha).2⟩, δ, hδ, ?_⟩
+  intro α ha
+  exact hgap α ⟨(by norm_num : (10000000/20030047 : ℝ) ≤ 0.49925).trans ha.1, ha.2⟩
+
+/-- Fourteen-site corollary. -/
+theorem paper : Bounds 0.46 := combine lower
 
 end Theory.KitaevPaper
 
-#audit_theorem Theory.KitaevPaper.epsilon_value
+#print Theory.KitaevPaper.Bounds
+#audit_theorem Theory.KitaevPaper.combine
 #audit_theorem Theory.KitaevPaper.toCertificateEndpoint
 #audit_theorem Theory.KitaevPaper.uniform
 #audit_theorem Theory.KitaevPaper.pauli
