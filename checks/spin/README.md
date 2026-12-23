@@ -99,7 +99,7 @@ $$
  a+\alpha^2/2-\sqrt{2}\,\alpha\le a'\le a+\alpha^2/2.
 $$
 
-Here is the spin argument behind both inequalities, also proved in [SpinEstimate](../../Kitaev/SpinEstimate.lean). Write $[W,V]_+=(WV+VW)/2$, $F_j=Z_{\lt j}X_j$, $G_j=Z_{\lt j}X_{j+1}$ for $j<L-1$ and $G_{L-1}=X_0Z_{L-1}$. If the added link is $V=G_x$, the Pauli signs give
+Here is the spin argument behind both inequalities, also proved in [SpinEstimate](../../Kitaev/SpinEstimate.lean). Write $`[W,V]_+=(WV+VW)/2`$, $F_j=Z_{\lt j}X_j$, $G_j=Z_{\lt j}X_{j+1}$ for $j<L-1$ and $G_{L-1}=X_0Z_{L-1}$. If the added link is $V=G_x$, the Pauli signs give
 
 $$
  [W,V]_+=\big((1-\alpha)(F_x+F_{x+1})+\alpha(G_{x-1}+G_{x+1})\big)V .
@@ -174,7 +174,7 @@ $$
 
 It satisfies all three anticommutation conditions. Its norm is at most the sum of the maximum absolute row sums of $U$ and $S$, since each row of $C$ contains exactly one copy of the corresponding row of $S$ with zeros inserted.
 
-Define $K=[R_{m+1},C\otimes I]_+$. For the boundary in (1) take $K+B\otimes I$. The first term of $A$ gives $[R_{m+1},U\otimes I]_+\otimes I$ by right extension. For the second use $R_{m+2}=Z\otimes R_{m+1}+(1-\alpha)X_0+\alpha X_1$. The three contributions are $I\otimes K$, zero, and $\alpha Z\otimes[X_0,C]_+\otimes I$. The boundary difference replaces $I\otimes K$ by $K\otimes I$. Thus the left side of (1) is $T\otimes I$ with
+Define $`K=[R_{m+1},C\otimes I]_+`$. For the boundary in (1) take $K+B\otimes I$. The first term of $A$ gives $`[R_{m+1},U\otimes I]_+\otimes I`$ by right extension. For the second use $R_{m+2}=Z\otimes R_{m+1}+(1-\alpha)X_0+\alpha X_1$. The three contributions are $I\otimes K$, zero, and $`\alpha Z\otimes[X_0,C]_+\otimes I`$. The boundary difference replaces $I\otimes K$ by $K\otimes I$. Thus the left side of (1) is $T\otimes I$ with
 
 $$
  T=[R_{m+1},(U+C)\otimes I]_+

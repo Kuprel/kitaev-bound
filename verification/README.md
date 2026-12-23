@@ -15,7 +15,7 @@ The root library, the [lower bound](../checks/spin/README.md), the [upper bound]
 | [Audit](Audit.log) | The root library: 8,268 declarations in 159 modules. It includes the general parts of the upper bound and of the gap, the spin identities and the smaller lower-bound certificates through $0.4584$. | `lake env lean -j1 checks/Audit.lean` after `lake build` |
 | [Negative](Negative.log) | Lean rejects altered witnesses. The three parts run their own tests of this kind. | `lake env lean -j1 checks/Negative.lean` |
 | [Replay](Replay.log) | A second pass of the kernel over the root library, starting with Mathlib, over all generated modules of the upper bound and of the gap and over the files that join the results. | `lake env lean --run checks/Replay.lean`, then `leanchecker` for each module |
-| [Ten](Ten.log) | The optional ten-site witness extends positivity through $0.4586$. This record is from version 1.2.0, where the conclusion was stated differently. The witness has not changed since. | Run the [separate ten-site test](../checks/spin/README.md#supplementary-intervals). |
+| [Ten](Ten.log) | The optional ten-site witness extends positivity through $0.4586$. | Run the [separate ten-site test](../checks/spin/README.md#supplementary-intervals). |
 
 The fifteen-site calculation goes from $0.4584$ directly to $0.459$ and from $0.46001$ directly to $0.4601$. The ten-site interval through $0.4586$ and the fourteen-site interval through $0.46004$ overlap these steps.
 

@@ -1,6 +1,7 @@
+To save time, Lean compiled Kitaev.SpinTen without its kernel check. The kernel then checked all 398
+declarations, 389 of them theorems, in 28 parallel processes and accepted every one. Then
+checks/spin/Ten.lean:
+
 'Theory.KitaevSpin.ten_first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 Theory.KitaevSpin.ten_first_zero :
-  ∃ a,
-    0.4586 < a ∧
-      a < 1 / 2 - Theory.KitaevStrict.epsilonWidth ∧
-        Theory.KitaevLimit.densityE a = 0 ∧ ∀ (α : ℝ), 0 ≤ α → α < a → 0 < Theory.KitaevLimit.densityE α
+  ∃ p > 0.4586, IsLeast {α | α ∈ Set.Icc 0 (1 / 2) ∧ Theory.KitaevLimit.densityE α = 0} p

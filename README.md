@@ -155,7 +155,7 @@ Put $L_j=-Z_j$ and call the site $j$ empty if $L_j=1$. If an odd number of sites
 
 A [reflection of the ring](Kitaev/Gap/Refl.lean) exchanges $L_j$ with $J_{-1-j}$ and one parity sector with the other. In the other sector there are therefore few runs of bonds with $J=1$. But [every state of low energy](Kitaev/Gap/RawI.lean) has many runs of one of the two kinds, and the charge, which maps one sector to the other, [hardly changes their number](Kitaev/Gap/Trans.lean). These statements leave [no eigenvalue](Kitaev/Gap/RingMain.lean) between $K/N$ and a fixed constant.
 
-At $\alpha=1/2$ the two ground states are product states and [all other energies are at least $1/60$](Kitaev/Gap/AtHalf.lean) for $N>512$. The eigenvalues move continuously with the coupling and [cannot cross the window](Kitaev/Gap/Count.lean). So exactly two of them stay below it on the whole interval.
+At $\alpha=1/2$ the two ground states are product states, and for $N>512$ [all other energies](Kitaev/Gap/AtHalf.lean) are at least $1/60$. The eigenvalues move continuously with the coupling and [cannot cross the window](Kitaev/Gap/Count.lean). So exactly two of them stay below it on the whole interval.
 
 ### Lower bound
 
