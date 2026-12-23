@@ -1,0 +1,13 @@
+W062: 368 matrix inequalities at ε = 31/500
+W058: 368 matrix inequalities at ε = 29/500
+W047: 368 matrix inequalities at ε = 47/1000
+W032: 332 matrix inequalities at ε = 13/400
+W016: 260 matrix inequalities at ε = 33/2000
+W000: 224 matrix inequalities at ε = 0
+N062: 122 matrix inequalities at ε = 31/500
+N043: 101 matrix inequalities at ε = 43/1000
+N000: 65 matrix inequalities at ε = 0
+The averages of neighboring certificates cover 0 <= ε <= 31/500.
+The first table and 8 doublings are correct for all cells.
+2208 matrix inequalities and all tables are correct.
+The square of the signed charge is at least 1/1000 for 0 < ε <= 31/500.

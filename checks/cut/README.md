@@ -30,3 +30,13 @@ The [driver](../theorem1.py) writes 210 Lean files to `.lake/theorem1/` and chec
 * [Pack](../../Kitaev/Cut/Pack.lean) and [Level](../../Kitaev/Cut/Level.lean) justify the table tests. Rows of 200 cells are compared at once by a single subtraction. [Top](../../Kitaev/Cut/Top.lean) treats all scales above the last table.
 * [Zero](lean/Zero.lean) joins everything. It proves `square_lower`, which is Theorem B, and `density_zero_range`.
 * [RejectCut](lean/RejectCut.lean) changes couplings, constants, matrix entries and table entries and confirms that the tests fail.
+
+## Checking without Lean
+
+[verify.py](verify.py) tests the certificates with exact integers and fractions. It needs only Python 3.10 or newer.
+
+```sh
+python3 -B checks/cut/verify.py
+```
+
+The program builds the 2,208 matrix inequalities of Appendix A and all inequalities between the tables of Appendix B from their formulas in the paper. It also checks that neighboring certificates cover the couplings between them. It shares only the certificates with the scripts above. This takes about two minutes of processor time. The matrix test is the one described at the end of Appendix A. [test_verify.py](../test_verify.py) changes one number at a time and confirms that the program rejects the result. Why the inequalities imply the bound is explained in the paper and proved in Lean.

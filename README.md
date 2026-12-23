@@ -114,9 +114,14 @@ python3 -B checks/spin/verify.py --through 46010
 python3 -B checks/spin/test_block.py
 python3 -B checks/spin/make_lean.py --check
 python3 -B checks/kitaev/make_lean.py --check
+python3 -B checks/cut/verify.py
+python3 -B checks/gap/verify.py
+python3 -B checks/test_verify.py
 ```
 
-These programs repeat some of the finite tests with integer and rational arithmetic, independently of Lean. The first two check the intervals of the lower bound and run regression tests. The next two regenerate the smaller Lean data modules in memory and compare them byte for byte with the committed sources. The fourth command also checks the six- and seven-site inequalities by integer elimination in the original encoding. See the [spin certificates](checks/spin/README.md), the [original certificates](checks/kitaev/README.md) and the [verification logs](verification/). The certificates for the upper bound and for the gap are checked by Lean only.
+These programs repeat finite tests with integer and rational arithmetic, independently of Lean. The first two check the intervals of the lower bound and run regression tests. The next two regenerate the smaller Lean data modules in memory and compare them byte for byte with the committed sources. The fourth command also checks the six- and seven-site inequalities by integer elimination in the original encoding. See the [spin certificates](checks/spin/README.md), the [original certificates](checks/kitaev/README.md) and the [verification logs](verification/).
+
+The last three programs need only Python. They check all certificates for the [upper bound](checks/cut/README.md#checking-without-lean) and for the [gap](checks/gap/README.md#checking-without-lean) and confirm that changed certificates are rejected. Together they take about ten minutes of processor time and use all cores.
 
 ## How the proofs work
 

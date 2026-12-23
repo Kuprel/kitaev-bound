@@ -1,0 +1,27 @@
+W0620: 427 matrix inequalities at ε = 31/500
+W0580: 427 matrix inequalities at ε = 29/500
+W0525: 427 matrix inequalities at ε = 21/400
+W0470: 427 matrix inequalities at ε = 47/1000
+W0400: 427 matrix inequalities at ε = 1/25
+W0325: 427 matrix inequalities at ε = 13/400
+W0245: 427 matrix inequalities at ε = 49/2000
+W0165: 427 matrix inequalities at ε = 33/2000
+W0000: 427 matrix inequalities at ε = 0
+N0620: 216 matrix inequalities at ε = 31/500
+N0530: 216 matrix inequalities at ε = 53/1000
+N0430: 216 matrix inequalities at ε = 43/1000
+N0200: 216 matrix inequalities at ε = 1/50
+N0000: 216 matrix inequalities at ε = 0
+R0620: 40 matrix inequalities at ε = 31/500
+R0525: 40 matrix inequalities at ε = 21/400
+R0400: 40 matrix inequalities at ε = 1/25
+R0220: 40 matrix inequalities at ε = 11/500
+R0000: 40 matrix inequalities at ε = 0
+I0620: 24 matrix inequalities at ε = 31/500
+I0350: 24 matrix inequalities at ε = 7/200
+I0000: 24 matrix inequalities at ε = 0
+The averages of neighboring certificates cover 0 <= ε <= 31/500.
+The first table and 12 doublings are correct for all cells.
+5195 matrix inequalities and all tables are correct.
+A domain wall costs at least 239/5000 for 0 < ε <= 31/500.
+So large rings have no eigenvalue between K/N and a positive constant.

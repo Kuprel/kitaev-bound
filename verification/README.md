@@ -29,5 +29,8 @@ The fifteen-site calculation goes from $0.4584$ directly to $0.459$ and from $0.
 | [SpinRegression](SpinRegression.log) | `python3 -B checks/spin/test_block.py` tests corrupted inputs, compares reduced and full matrices and checks the sign of the periodic bond. |
 | [SpinInteger](SpinInteger.log) | `python3 -B checks/spin/check.py` checks the full spin-word files, including the alternative eleven-site file. Then `python3 -B checks/spin/make_lean.py --check` compares the four-, six-, seven-, nine- and ten-site Lean sources byte for byte. |
 | [Integer](Integer.log) | `python3 -B checks/kitaev/make_lean.py --check` checks the two original certificates and regenerates their Lean files in memory. |
+| [CutInteger](CutInteger.log) | `python3 -B checks/cut/verify.py` checks all certificates and tables of the upper bound. |
+| [GapInteger](GapInteger.log) | `python3 -B checks/gap/verify.py` checks all certificates and tables of the gap. |
+| [CutGapRegression](CutGapRegression.log) | `python3 -B checks/test_verify.py` changes one number at a time and confirms that both programs reject the result. |
 
 The integer checks and the Lean proof use different Gram constructions. A proof of strict positivity uses the matrix inequalities, independently of the optimizer or the arithmetic used to propose a factor.

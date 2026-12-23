@@ -33,3 +33,13 @@ The [driver](../theorem1.py) writes 402 Lean files to `.lake/theorem1/` and chec
 * [Final](../../Kitaev/Gap/Final.lean) combines the tables with the closed form above them. [ChainRange](lean/ChainRange.lean) applies it to the stored data and proves `chain_all`, which is Theorem C.
 * [RingRange](lean/RingRange.lean) proves the two bounds for whole rings. [UniformGap](lean/UniformGap.lean) joins everything. It proves `uniform_gap_range`, which is Theorem 5, and `energy_range`, which is Theorem 8 on this interval.
 * [RejectGap](lean/RejectGap.lean) changes couplings, constants, matrix entries and table entries and confirms that the tests fail.
+
+## Checking without Lean
+
+[verify.py](verify.py) tests the certificates with exact integers and fractions. It needs only Python 3.10 or newer.
+
+```sh
+python3 -B checks/gap/verify.py
+```
+
+The program builds the 5,195 matrix inequalities of Appendix C and all inequalities between the tables from their formulas in the paper. It also checks that neighboring certificates cover the couplings between them. It shares only the certificates with the scripts above. This takes about four minutes of processor time. [test_verify.py](../test_verify.py) changes one number at a time and confirms that the program rejects the result. Why the inequalities imply a gap is explained in the paper and proved in Lean.
