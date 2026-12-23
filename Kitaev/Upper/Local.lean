@@ -18,7 +18,6 @@ variable {A : Type*} [CStarAlgebra A] {N : ℕ} {T : Shift N A}
 as multiplication by the global vacuum, if unused cells can be flipped. -/
 structure Frame (C : Cells T) (u : ℤ → A) : Prop where
   sa : ∀ i, star (u i) = u i
-  sq : ∀ i, u i * u i = 1
   flip : ∀ i, u i * C.e i * u i = 1 - C.e i
   other : ∀ i j, ¬ Int.ModEq N i j → Commute (u i) (C.e j)
   single : ∀ x : A, ∃ c : ℂ, C.vac*x*C.vac = c • C.vac

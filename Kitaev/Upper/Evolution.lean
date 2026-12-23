@@ -85,12 +85,6 @@ theorem deriv_adj (x : A) (t : ℝ) : HasDerivAt (fun v => adj (U v) x)
     (Complex.I • adj (U t) (br x (K t))) t := by
   simpa only [zero_add,adj_c] using e.derivative (hasDerivAt_const t x)
 
-theorem deriv_br (g x : A) (t : ℝ) : HasDerivAt (fun v => br (adj (U v) g) x)
-    (Complex.I • adj (U t) (br (br g (K t)) (adj (star (U t)) x))) t := by
-  rw [adj_br (e.unit t),adj_cancel (e.unit t)]
-  simpa only [br,smul_mul_assoc,mul_smul_comm,smul_sub] using!
-    ((e.deriv_adj g t).mul_const x).sub ((e.deriv_adj g t).const_mul x)
-
 theorem reverse (s : ℝ) :
     Evolution (fun t => -K (s-t)) (fun t => U (s-t)*star (U s)) where
   init := by rw [sub_zero,(e.unit _).2]

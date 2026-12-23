@@ -35,8 +35,6 @@ theorem Within.mul (hx : Within a b x) (hy : Within a b y) : Within a b (x*y) :=
 theorem Within.real (hx : Within a b x) (z : ℝ) : Within a b (z • x) :=
   fun i g h e => (hx i g h e).smul_right _
 
-theorem Within.one : Within a b (1 : Register N) := fun _ _ _ _ => Commute.one_right _
-
 theorem Within.flow (hx : Within a b x) (hy : Within a b y) (h : IsSelfAdjoint x) (t : ℝ) :
     Within a b (evolve x t y) := fun i g v e => evolve_comm h (hx i g v e) (hy i g v e) t
 

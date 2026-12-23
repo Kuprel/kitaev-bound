@@ -32,12 +32,6 @@ theorem norm_proj {A : Type*} [CStarAlgebra A] {p : A} (hp : IsStarProjection p)
   rw [pm hp] at e
   exact (pn hp).antisymm (by nlinarith [norm_pos_iff.mpr hn])
 
-theorem P_ne : P N ≠ 0 := by
-  intro h
-  have e := congrArg (· * (p N).vac) h
-  rw [P,add_mul,tqp,zero_add,pm (p N).vP_all,zero_mul] at e
-  exact pne e
-
 theorem size_ok (hN : 1073741824 ≤ N) : extent < N := by unfold extent;omega
 
 theorem increment_tail (hN : 2 < N) (hs : s ∈ Icc 0 stepSize) {m : ℕ} (hm : radius ≤ m) :

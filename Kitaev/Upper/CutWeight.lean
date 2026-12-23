@@ -32,7 +32,6 @@ def expWeight (hq : 1/8 ≤ q) : Weight where
     have : 0 < q := by linarith
     simp only [exp_le_exp]
     gcongr
-  mul i j := by rw [Nat.cast_add,add_div,exp_add]
 
 theorem ew_zero (hq : 1/8 ≤ q) : (expWeight hq).w 0 = 1 := by simp [expWeight]
 

@@ -20,9 +20,8 @@ boundary separately. The numerical search need not find an optimum.
 Only the stored integers enter the proof.
 
 \subsection{The kernel test}
-The independent check in Section~\ref{sec:certificates} gives a quantitative
-bound. For strict positivity Lean uses a different Gram factorization.
-In the reduced matrices it takes $\mu=1$. Put $d=2^m$ and
+Lean uses a different Gram factorization from the independent program of
+Section~\ref{sec:certificates}. In the reduced matrices it takes $\mu=1$. Put $d=2^m$ and
 $H=2\cdot10^5(T_+-\one)$ in these units. Lean checks every entry of
 \[
         \left|2^{56}(H-2^{27}\one)-GG^{\mathsf T}\right|_{ij}
@@ -43,11 +42,8 @@ The two packed witness matrices $U+C$ and $S$ have entries of absolute
 value at most $2^{71}$. Expressing $U=(U+C)-C$ gives three terms in
 $A$, each with the same entry bound. The unreduced tests use $2^{51}$.
 Thus $V=32768\cdot 3\cdot 2^{71}$ suffices in~\eqref{density}, giving
-$e(\alpha)>10^{-55}$ on $[0,0.4601]$. The integer check of
-Section~\ref{sec:certificates} gives larger lower bounds by using the
-actual row sums and larger margins.
+$e(\alpha)>10^{-55}$ on $[0,0.4601]$.
 
-\clearpage
 \subsection{Reproducing the result}
 The verification project pins Lean and Mathlib
 to 4.33.0. From its root, with Elan, Python and a C++17 compiler, run
@@ -58,24 +54,40 @@ export LEAN\_NUM\_THREADS=1\\
 lake build\\
 lake env lean -j1 checks/Audit.lean\\
 lake env lean -j1 checks/Negative.lean\\
-lake env python3 -B checks/spin/kernel.py -{}-through 46010 -{}-jobs 3
+lake env python3 -B checks/theorem1.py -{}-jobs 3
 \end{quote}
-The final command writes and checks the large interval proofs in
-\code{.lake/spin/}. It checks Theorem~1 and audits its axiom
-dependencies. Add \code{-{}-resume} to reuse verified steps.
-No numerical optimization is required.
-
+The final command turns the certificates in \code{checks/spin/} and
+\code{checks/cut/} into Lean files in \code{.lake/theorem1/} and checks them.
+It then proves Theorem~1 and audits its axiom dependencies. The options
+\code{-{}-only lower} and \code{-{}-only upper} check one of the two bounds. Add
+\code{-{}-resume} to reuse verified steps. No numerical optimization is required.
 
 In \code{Kitaev/Model.lean}, \code{ground} requires
 a nonzero eigenvector of energy $E$ and $H_N-E\one\ge0$. The limit theorem
 covers every ground-energy sequence on rings of sizes $3,4,\ldots$.
 
+\subsection{Checks on the formalization}
+The audit of the root library covers 7,158 declarations in 162 modules. The root audit and the audit of
+the final theorems allow only propositional extensionality
+(\code{propext}), choice (\code{Classical.choice}) and quotient soundness
+(\code{Quot.sound}). The generators supply integer literals and proof
+scripts. The kernel verifies the row calculations and their implications.
+Further tests change a coupling, a constant, a matrix entry or a table entry and
+confirm that Lean rejects the result.
+
+For an optional second kernel pass after \code{lake build},
+the command \code{lake env lean -{}-run checks/Replay.lean} rechecks the project's
+safe, nonpartial declarations in a fresh Mathlib environment using the
+same kernel.
+
 \subsection{Where to find the proofs}
 The first four rows of Section~\ref{sec:certificates} give
 \code{Theory.KitaevSpin.start}. The lemma \code{DensityBound.join}
 combines intervals even when their witnesses differ. Four joins in
-\code{checks/spin/Paper.lean} reach $0.46001$. The last join in
-\code{checks/spin/lean/Bound46010.lean} reaches $0.4601$.
+\code{checks/spin/lean/Bound46001.lean} reach $0.46001$. The last join in
+\code{checks/spin/lean/Bound46010.lean} reaches $0.4601$. The file
+\code{checks/cut/lean/Zero.lean} joins the solutions of
+Section~\ref{sec:couplings} and proves Theorem~B.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \renewcommand{\arraystretch}{1.08}
@@ -85,29 +97,23 @@ File & Declaration & Conclusion\\
 \midrule
 \code{SpinBase} & \code{pauli\_estimates} & Limit and error \eqref{rate}\\
 \code{Reduced} & \code{full\_test} & One sector suffices\\
-\code{PinLift} & \code{Pair.pin\_gap\_strong} & Seven-bond estimate $991/8000$\\
-\code{SpinGap} & \code{restored\_and\_gapped} & Fixed-scale bound \eqref{eq:wide}\\
-\code{Stages/Check} & \code{Cert.check\_covers} & Validity of a list of steps\\
-\code{Stages/Milestones} & \code{span\_4992} & Gap and energy on a closed interval\\
-\code{Stages/Result} & \code{least\_zero\_lt\_4992} & $p<0.4992$\\
-\code{Bound46010} & \code{first\_zero} & Both strict bounds in \eqref{eq:bound}\\
- & \code{first\_zero\_rational} & Exact upper endpoint before rounding\\
- & \code{paper} & Theorem~1 and \eqref{rate}\\
+\code{Cut/Link} & \code{density\_zero} & Theorem~A\\
+\code{Cut/Range} & \code{NodeW.between}, \code{NodeN.between} & Couplings between two solutions\\
+\code{Cut/Final} & \code{level\_step}, \code{chain\_lower} & One doubling and all scales\\
+\code{Upper/PinLift} & \code{Pair.pin\_gap\_strong} & Seven-bond estimate $991/8000$\\
+\code{SpinGap} & \code{restored\_and\_gapped} & The estimate \eqref{eq:wide}\\
+ & \code{all\_sizes\_gap} & Uniform gap for all $N\ge3$\\
+\code{PeriodicDoublet} & \code{finite\_doublet} & Theorem~6 in the interior\\
+\code{Endpoint} & \code{endpoint\_doublet} & Theorem~6 at $\alpha=1/2$\\
+\code{Gapless} & \code{periodic\_gap\_bound}, \code{gapless} & Theorem~7\\
+\code{Exponential} & \code{energy\_of\_gap}, \code{exponential\_energy} & Theorem~8\\
+\midrule
+\code{Bound46010} & \code{covered} & Positive density on $[0,0.4601]$\\
+\code{Zero} & \code{square\_lower} & Theorem~B\\
+ & \code{density\_zero\_range} & Zero density on $[500/1031,1/2]$\\
+\code{Theorem1} & \code{theorem1} & Theorem~1 and \eqref{rate}\\
 \bottomrule
 \end{tabular*}
 \end{minipage}\end{center}
-The last three declarations belong to \code{Theory.KitaevSpin46010}.
-The statement \code{Theory.KitaevPaper.Bounds} includes the uniform
-gap for all sizes and the numerical bound for large rings.
-
-\subsection{Checks on the formalization}
-The audit of the v1.4.1 root library checked 11,381 declarations in 288 modules. Both the
-root and the spin audits allow only propositional extensionality
-(\code{propext}), choice (\code{Classical.choice}) and quotient soundness
-(\code{Quot.sound}). The generator supplies integer literals and proof
-scripts. The kernel verifies the row calculations and their implications.
-
-For an optional second kernel pass after \code{lake build},
-the command \code{lake env lean -{}-run checks/Replay.lean} rechecks the project's
-safe, nonpartial declarations in a fresh Mathlib environment using the
-same kernel. The spin driver above audits the separately generated modules.
+The files above the second line belong to the library in \code{Kitaev/}. The
+others are in \code{checks/} and use the certificates.

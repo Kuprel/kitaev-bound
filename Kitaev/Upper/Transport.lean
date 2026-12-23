@@ -72,10 +72,6 @@ theorem moved_sa (hN : 2 < N) (s : ℝ) : IsSelfAdjoint (moved N s) :=
 theorem odd_sa (hN : 2 < N) (s : ℝ) : star (odd N s) = odd N s := by
   rw [odd,adj_star,Rself hN]
 
-theorem moved_pos (hN : 2 < N) (s : ℝ) : 0 ≤ moved N s := by
-  rw [moved_sq hN]
-  exact smul_nonneg (by norm_num) (by simpa only [odd_sa hN] using star_mul_self_nonneg (odd N s))
-
 theorem moved_cont (hN : 2 < N) : Continuous (moved N) :=
   continuous_iff_continuousAt.mpr fun s => (moved_deriv hN s).continuousAt
 

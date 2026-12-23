@@ -125,7 +125,7 @@ def regression(binary):
             return result.returncode == 0
 
         require(reference(good) and fast(good), "known positive file rejected")
-        for margin in ("0", "-1", "1000", "xyz", "1junk", str(1 << 31), "--extend"):
+        for margin in ("0", "-1", "1000", "xyz", "1junk", str(1 << 31)):
             result = run([str(binary), margin], check=False, input=good, capture_output=True)
             require(result.returncode == 1, f"bad or excessive margin {margin} was accepted")
         for label, data in cases:

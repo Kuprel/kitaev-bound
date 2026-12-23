@@ -71,11 +71,6 @@ theorem edge_left (s : ℝ) : (p N).vac * edge N s = edge N s := by
 theorem edge_right (s : ℝ) : edge N s * (q N).vac = edge N s := by
   rw [edge,mul_assoc,pm (q N).vP_all]
 
-theorem edge_nil (s : ℝ) : edge N s * edge N s = 0 := by
-  calc
-    _ = edge N s * (q N).vac * ((p N).vac * edge N s) := by rw [edge_left,edge_right]
-    _ = 0 := by rw [← mul_assoc,mul_assoc _ (q N).vac,tqp,mul_zero,zero_mul]
-
 theorem vacua_square (hN : 2 < N) {v : Register N}
     (left : (p N).vac * v = v) (right : v * (q N).vac = v) :
     (v + star v) * (v + star v) = ‖v‖^2 • P N := by

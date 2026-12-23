@@ -103,12 +103,6 @@ theorem reduced_sum (hN : 2 < N) (hs : 0 ≤ s) :
     inv_smul_smul₀ (by positivity : (1+2*s) ≠ 0)]
   rfl
 
-theorem reduced_even (hN : 2 < N) (s : ℝ) : EvenOp (reduced N s) :=
-  (drive_comm (Hself hN _) (PiH hN s) residual_even).smul_right _
-
-theorem reduced_sa (hN : 2 < N) (s : ℝ) : IsSelfAdjoint (reduced N s) :=
-  (IsSelfAdjoint.all _).smul (drive_sa (Hself hN _) (residual_sa hN))
-
 end JW
 
 end

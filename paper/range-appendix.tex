@@ -1,0 +1,172 @@
+\majorbreak
+\appendix
+\section{The local inequalities behind the cut}\label{app:certs}
+This appendix and the next one complete the proof of Theorem~B in
+Section~\ref{sec:range}. Matrices act on words of consecutive bits. For a matrix
+$M$ on $m$ bits, $M\otimes\one$ and $\one\otimes M$ act on $m+1$ bits and leave
+the last or the first bit alone. The bonds $h_k$ of \eqref{eq:signedH} are used
+inside such words, too.
+
+\subsection{Soft ends}
+Let $\Lambda$ be a symmetric matrix on the bits $x_0,\dots,x_{c-1}$. Then
+\begin{equation}\label{eq:softright}
+ \one+\sum_{k>c}h_k\ \ge\ 2\Lambda J_c-\Lambda^2 .
+\end{equation}
+If instead $\Lambda$ commutes with $L_i$ and $J_i$ for all $i<c$, then
+\begin{equation}\label{eq:softleft}
+ \one+\sum_{k<c}h_k\ \ge\ 2\Lambda L_{c-1}-\Lambda^2 .
+\end{equation}
+Both follow by completing a square with the signed charge of Theorem~A. They
+allow us to end a chain anywhere at the price of a local term.
+
+\subsection{Energy of a filled block}
+Let $h_5$ act on the seven bits $0,\dots,6$. The coefficient of the bond terms
+falls linearly from one to zero across the block, with knots
+$\lambda_0=1$, $\lambda_1=\frac14$, $\lambda_2=0$ and pieces of $n_0=600$ and
+$n_1=200$ sites. The unknowns are, for each knot $q$, symmetric matrices $S_q$ on
+six bits, $\Lambda_q$ on five bits and $P_q^k,R_q^k$ on $k+7$ bits for
+$0\le k\le K$, with $P_q^K=R_q^K=0$. In front of the block we require
+\[
+ h_5+d+\one\otimes S_0-S_0\otimes\one\ \ge\ P_0^0+R_0^0,\qquad
+ P_0^k\otimes\one+\one\otimes R_0^k\ \ge\ P_0^{k+1}+R_0^{k+1}\quad(k<K).
+\]
+Inside the block, for each piece $s=0,1$ and both of its knots $q\in\{s,s+1\}$,
+\begin{gather*}
+ \begin{split}
+ (\lambda_q+\tfrac1{800})h_5
+ &+\tfrac1{800}(2\Lambda_qJ_5-\Lambda_q^2-1-E)+d_{s,q}\\
+ &+\one\otimes S_q-S_q\otimes\one+\tfrac1{n_s}(S_{s+1}-S_s)\otimes\one
+ \ \ge\ P_q^0+R_q^0,
+ \end{split}\\
+ P_q^k\otimes\one-\tfrac1{n_s}(P_{s+1}^k-P_s^k)\otimes\one+\one\otimes R_q^k
+ +\delta_{k,4}\tfrac E{800}A\ \ge\ P_q^{k+1}+R_q^{k+1}\quad(k<K),
+\end{gather*}
+where $A$ projects onto the empty word of $12$ bits and $d_{s,s}=d$. In between,
+all matrices are interpolated linearly. Adding the translates of these
+inequalities, the terms with $S$, $P$ and $R$ cancel up to the ends,
+\eqref{eq:softright} removes the chain behind each site of the block, and the
+terms with $A$ add up to $Ea$. At the left end of the chain matrices $C_k$ on
+$k+6$ bits satisfy
+\[
+ \one+h_0+\dots+h_4+S_0\ \ge\ C_0,\qquad
+ C_k\otimes\one+R_0^k\ \ge\ C_{k+1},\qquad C_K=0 .
+\]
+Behind the block we require $c_r-S_2\ge C_0'$ and
+$\one\otimes C_k'+P_2^k\ge C_{k+1}'$ with $C_K'=0$. This proves \eqref{eq:first}
+and \eqref{eq:next} with
+\begin{gather*}
+ w=c_r+\tfrac{599}2d+\tfrac{601}2d_{0,1}+\tfrac{199}2d+\tfrac{201}2d_{1,2},\qquad
+ w_1=w+886\,d,\qquad w_2=w+41\,d-12\eps^2 .
+\end{gather*}
+For chains without a block we close the first two inequalities at the end of the
+chain: $c_h+h_{n-1}+h_n-S_0\ge X_0$, $\one\otimes X_k+P_0^k\ge X_{k+1}$, $X_K=0$
+and $C_k+X_k\ge0$. This gives $\mathsf H_n\ge-c_h-d(n-6)$ for $n\ge6$, which
+exceeds $1/1000$ up to $n=1000$. It also gives \eqref{eq:next} for the last
+block, because $E+5d+12\eps^2\le w-c_h$.
+
+\subsection{Cost of a localization}
+The unknowns are symmetric matrices $S$ on five bits, $S_l$ and $S_r$ on four
+bits, and $P_k,R_k$ on $k+6$ bits, zero for $k=K$. With $A$ the projector onto
+words of $15$ bits whose bits $2,\dots,13$ vanish, let $T$ have the entries of
+$\sum_k(g-L_{k-1})|A-J_kAJ_k|J_k$ on those words, or larger ones. We require
+\[
+ Ch_3+\nu+\one\otimes S-S\otimes\one\ \ge\ P_0+R_0,\quad
+ P_k\otimes\one+\one\otimes R_k+\delta_{k,8}(\delta A-T)
+ \ \ge\ P_{k+1}+R_{k+1}\ \ (k<K).
+\]
+The ends are treated as before, with
+$C(h_1+h_2)+S+S_l\otimes\one+c_0\ge C_0$ on the left and
+$Ch_3-\one\otimes S_r-S\ge C_0'$ on the right. The remaining bonds of the chain
+are removed by soft ends on six and eight bits,
+\begin{gather*}
+ C(h_1+h_2)+c_1+C(2\Lambda L_0-\Lambda^2)-\one\otimes\one\otimes S_l\ \ge\ 0,\\
+ C(h_3+\dots+h_6)+c_2-C+C(2\Lambda'J_6-\Lambda'^2)
+ +S_r\otimes\one^{\otimes4}\ \ge\ 0 .
+\end{gather*}
+Adding everything gives \eqref{eq:noise} with $c=c_0+c_1+c_2+9\nu$. Here
+$\varphi\ge0$ is used, because $T$ only bounds the entries.
+
+\subsection{Finite matrices}
+The words of level $k$ have up to $47$ bits. We take $P$, $R$, $C$ and $X$ of the
+form $U_k^{\mathsf T}MU_k$, where the rows of $U_k$ are products of fixed matrices
+with $13$ states for the cut and $21$ states for the localization. One state is
+the empty word itself, so $A$ and $T$ have this form. All matrices $M$ have
+integer entries in units of a power of two, and the products satisfy the
+recursion exactly. Each inequality becomes the positivity of an integer matrix
+with at most $256$ rows. The nine solutions of Section~\ref{sec:couplings}
+together need $2208$ of them. They are stored in \code{checks/cut/}.
+
+\subsection{Testing positivity in the kernel}
+Let $M$ be a symmetric integer matrix with $m$ rows and let $b,t$ be natural
+numbers. Start with $X=2^bM-m2^{t+1}\one$. For $k=1,\dots,m$ let $N_k$ be the
+row $k$ of $X$ from the diagonal on, divided by $2^t$ and rounded down. Let $p_k$
+be $2^t$ divided by the larger of $m$ and the diagonal entry of $N_k$, rounded
+down, and replace $X$ by $X-p_kN_k^{\mathsf T}N_k$. If all entries of the last $X$
+are at most $2^{t+1}$ in absolute value, then
+\[
+ 2^bM=m2^{t+1}\one+\sum_kp_kN_k^{\mathsf T}N_k+X\ \ge\ 0,
+\]
+because the norm of $X$ is at most $m2^{t+1}$. The proof uses only $p_k\ge0$ and
+nothing about the $N_k$. Lean stores the whole matrix as one integer, so that a
+step is one multiplication.
+
+\section{The tables}\label{app:tables}
+\subsection{The first table}
+Put $\rho=13/800^2$, $\lambda=2.964$, $\lambda'=1.858$, $\mu=0.005481145$ and
+\[
+ X(a)=\lambda\left(\min(\max(a,\tfrac1{250}),a_2)+\tfrac1{500}\right),\quad
+ a_2=\tfrac{15811897243}{45488878500},\quad U(a)=\lambda'\max(a-0.013,0).
+\]
+The decision is $s(a)=\sin2(\arctan X(a)-\arctan X(0))$. It satisfies
+$s(a)^2\le800a\,\mu/(1+U(a)^2)$ for $a\ge1/800$. The loss in \eqref{eq:base} is
+\begin{gather*}
+ \ell(a)=(800(\nu+\delta a)+c)\left[\frac{4\rho\lambda^2}{(1+X(a)^2)^2}
+ +\frac{\mu}{1+U(a)^2}+\rho C(8\rho\lambda^4+2\mu\lambda'^2)\right],\\
+ \gamma_0=4\rho C\lambda^2(1+2\rho C\lambda^2)+C\mu(1+2\rho C\lambda'^2).
+\end{gather*}
+The first term in the bracket is the cost of $s$ and $c$, the second that of the
+partition $K_i=A_i/\sqrt{800a}$, and the third the energy of the functions that
+bound these changes.
+
+\subsection{Doubling}
+For $j=0,\dots,7$ put $n_j=800\cdot2^j$, $\gamma_j=13C/n_j^2$ and
+$\kappa_j(a)=13n_j^{-2}\left(n_j(\nu+\delta a+\frac{47}{800}(\nu+\delta))+c\right)$.
+By \eqref{eq:noise} the content $a$ of $2^j$ blocks satisfies
+\[
+ \sum_k\ip{\varphi}{(g-L_{k-1})(a-a^{(k)})^2J_k\,\varphi}\ \le\
+ \ip{\varphi}{\kappa_j(a)\varphi}+\gamma_j\ip{\varphi}{\mathsf H\varphi}.
+\]
+The weights are $S=\sin^2\left(2\arctan\frac{5+5u}{12-2u}\right)$, where $u$ is
+$z/w$ cut off at $\pm1$, with
+\[
+ z_L=(t_L-l_2)-\max(t_L-l,0),\qquad z_R=(r_1-t_R)-\max(r-t_R,0).
+\]
+The sine and cosine of the angle change by at most $0.6866(u-u')^2$ in the sum of
+squares, and a flip changes only one of the four contents. With
+$\beta=\frac54\,0.6866\,w^{-2}\gamma_j$ for each of the two decisions,
+\eqref{eq:double} reads
+\begin{gather*}
+ \begin{split}
+ (1+\beta_L)(1+\beta_R)V_{j+1}(l,r)\ \le\ {}&S_LV_j(l_1,l_2)+(1-S_L)W\\
+ &-(1+\beta_R)\tfrac{0.6866}{w_L^2}
+   \left(\kappa_j(l_2)+\tfrac14\kappa_j(l_1)\right),
+ \end{split}\\
+ W=S_RV_j(r_1,r_2)+(1-S_R)V_j(l_2,r_1)
+ -\tfrac{0.6866}{w_R^2}\left(\kappa_j(r_1)+\tfrac14\kappa_j(r_2)\right).
+\end{gather*}
+\begin{center}\small
+\begin{tabular}{lcccccccc}
+\toprule
+$j$ & 0&1&2&3&4&5&6&7\\
+\midrule
+$400\,t_L$ & 62&84&95&102&104&107&108&110\\
+$800\,w_L$ & 304&198&182&152&134&112&100&88\\
+$400\,t_R$ & 168&139&125&126&124&123&121&121\\
+$800\,w_R$ & 516&272&158&130&130&90&82&64\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tables have $200\times200$ cells and entries in units of $2^{-17}$. On a pair
+of cells the weight lies between two values. The right side is linear in $S$, so
+it is enough to test both. For every level Lean checks both inequalities for all
+$200^3$ triples of cells, $200$ at a time by one subtraction of long integers.

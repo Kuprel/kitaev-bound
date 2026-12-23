@@ -156,7 +156,6 @@ theorem moment_bound : (∫ t, moment t) ≤ 64 := by
 
 def timeScale : ℝ := 400
 theorem timeScale_pos : 0 < timeScale := by unfold timeScale;positivity
-theorem timeScale_ge : 1 ≤ timeScale := by unfold timeScale;norm_num
 
 def gap : ℝ := 1/200
 theorem gap_pos : 0 < gap := by unfold gap;positivity
@@ -173,17 +172,6 @@ theorem moment_one (t : ℝ) : f t*|t| ≤ moment t := by
   have h : 1 ≤ max (1:ℝ) |t| := le_max_left ..
   exact mul_le_mul_of_nonneg_left ((le_max_right ..).trans (le_self_pow₀ h (by decide :
     7 ≠ 0))) (f_nn t)
-
-theorem first_dom (t : ℝ) : f t * |t| ≤ 2*f t + (1/64)*moment t := by
-  rcases le_total |t| 2 with h|h
-  · linarith [mul_le_mul_of_nonneg_left h (f_nn t),moment_nn t]
-  have k : 64*|t| ≤ (max 1 |t|)^7 := by
-    rw [pow_succ]
-    have b : (64:ℝ) ≤ (max 1 |t|)^6 :=
-      (by norm_num : (64:ℝ) ≤ 2^6).trans (pow_le_pow_left₀ (by norm_num) (h.trans (le_max_right ..)) _)
-    exact mul_le_mul b (le_max_right ..) (abs_nonneg _) (by positivity)
-  rw [moment]
-  linarith [f_nn t, mul_le_mul_of_nonneg_left k (f_nn t)]
 
 end Band
 

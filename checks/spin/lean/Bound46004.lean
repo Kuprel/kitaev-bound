@@ -1,34 +1,33 @@
 import ProofAudit
-import Paper
+import Bound46001
 import Interval46004
 
-/-! Supplementary calculation on 14 sites. -/
+/-!
+# Positive energy density on [0, 0.46004]
+
+A supplementary interval on fourteen sites. Theorem 1 does not use it.
+-/
 
 set_option autoImplicit false
 namespace Theory.KitaevSpin46004
-open Filter Set KitaevSpin KitaevPaper KitaevLimit
+open Filter Set KitaevSpin
 open scoped Topology
 
 theorem covered : DensityBound 0 0.46004 :=
-  toCertificateEndpoint.join Batched46004.bound
+  KitaevSpin46001.covered.join Batched46004.bound
 
-theorem first_zero_pauli :
-    ∃ p : ℝ, p > 0.46004 ∧ p < 0.4992 ∧
-      IsLeast {α : ℝ | α ∈ Icc 0 (1/2 : ℝ) ∧ KitaevPauli.restored α} p ∧
-      ∀ α ∈ Icc (2500000/5008013 : ℝ) (1/2), KitaevPauli.restored α :=
-  covered.staged_4992
-
-theorem uniform {α : ℝ} (h : α ∈ Icc 0 (0.46004 : ℝ)) : 1 / 10^55 < densityE α :=
-  covered h
-
+/-- The same bound for any sequence of ground energies of the Pauli Hamiltonian. -/
 theorem pauli {α : ℝ} (h : α ∈ Icc 0 (0.46004 : ℝ)) {E : ℕ → ℝ}
     (g : ∀ n, KitaevPauli.sumGround (n+3) α (E n)) :
     ∃ e : ℝ, Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) ∧ 1 / 10^55 < e :=
   covered.pauli_limit (by norm_num) h g
 
+/-- Every nonnegative zero lies strictly beyond the closed interval. -/
+theorem zero_gt {p : ℝ} (hp : 0 ≤ p) (hz : KitaevPauli.restored p) : p > 0.46004 :=
+  covered.pauli_zero_gt (by norm_num) hp hz
+
 end Theory.KitaevSpin46004
 
 #audit_theorem Theory.KitaevSpin46004.covered
-#audit_theorem Theory.KitaevSpin46004.uniform
 #audit_theorem Theory.KitaevSpin46004.pauli
-#audit_theorem Theory.KitaevSpin46004.first_zero_pauli
+#audit_theorem Theory.KitaevSpin46004.zero_gt

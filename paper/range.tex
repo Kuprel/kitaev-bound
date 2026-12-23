@@ -1,0 +1,181 @@
+\section{Zero density from \texorpdfstring{$500/1031$ to $1/2$}{500/1031 to 1/2}}\label{sec:range}
+Put $\eps=(1-2\alpha)/\alpha$ and $g=1+\eps=(1-\alpha)/\alpha$, so that
+$\alpha=1/(2+\eps)$. The coupling $500/1031$ is $\eps=0.062$ and $1/2$ is
+$\eps=0$. We prove $e(\alpha)=0$ for $0\le\eps\le0.062$.
+
+\subsection{A positive chain that decides the density}
+Take $n\ge0$ bits $x_0,\dots,x_{n-1}$. Put $L_i=1-2x_i$ and $L_{-1}=1$. Let
+$J_k$ flip the bits $k$ and $k+1$ as far as they exist. Thus $J_{n-1}$ flips the
+last bit and $J_n=\one$. Define
+\begin{equation}\label{eq:signedH}
+  \mathsf H_n=\one+\sum_{k=0}^{n}h_k,\qquad
+  h_k=(g-L_{k-1})^2-2(g-L_{k-1})J_k .
+\end{equation}
+We call $h_k$ a bond.
+
+\lead{Theorem A}Let $0<\eps<1$ and $\kappa>\eps^2/4$. If
+$\mathsf H_n\ge\kappa\one$ for every $n\ge0$, then $e(\alpha)=0$.
+
+\emph{Proof.} Let $\mathsf T_n$ flip the first bit, with $\mathsf T_0=\one$. Define
+symmetric matrices by $\mathsf D_0=\eps-1$ and
+\[
+  \mathsf D_{n+1}=\begin{pmatrix}\mathsf D_n&\eps\\
+    \eps&-\mathsf D_n-2\mathsf T_n\end{pmatrix},
+\]
+where the blocks refer to the first bit. Induction gives
+$\mathsf D_n^2=\mathsf H_n$. The entries of $\mathsf H_n$ off the diagonal are
+not positive and connect all configurations. Hence its ground vector $u_n>0$ is
+simple, and $\mathsf D_nu_n=s_nu_n$ with $s_n^2\ge\kappa$. The row of
+$\mathsf D_n$ that belongs to $x=0$ has the diagonal entry $\eps-1$ and no
+negative entry elsewhere, so $s_n\ge\eps-1$.
+
+The numbers $s_n$ are negative. This holds for $s_0$. Replace $\eps$ off the
+diagonal of $\mathsf D_{n+1}$ by $t\eps$ and call the result $\mathsf D(t)$. Then
+\[
+  \mathsf D(t)^2=(1-t)\mathsf D(0)^2+t\,\mathsf D(1)^2-t(1-t)\eps^2\one
+  \ge(\kappa-\eps^2/4)\one>0\qquad(0\le t\le1),
+\]
+because $(\mathsf D_n+2\mathsf T_n)^2\ge\mathsf H_n+4\eps\one$. The lowest
+eigenvector of $\mathsf D(t)^2$ is simple and continuous, and its eigenvalue
+under $\mathsf D(t)$ never vanishes. This eigenvalue is $s_n$ at $t=0$ and
+$s_{n+1}$ at $t=1$, so the two have the same sign.
+
+So $\norm{\mathsf D_nu_n}\le1$. On $n+1$ sites, fix the last spin in an
+eigenstate of $X_n$. In a suitable basis the charge \eqref{cut} then acts on the
+other $n$ sites as $\pm\alpha(\mathsf D_n+\mathsf T_n+\prod_iL_i)$, and its norm
+on $u_n$ is at most $3\alpha$. The ground energies of all open chains are
+therefore at most $9\alpha^2/2$, and the proof of Proposition~2 gives
+$e(\alpha)=0$.\hfill$\square$
+
+\lead{Theorem B}For $0<\eps\le0.062$ and every $n\ge0$,
+$\mathsf H_n\ge\frac1{1000}\one$.
+
+Since $0.062^2/4<1/1000$, Theorems~A and~B give $e(\alpha)=0$ on
+$[500/1031,1/2)$. At $\alpha=1/2$ the ground energy is zero. The rest of this
+section proves Theorem~B. No entry of $\mathsf H_n$ off the diagonal is positive,
+so it is enough to bound $\ip{\varphi}{\mathsf H_n\varphi}$ for $\varphi\ge0$. We
+write $\mathsf H\ge V$ for such a bound, with $V$ a function of the
+configuration.
+
+\subsection{Cutting at an empty run}
+Let $A_i$ be the indicator of the event $x_i=\dots=x_{i+11}=0$, an
+\emph{empty run} at $i$. If $\varphi$ lives on $A_i=1$, every flip that touches
+the run leaves the support. So each of the bonds $i,\dots,i+11$ contributes
+$(g-L_{k-1})^2\ge\eps^2$. The bonds behind them, together with the constant
+$\one$, form a chain \eqref{eq:signedH} on the bits to the right of the run. The
+bonds in front contribute at least zero: bond $i-1$ gives
+$(g-L_{i-2})^2\ge2-2L_{i-2}$, and the earlier ones add up to at least
+$2L_{i-2}-2$ by \eqref{eq:softleft} with $\Lambda=\one$. Hence
+\begin{equation}\label{eq:cutrun}
+  \ip{\varphi}{\mathsf H_n\varphi}\ \ge\
+  \ip{\varphi}{(\mathsf H'+12\eps^2)\varphi},
+\end{equation}
+where $\mathsf H'$ is the chain on the right.
+
+Divide a chain of $n>1000$ bits into a first part of $35$ to $881$ sites, blocks
+of $847$ sites and a last part of $16$ sites. The \emph{content} $a_b\in[0,1]$ of
+block $b=0,1,\dots$ is the fraction of its first $800$ sites at which an empty
+run begins. Blocks to the left of the chain get the content $1$, blocks to the
+right of it the content $0$. Two families of local inequalities
+(Appendix~\ref{app:certs}) give the following.
+
+\lowerheading{Energy of a filled block}
+At the left end of the chain
+\begin{equation}\label{eq:first}
+ \mathsf H\ \ge\ E(1-a_0)-w_1 .
+\end{equation}
+On functions that live on an empty run at site $i=0,\dots,799$ of block $b$,
+\begin{equation}\label{eq:next}
+ \mathsf H\ \ge\ E(1-a_{b+1})-w_2-d\,(799-i).
+\end{equation}
+A chain of $6$ to $1000$ bits satisfies $\mathsf H\ge\frac1{1000}$.
+
+\lowerheading{Cost of a localization}
+For $\varphi\ge0$ and the first $800$ sites $i$ of block $b$,
+\begin{equation}\label{eq:noise}
+ \sum_{k}\sum_i\ip{\varphi}{(g-L_{k-1})\,|A_i-A_i^{(k)}|\,J_k\,\varphi}
+ \ \le\ \ip{\varphi}{(800(\nu+\delta a_b)+c)\varphi}
+ +C\ip{\varphi}{\mathsf H\varphi},
+\end{equation}
+where $A_i^{(k)}=J_kA_iJ_k$. The constants are the same for all couplings
+$0<\eps\le0.062$. Rounded, they are
+\[
+\begin{array}{lll}
+ E=0.603352,& w_1=0.178754,& w_2=0.065266,\qquad d=7.97160\cdot10^{-5},\\
+ \nu=0.0166466,& \delta=0.0692711,& c=10.40065,\qquad C=23.8213.
+\end{array}
+\]
+
+\subsection{Two neighboring blocks}
+We want a function $V_0$ with $\mathsf H\ge V_0(a_b,a_{b+1})$ for all integers
+$b$. If block $b$ lies to the left of the chain, this is \eqref{eq:first} or
+follows from $\mathsf H\ge0$. Otherwise choose $s(a),c(a)\ge0$ with $s^2+c^2=1$
+and $s(0)=0$. The localization identity
+\[
+  \mathsf H=s\mathsf Hs+c\,\mathsf Hc
+  -\sum_k(g-L_{k-1})\left[(s-s^{(k)})^2+(c-c^{(k)})^2\right]J_k
+\]
+splits off the part $c\,\mathsf Hc\ge0$, which we drop. On the support of $s$ use
+the partition $K_i^2=A_i/(800a)$ over the empty runs of block $b$ and apply
+\eqref{eq:next} to each. The mean of these $800a$ positions, counted from one, is
+at least $(800a+1)/2$. The changes of $K_i$ and $s$ are bounded by \eqref{eq:noise}.
+With the functions $s$ and $\ell$ of Appendix~\ref{app:tables},
+\begin{equation}\label{eq:base}
+  (1+\gamma_0)V_0(a,a')=
+  s(a)^2\left[E(1-a')-w_2-d\left(800-\tfrac{800a+1}2\right)\right]-\ell(a).
+\end{equation}
+
+\subsection{Doubling the blocks}
+Let $l_1,l_2,r_1,r_2$ be the contents of four consecutive groups of $2^j$ blocks.
+Put $l=(l_1+l_2)/2$ and $r=(r_1+r_2)/2$. Suppose $\mathsf H\ge V_j$ holds for the
+neighbors $(l_1,l_2)$, $(l_2,r_1)$ and $(r_1,r_2)$. Decide between them with
+weights $S_L(l_1,l_2),S_R(r_1,r_2)\in[0,1]$:
+\begin{equation}\label{eq:double}
+ \mathsf H\ \gtrsim\ S_LV_j(l_1,l_2)
+ +(1-S_L)\left[S_RV_j(r_1,r_2)+(1-S_R)V_j(l_2,r_1)\right].
+\end{equation}
+The error comes from \eqref{eq:noise}. It is of order $1/(800\cdot2^j)$, because
+one flip changes a content by at most $13/(800\cdot2^j)$. If the right side minus
+the error is at least $V_{j+1}(l,r)$ for all $l_1,l_2,r_1,r_2$, then
+$\mathsf H\ge V_{j+1}$ for all pairs of neighboring groups of $2^{j+1}$ blocks.
+We store $V_0,\dots,V_8$ as tables on $200\times200$ cells. Lean checks
+\eqref{eq:base} and eight times \eqref{eq:double} for all cells in integer
+arithmetic (Appendix~\ref{app:tables}).
+
+\subsection{All larger scales}
+With $\phi(x)=\max(x,0)^2$ and $c_8=3682/2^{17}>0.028$, the last table satisfies
+\begin{equation}\label{eq:closed}
+ V_8(l,r)\ \ge\ c_8-4\phi(\tfrac3{10}-l)-4\phi(r-\tfrac3{10}).
+\end{equation}
+The form on the right is preserved by \eqref{eq:double}, apart from a smaller
+constant $c_j$. To see this, take real $x_1,x_2$ with mean $x$ and $w>0$, and let
+$u$ be $(x_2-\max(x,0))/w$ cut off at $\pm1$. The weight
+$S=\sin^2(\frac\pi4(1+u))$ satisfies
+\[
+  S\left[\phi(x_1)+\phi(-x_2)\right]+(1-S)\phi(x_2)
+  \ \le\ \phi(x)+\tfrac{\pi^2}{128}w^2 .
+\]
+Use this with $x_i=\frac3{10}-l_i$ on the left, and with $x_1=r_2-\frac3{10}$,
+$x_2=r_1-\frac3{10}$ on the right. With $w^2=\frac1{260}(\frac34)^{j-8}$ the
+losses of all levels $j\ge8$ add up to at most $1/50$. So \eqref{eq:closed} holds
+at every larger level with $c_8$ replaced by $c_8-\frac1{50}>\frac1{1000}$.
+
+For a given chain take $j$ so large that its blocks fill less than $3/10$ of one
+group. The pair of the group left of the chain and the group that contains the
+chain has $l=1$ and $r\le3/10$. This proves Theorem~B for $n>1000$. For $n\le5$
+every bond contributes at least $-2\eps$, so $\mathsf H_n\ge(1-12\eps)\one$. The
+remaining sizes are covered above.\hfill$\square$
+
+\subsection{Finitely many couplings suffice}\label{sec:couplings}
+The bonds are quadratic in $\eps$ with leading coefficient one. For
+$\eps=(1-t)\eps_1+t\eps_2$ and $\eta=\eps_1-\eps_2$ each bond satisfies
+\[
+  h_k(\eps)=(1-t)h_k(\eps_1)+t\,h_k(\eps_2)-t(1-t)\eta^2\one .
+\]
+The unknowns of Appendix~\ref{app:certs} enter linearly, apart from squares that
+are convex with the favorable sign. So the average of two solutions is a solution
+at $\eps$, with a loss of $t(1-t)\eta^2$ per site. Six solutions for
+\eqref{eq:first}--\eqref{eq:next}, at $\eps=0.062$, $0.058$, $0.047$, $0.0325$,
+$0.0165$, $0$, and three for \eqref{eq:noise}, at $\eps=0.062$, $0.043$, $0$, are
+good enough that all their averages satisfy the inequalities with the constants
+above. The tables are therefore needed only once.

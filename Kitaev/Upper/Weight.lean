@@ -36,12 +36,11 @@ theorem EvenOp.shift (hx : EvenOp x) (j : ℤ) : EvenOp ((JW.shift N).t j x) := 
   rw [mul_assoc,sq,mul_one] at w
   exact w
 
-/-- Submultiplicative weights on distance. -/
+/-- Increasing weights on distance. -/
 structure Weight where
   w : ℕ → ℝ
   lo : ∀ d, 1 ≤ w d
   mono : Monotone w
-  mul : ∀ a b, w (a+b) ≤ w a * w b
 
 namespace Weight
 variable (W : Weight)
@@ -60,8 +59,6 @@ def tail (m : ℕ) (x : Register N) : ℝ := ‖(insideSpace N m).mkQL x‖
 theorem tail_inf (m : ℕ) (x : Register N) :
     tail m x = Metric.infDist x (insideSpace N m : Set (Register N)) :=
   QuotientAddGroup.norm_mk (S:=(insideSpace N m).toAddSubgroup) _
-
-theorem tail_nn (m : ℕ) (x : Register N) : 0 ≤ tail m x := norm_nonneg _
 
 theorem tail_le (h : Off 0 m y) : tail m x ≤ ‖x-y‖ := by
   rw [tail_inf, ← dist_eq_norm]

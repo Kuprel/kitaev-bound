@@ -1,5 +1,5 @@
 \partline
-\section{An extended spin test and a fixed frequency cutoff}\label{app:wide}
+\section{A longer path}\label{app:wide}
 
 For $0<\alpha\le1/2$, let $\Delta_N$ be the least energy strictly
 above $E_N$ minus $E_N$. On the shorter path of Section~\ref{sec:cancel},
@@ -10,48 +10,19 @@ $\alpha\in[\alpha_{-,0},1/2]$, \eqref{eq:improve} and \eqref{eq:normal} give
  H_N-E_N\one\ge (2\alpha)^2\frac{23}{1024}(\one-P_s).
 \]
 The projection has rank two. Thus $\Delta_N>0.02246$ on this shorter
-interval. Here we extend the path to $\alpha_-=1/2-1/9999$ using a
-single frequency cutoff. The variable cutoff in Appendix~\ref{app:stages}
-will give the longer interval of Theorem~1.
+interval. Here we extend the path to $\alpha_-=1/2-1/9999$, the left
+end of the interval $I$ in Theorem~1.
 
-\lead{Theorem 5}The last fifteen-site witness gives the further bound
-\begin{equation}\label{eq:best}
-                        p>0.46010005 .
-\end{equation}
-Independently, for $N\ge2^{30}$ and $\alpha\in[\alpha_-,1/2]$ the
+\lead{Theorem 5}For $N\ge2^{30}$ and $\alpha\in[\alpha_-,1/2]$ the
 ground space has dimension two and
 \begin{equation}\label{eq:wide}
  \boxed{\quad 0\le E_N(\alpha)\le 2^{-49}/N^2,\qquad
               \Delta_N(\alpha)>0.051.\quad}
 \end{equation}
 Thus $e(\alpha)=0$ on this closed interval of width $\eps/(1-\eps)$
-with $\eps=10^{-4}$. The extra lower-bound digits in \eqref{eq:best}
-use the integer test below. Lean verifies \eqref{eq:wide}.
+with $\eps=10^{-4}$.
 
-\subsection{A small extension of the fifteen-site inequality}
-Use the last file of the fifteen-site calculation,
-\code{block\_46010.txt.gz}, whose endpoints are $a=0.46001$ and
-$b=0.46010$. Keep $U,S$ fixed and extend the boundary affinely from
-the two stored matrices. Write $H_t=2\cdot10^5(T_+(t)-10\one)$ in
-\eqref{small}. The extra test is at
-\[
- b'=b+(b-a)/1800=0.46010005,\qquad
- 1800H_{b'}=1801H_b-H_a .
-\]
-We test this last integer matrix directly. The negative coefficient
-of $H_a$ precludes inferring positivity from the two original tests.
-The Gram test of Section~\ref{sec:certificates} at $b'$ gives scale
-$58\,984\,422\,549$ and minimum row slack $139\,163\,563\,555$.
-The same check at $a$ and interpolation prove the bound on $[a,b']$.
-With $V\le10\,883\,269\,733\,854\,358\,257$ and $\mu=10$,
-\eqref{density} gives $e(\alpha)>10^{-38}$ there.
-The last fourteen-site file of Section~\ref{sec:certificates} reaches $a$.
-Run \code{python3 -B checks/spin/verify.py -{}-extend} to check the full
-chain through $b'$. This proves the strict lower inequality in
-\eqref{eq:best}.
-
-\subsection{Strategy for the upper inequality}
-A finite matrix inequality strengthens the reference gap. We then
+\lead{Strategy}A finite matrix inequality strengthens the reference gap. We then
 change the filter and trace how far a local observable spreads.
 At each distance, we compare the exact evolution with one restricted
 in both time and space. Long physical times contribute an additive
@@ -100,6 +71,10 @@ $P_{n-5}$, so we may retain it only on that prefix. The last matrix
 inequality then supplies $gP_n\otimes F$ and the next remainder.
 For $n<5$, compress $A_5$ to passing extra bits. This proves
 \eqref{eq:pinned} with $g=3/25$ at all lengths.
+
+Lean uses seven bits instead, with the matrices in \code{checks/gap/pin7.json}.
+They give $g=991/8000$ and $K_0\ge0.123874(\one-P)$ below. The proof needs only
+the weaker constants of this appendix.
 
 \subsection{Consequences for large rings}
 Use $25/3$ in place of $29$ in \eqref{eq:zone} and
@@ -423,131 +398,11 @@ to $s_*$. Returning to $H_N$ multiplies the gap by
 $(2\alpha)^2\ge(9997/9999)^2$. This proves \eqref{eq:wide} since
 $1/[2(1+s_*)]=9997/19998$.\hfill$\square$
 
-\lead{Formal statement}The Lean proof uses thresholds $\gamma/10$
-and $(10+1/10)\gamma$ with the same difference. In
+\lead{Formal statement}The Lean proof uses the thresholds $\gamma/10^4$
+and $(10+10^{-4})\gamma$, whose difference is also $10\gamma$. In
 \code{Kitaev/SpinGap.lean}, \code{restored\_and\_gapped} proves
 \eqref{eq:wide}, the two-dimensional ground space and zero density
 on the full closed interval.
-
-\partline
-\section{Supersymmetry breaking in the Majorana chain}\label{app:sk}
-
-Consider the model of Sannomiya and Katsura~\cite{sk}. Now $N$ counts
-individual Majoranas. Take even $N\ge6$. The Hamiltonian is the square of the
-charge without the factor $1/2$. Write $\{\gamma_j,\gamma_k\}=2\delta_{jk}\one$,
-$\gamma_j^\dagger=\gamma_j$, with indices modulo $N$. Set
-\[
- Q(g)=\sum_j(g\gamma_j+i\gamma_{j-1}\gamma_j\gamma_{j+1}),\qquad
- H(g)=Q(g)^2,\qquad
- e_{\rm M}(g)=\lim_{\substack{N\to\infty\\N\ \mathrm{even}}}
-                     \frac{\lambda_{\min}(H(g))}{N}.
-\]
-Sannomiya and Katsura proved breaking for $g>8/\pi$ and estimated a
-density near $0.079$ at $g=1.5$~\cite[Sec.~III.D and Appendix~C]{sk}.
-Sannomiya subsequently improved the sufficient condition to
-$g>8/\pi-1$~\cite[Sec.~3.2.3]{sannomiya}.
-
-\lead{Theorem 6}The function $e_{\rm M}$ is continuous and even.
-It satisfies
-\begin{equation}\label{eq:majorana}
- \boxed{\quad e_{\rm M}(g)\ge (|g|-4/\pi)_+^2,\qquad
-               e_{\rm M}(g)>0\quad\text{for }|g|\ge1.225.\quad}
-\end{equation}
-In particular $e_{\rm M}(1.5)\ge(1.5-4/\pi)^2>0.0514$.
-Since $e_{\rm M}(1)=0$ by the exact ground states of Ref.~\cite{sk},
-the last nonnegative zero lies in $[1,1.225)$. This statement allows
-multiple transitions.
-
-\subsection{Existence and symmetry}
-The square is a sum of local terms of range at most five. Indeed the
-anticommutator of disjoint odd words vanishes. Cut at even lengths,
-retaining all linear terms and only triples contained in each piece.
-The two cut charges anticommute, and their squares act on separate spin
-factors after grouping Majoranas in pairs. The least energies thus add.
-Joining two pieces adds at most two triples to the charge. In the change
-of its square each such triple meets at most three linear terms and five
-triples, including itself. The energy change is therefore bounded by a
-constant independent of length, uniformly on compact sets of $g$.
-The same estimate closes the ring. Adding the constant to the cut energy
-gives a subadditive sequence indexed by the number of pairs, and subtracting
-it gives a superadditive one. Their limits per site agree, with uniform
-$O(1/N)$ error on compact sets as in Section~\ref{sec:limit}. This proves
-existence and continuity. Reflection $\gamma_j\mapsto\gamma_{-j}$ sends
-$Q(g)$ to $-Q(-g)$ and preserves the spectrum of its square.
-
-\subsection{Changing the reference coupling}
-Write $H(g)=Ng^2\one+gK+H(0)$, where
-$K=2i\sum_j(2\gamma_j\gamma_{j+1}-\gamma_j\gamma_{j+2})$.
-By Eq.~(9) of Ref.~\cite{sk}, $\lambda_{\min}(K)=-8\cot(\pi/N)$.
-For $g\ge a\ge0$ use $H(a)\ge0$ to get
-\[
- H(g)=H(a)+(g-a)\bigl[N(g+a)\one+K\bigr]
-          \ge N(g-a)(g+a-8/\pi)\one .
-\]
-The choice $a=4/\pi$ gives the square in \eqref{eq:majorana} for
-$g\ge4/\pi$. Positivity of $Q(g)^2$ and reflection give the remaining cases.
-
-\partline
-\section{Integer witnesses for the Majorana chain}\label{app:majorana-check}
-
-For a finite set $S$ of $k$ sites let $M_S$ be the product of its
-Majoranas in increasing order, multiplied by $i$ when $k\bmod4$ is two
-or three. These Hermitian words square to $\one$. A witness density
-$A_0=\sum_S a_S M_S$ uses odd words on $w=n-2$ consecutive sites with
-$\min S=0$. Put $A=\sum_j\tau_j A_0$ and $V=\sum_S |a_S|$. For
-$N\ge2n$ each translate meets at most $2w-1$ translates, including itself.
-Consequently $\norm{A^2}\le N(2w-1)V^2$.
-
-\subsection{A representative on \texorpdfstring{$n$}{n} sites}
-Form $\half\{Q(g),A_0\}$. Each pair of odd words contributes zero for even
-overlap and its product for odd overlap, by the Majorana relations.
-Each surviving product fits in $n$ sites because the charge word extends
-at most two sites beyond the witness. Translate each product separately
-so that its first site is zero, leaving scalars unchanged. Call the result
-$T(g)$. The different translations preserve the sum over the ring.
-At either endpoint we may add any real combination of
-$M_S-\tau_{-\min S}M_S$ for nonempty even words supported in the block.
-Thus the corrected matrix $T'(g)$ satisfies
-\[
- \sum_j\tau_j T'(g)=\tfrac12\{Q(g),A\}.
-\]
-The corrections interpolate linearly between endpoints while $A_0$ stays
-fixed. Positive definiteness of $T'(g)-\mu\one$ at both ends implies it
-throughout the closed interval. For every unit vector $\psi$,
-\[
- N\mu<\operatorname{Re}\langle Q(g)\psi,A\psi\rangle
- \le \norm{Q(g)\psi}\sqrt{N(2w-1)}\,V,\qquad
- \frac{\lambda_{\min}(H(g))}{N}>\frac{\mu^2}{(2w-1)V^2}.
-\]
-Each fixed positive bound survives in the limit with a weak inequality.
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Interval in $g$ & $n$ & $\mu$ & Upper bound on $V$ & Lower bound on $e_{\rm M}$\\
-\midrule
-$[1.225,1.230]$ & 20 & $0.0039$ & $31.39$ & $4\cdot10^{-10}$\\
-$[1.230,1.245]$ & 18 & $0.0007$ & $20$ & $3\cdot10^{-11}$\\
-$[1.245,1.255]$ & 14 & $0.009$ & $10.78$ & $3\cdot10^{-8}$\\
-$[1.254,1.274]$ & 12 & $0.0029$ & $5.92$ & $10^{-8}$\\
-\bottomrule
-\end{tabular}
-\end{minipage}\end{center}
-The intervals cover $[1.225,1.274]$ and $1.274>4/\pi$. This proves Theorem~6.\hfill$\square$
-
-\subsection{Checking the finite matrices}
-This part of Theorem~6 uses a separate exact integer calculation.
-The files in \code{checks/majorana/} give the scaled coefficients
-and both corrections. The verifier uses
-$\gamma_{2j}=Z_0\cdots Z_{j-1}X_j$ and
-$\gamma_{2j+1}=Z_0\cdots Z_{j-1}Y_j$ on the block.
-It separates both parity sectors and replaces each complex matrix
-$R+iI$ by the real symmetric matrix with block rows $(R,-I)$ and $(I,R)$.
-For the integer matrix $M$ after subtracting the margin and clearing
-denominators, it constructs an integer triangular $G$ and checks
-that $2^{64}M-GG^{\mathsf T}$ has positive diagonal strictly larger
-than the sum of absolute off-diagonal entries in every row. Run
-\code{python3 checks/majorana/verify.py} with Python 3.10 or later.
 
 \partline
 \section{The ground doublet on every finite ring}\label{app:pairing}
@@ -557,7 +412,7 @@ Ref.~\cite{mst} uses numerical evidence on the periodic ground-state
 multiplicity when discussing orthogonality of the trial state. Here
 we prove the multiplicity and the required orthogonality.
 
-\lead{Theorem 7}For every $N\ge3$ and $0<\alpha\le1/2$, the ground
+\lead{Theorem 6}For every $N\ge3$ and $0<\alpha\le1/2$, the ground
 eigenspace has dimension two. At $\alpha=1/2$ its energy is zero.
 For $0<\alpha<1/2$ its energy is strictly positive and the two parity
 lines have the same eigenvalue under fermionic translation.
@@ -624,7 +479,7 @@ interior.
 \partline
 \section{Gaplessness wherever the density is positive}\label{app:goldstone}
 
-\lead{Theorem 8}For $0<\alpha<1/2$, $N\ge4$ and $d=2\sin(\pi/N)$,
+\lead{Theorem 7}For $0<\alpha<1/2$, $N\ge4$ and $d=2\sin(\pi/N)$,
 \begin{equation}\label{eq:goldstone}
   \boxed{\quad
   \Delta_N^2\, 2E_N/N
@@ -638,7 +493,7 @@ $\limsup_N N\Delta_N=\infty$ implies $e(\alpha)=0$.
 Use the momentum construction of Ref.~\cite[Appendix H]{mst}. Write
 $a_j=(1-\alpha)\one+\alpha Z_j$, $A_j=a_j b_{j+1}$, so that
 $Q_N=\sum_j A_j$. Let $G$ project onto the ground doublet and take
-$f_j=e^{2\pi i j/N}$ and $Y=\sum_j f_j A_j$. By Theorem~7, translation
+$f_j=e^{2\pi i j/N}$ and $Y=\sum_j f_j A_j$. By Theorem~6, translation
 acts as a scalar on the entire ground space. Thus $G A_j G=Q_NG/N$,
 giving $GYG=GY^\dagger G=0$. Both trial vectors are orthogonal to the
 ground space, even when one vanishes.
@@ -690,34 +545,30 @@ in the stated range. The limiting statements are \code{gapless},
 \partline
 \section{Exponential decay of the total energy}\label{app:exponential}
 
-\lead{Theorem 9}Let $0<\alpha<1/2$, $N\ge15$, $m=\lfloor(N-3)/2\rfloor$
+\lead{Theorem 8}Let $0<\alpha<1/2$, $N\ge15$, $m=\lfloor(N-3)/2\rfloor$
 and $0<\delta\le\Delta_N$. Then
 \begin{equation}\label{eq:exponential}
-  E_N(\alpha)\le 66 N^2\, 2^{-m\delta/(8.2+\delta)}.
+  E_N(\alpha)\le 130 N^2\, 2^{-m\delta/(7.2+\delta)}.
 \end{equation}
 For $N\ge2^{30}$ this gives
 \begin{equation}\label{eq:exp-wide}
-  0\le E_N(\alpha)\le
-  \begin{cases}
-    2^{-N/2504} &\text{on } [0.4992,1/2],\\
-    2^{-N/325}  &\text{on } [1/2-1/9999,1/2].
-  \end{cases}
+  0\le E_N(\alpha)\le 2^{-N/300}\qquad\text{on } [1/2-1/9999,1/2].
 \end{equation}
 
 \subsection{Two separated summands of the charge}
 Retain $A_j,G$ from Appendix~\ref{app:goldstone}. Let $k=m+1$ and
-$A_0(t)=\Phi^{H_N}_t(A_0)$. The estimate \eqref{eq:light} applies to
+$A_0(t)=\Phi^{H_N}_t(A_0)$. The estimate \eqref{eq:light2} applies to
 $H_N$ at every coupling considered here. Indeed the norms of the
 two-site and three-site terms of \eqref{eq:polynomial} are
 $\alpha(1-\alpha)$ and $\alpha^2$, both at most $1/4$. These are the
-only coefficients used at the cuts in Section~\ref{sec:physical}.
+only coefficients used at the cuts.
 Apply the estimate to $A_0\Pi\in\mathcal A_2$, with norm at most one.
 Every operator in $\mathcal A_m$ commutes with $A_k$, whose two sites
 lie outside radius $m$. Since $\Pi$ commutes with $H_N$ and
 anticommutes with $A_k$, this gives
 \[
  \norm{\ac{A_0(t)}{A_k}}=\norm{[A_0(t)\Pi,A_k]}
-          \le 256\,2^{-m}e^{4.1|t|}.
+          \le 512\,2^{-m}e^{3.6|t|}.
 \]
 
 \subsection{Isolating the ground contribution}
@@ -730,16 +581,18 @@ most $2e^{-T\delta/2}$. For $|t|\le T$ use the preceding propagation
 bound. For $|t|>T$ use the norm bound two and the Gaussian tail
 probability at most $2e^{-T\delta/2}$. Thus
 \[
- \frac{4E_N}{N^2}\le256\,2^{-m}e^{4.1T}+6e^{-T\delta/2}.
+ \frac{4E_N}{N^2}\le512\,2^{-m}e^{3.6T}+6e^{-T\delta/2}.
 \]
-Taking $T=m\log 2/(4.1+\delta/2)$ gives \eqref{eq:exponential}.
-For the two intervals take $(\delta,k)=(0.00656,2503)$ and
-$(0.051,324)$, respectively. Theorems~1 and~5 supply these gap bounds.
-In both cases $\delta/(8.2+\delta)>2/k$ and $m\ge(N-4)/2$.
-For $N\ge2^{30}$,
-$7+2\log_2 N+4/k\le N/[k(k+1)]$, by checking the left endpoint
-and comparing derivatives. This gives \eqref{eq:exp-wide} in the
-interior. At $1/2$ the energy is zero.\hfill$\square$
+Taking $T=m\log 2/(3.6+\delta/2)$ gives \eqref{eq:exponential}, since
+$518/4<130$.
+
+For \eqref{eq:exp-wide} take $\delta=0.051$ from Theorem~5. Since
+$m\ge(N-4)/2$, the exponent $m\delta/(7.2+\delta)$ is at least $(N-4)/290$.
+For $N\ge2^{30}$ the prefactor satisfies
+$130\cdot2^{4/290}N^2\le132N^2\le2^{N/8700}$, and $1/290-1/8700=1/300$.
+This gives \eqref{eq:exp-wide} in the interior. At $1/2$ the energy is
+zero. In Lean the two estimates are \code{energy\_of\_gap} and
+\code{exponential\_energy}.\hfill$\square$
 
 \subsection{Removing the restriction on ring size}
 Let $I\subset(0,1/2]$ be compact. If $\Delta_N\ge D>0$ on $I$ for all
@@ -749,12 +602,11 @@ sufficiently large $N$, then
 \]
 Indeed, for each of the finitely many remaining sizes the difference
 of the third and first eigenvalues, counted with multiplicity, is
-continuous and strictly positive by Theorem~7. Take the minimum of
-their lower bounds and $D$. This applies to each closed interval
-in Appendix~\ref{app:stages}.
+continuous and strictly positive by Theorem~6. Take the minimum of
+their lower bounds and $D$. This applies to the interval of Theorem~5.
 
 In Lean, \code{remove\_cutoff} gives the implication and
-\code{Span.all\_sizes} applies it to each interval. The proof uses
+\code{all\_sizes\_gap} applies it to this interval. The proof uses
 $A=H_N-E_N\one$. At $t=0$ the nullity of $(A-t\one)A$ is two.
 The condition that the nullity be at most two is open by the minor
 criterion for rank. Compactness gives a uniform neighborhood of

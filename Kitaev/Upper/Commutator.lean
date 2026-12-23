@@ -38,20 +38,6 @@ theorem br_add' (x y g : A) : br (x+y) g = br x g + br y g := by
 theorem br_smul (g x : A) (a : ℝ) : br g (a • x) = a • br g x := by
   rw [br,br,mul_smul_comm,smul_mul_assoc,smul_sub]
 
-theorem br_mul (g x y : A) : br g (x*y) = br g x * y + x * br g y := by
-  unfold br; noncomm_ring
-
-theorem br_mul' (x y g : A) : br (x*y) g = x * br y g + br x g * y := by
-  unfold br; noncomm_ring
-
-theorem br_sum {ι : Type*} (s : Finset ι) (f : ι → A) (g : A) :
-    br g (∑ j ∈ s, f j) = ∑ j ∈ s, br g (f j) := by
-  simp only [br,Finset.sum_mul,Finset.mul_sum,Finset.sum_sub_distrib]
-
-theorem br_sum' {ι : Type*} (s : Finset ι) (f : ι → A) (g : A) :
-    br (∑ j ∈ s, f j) g = ∑ j ∈ s, br (f j) g := by
-  simp only [br,Finset.sum_mul,Finset.mul_sum,Finset.sum_sub_distrib]
-
 theorem unit_norm (hu : star x * x = 1) : ‖x‖ ≤ 1 := by
   rcases subsingleton_or_nontrivial A with h|h
   · rw [Subsingleton.elim x 0,norm_zero];norm_num
@@ -85,13 +71,6 @@ theorem avg_comm (h : g*g=1) (x : A) : Commute g (avg g x) := by
 theorem avg_norm (h : ‖g‖ ≤ 1) (x : A) : ‖avg g x‖ ≤ ‖x‖ := by
   rw [avg,norm_smul,Real.norm_eq_abs,abs_of_nonneg (by norm_num)]
   linarith [norm_add_le x (g*x*g),normR (g*x) h,normL h x]
-
-theorem avg_diff (h : ‖g‖ ≤ 1) (e : g*g=1) (x : A) : ‖avg g x - x‖ ≤ ‖br g x‖ := by
-  have v : avg g x - x = (1/2:ℝ) • (br g x * g) := by
-    rw [avg,br,sub_mul,mul_assoc x,e,mul_one]
-    module
-  rw [v,norm_smul,Real.norm_eq_abs,abs_of_nonneg (by norm_num)]
-  linarith [normR (br g x) h,norm_nonneg (br g x)]
 
 theorem avg_sa (hg : star g = g) (hx : IsSelfAdjoint x) : IsSelfAdjoint (avg g x) := by
   show star _ = _
@@ -166,9 +145,6 @@ theorem Site.anti (h : Site N i g) : g*parityOp N = -(parityOp N * g) := by
   · exact PiB _
   · exact PiC _
 
-theorem Site.par (h : Site N i g) : Compatible (parityOp N) g :=
-  .inr (by rw [h.anti,neg_neg])
-
 theorem Pi_sq : parityOp N * parityOp N = 1 := by
   suffices ∀ n, stack (Z N) n * stack (Z N) n = 1 from this N
   intro n
@@ -181,9 +157,6 @@ theorem Pi_sq : parityOp N * parityOp N = 1 := by
 theorem Pi_norm : ‖parityOp N‖ ≤ 1 := unit_norm (by rw [Pi_self,Pi_sq])
 
 def EvenOp (x : Register N) := Commute (parityOp N) x
-
-theorem EvenOp.avg (ex : EvenOp x) (hg : Site N i g) : EvenOp (KitaevStrict.avg g x) :=
-  avg_preserve hg.par hg.norm ex
 
 end JW
 

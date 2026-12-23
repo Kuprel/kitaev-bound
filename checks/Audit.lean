@@ -85,10 +85,14 @@ example (E : ℕ → ℝ) (hE : ∀ n, ground (n+3) (4584/10000) (E n)) :
 #print axioms Theory.KitaevPauli.doublet_all
 #print axioms Theory.KitaevPauli.remove_cutoff
 #print axioms Theory.KitaevPauli.all_sizes_gap
+#print axioms Theory.KitaevPauli.energy_of_gap
+#print axioms Theory.KitaevPauli.exponential_energy
 #print axioms Theory.KitaevPauli.Response.variational
 #print axioms Theory.KitaevPauli.Response.monotone_of_dense
 #print axioms Theory.KitaevPauli.Response.interval_iff
 #check Theory.KitaevPauli.all_sizes_gap
+#check Theory.KitaevPauli.energy_of_gap
+#check Theory.KitaevPauli.exponential_energy
 #check Theory.KitaevPauli.Response.interval_iff
 #print axioms Theory.KitaevStrict.GroundDoublet.of_eigenvalues
 #print axioms Theory.KitaevPauli.Ring.rotation_ground
@@ -171,229 +175,18 @@ example : KitaevLimit.densityE (1/2) = 0 :=
 example : KitaevLimit.densityE (1/2-1/9999) = 0 :=
   path_zero (by rw [path_numeric]; constructor <;> norm_num)
 
-#print axioms Theory.KitaevStrict.JW.Stages.HardCore.Chain.identity
-#check Theory.KitaevStrict.JW.Stages.HardCore.Chain.identity
-#print axioms Theory.KitaevStrict.JW.Stages.HardCore.extract
-#check Theory.KitaevStrict.JW.Stages.HardCore.extract
-#print axioms Theory.KitaevStrict.JW.Stages.HardCore.profile_bound
-#check Theory.KitaevStrict.JW.Stages.HardCore.profile_bound
-#print axioms Theory.KitaevStrict.JW.Stages.group_norm
-#check Theory.KitaevStrict.JW.Stages.group_norm
-#print axioms Theory.KitaevStrict.JW.Stages.Half.inner_light
-#check Theory.KitaevStrict.JW.Stages.Half.inner_light
-#print axioms Theory.KitaevStrict.JW.Stages.Fine.localize
-#check Theory.KitaevStrict.JW.Stages.Fine.localize
-#print axioms Theory.KitaevStrict.JW.Stages.Pulse.integral_ceiling
-#check Theory.KitaevStrict.JW.Stages.Pulse.integral_ceiling
-#print axioms Theory.KitaevStrict.JW.Stages.Rebate.income_le
-#check Theory.KitaevStrict.JW.Stages.Rebate.income_le
-#print axioms Theory.KitaevStrict.JW.Stages.Window.short_offset
-#check Theory.KitaevStrict.JW.Stages.Window.short_offset
-#print axioms Theory.KitaevStrict.JW.Stages.Window.long_price
-#check Theory.KitaevStrict.JW.Stages.Window.long_price
-#print axioms Theory.KitaevStrict.JW.Stages.Window.short_price
-#check Theory.KitaevStrict.JW.Stages.Window.short_price
-#print axioms Theory.KitaevStrict.JW.Stages.Half.start_bound
-#check Theory.KitaevStrict.JW.Stages.Half.start_bound
-#print axioms Theory.KitaevStrict.JW.Stages.Half.rate_log
-#check Theory.KitaevStrict.JW.Stages.Half.rate_log
-#print axioms Theory.KitaevStrict.JW.Stages.Half.paired
-#check Theory.KitaevStrict.JW.Stages.Half.paired
-#print axioms Theory.KitaevStrict.JW.Stages.Pulse.amp_sharp
-#check Theory.KitaevStrict.JW.Stages.Pulse.amp_sharp
-#print axioms Theory.KitaevStrict.JW.Stages.Pulse.sharp_decay
-#check Theory.KitaevStrict.JW.Stages.Pulse.sharp_decay
-#print axioms Theory.KitaevStrict.JW.Stages.sharp_window
-#check Theory.KitaevStrict.JW.Stages.sharp_window
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.count_bound
-#check Theory.KitaevStrict.JW.Stages.Rotor.count_bound
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.counts
-#check Theory.KitaevStrict.JW.Stages.Rotor.counts
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.third_density
-#check Theory.KitaevStrict.JW.Stages.Rotor.third_density
-#print axioms Theory.KitaevStrict.JW.Stages.centered_norm
-#check Theory.KitaevStrict.JW.Stages.centered_norm
-#print axioms Theory.KitaevStrict.JW.Stages.centered_motion
-#check Theory.KitaevStrict.JW.Stages.centered_motion
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveBase
-#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveBase
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveShifted
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.normBase
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.normShifted
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveLoFeed
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveHiFeed
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.angle_positive
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Formula.square_angle_eq
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_sum
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_norm
-#print axioms Theory.KitaevStrict.JW.Stages.carrier_eq
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.piece_sum
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.gauged_sub
-#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveShifted
-#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.normBase
-#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.normShifted
-#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveLoFeed
-#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.positiveHiFeed
-#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.angle_positive
-#check Theory.KitaevStrict.JW.Stages.Rotor.Formula.square_angle_eq
-#check Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_sum
-#check Theory.KitaevStrict.JW.Stages.Rotor.Feed.packet_norm
-#check Theory.KitaevStrict.JW.Stages.carrier_eq
-#check Theory.KitaevStrict.JW.Stages.Rotor.piece_sum
-#check Theory.KitaevStrict.JW.Stages.Rotor.gauged_sub
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.ends_ok
-#check Theory.KitaevStrict.JW.Stages.Rotor.ends_ok
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.patch_sum
-#check Theory.KitaevStrict.JW.Stages.Rotor.patch_sum
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.patch_below
-#check Theory.KitaevStrict.JW.Stages.Rotor.patch_below
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.patch_even
-#check Theory.KitaevStrict.JW.Stages.Rotor.patch_even
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.square_guarded
-#check Theory.KitaevStrict.JW.Stages.Rotor.square_guarded
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.gauged_F
-#check Theory.KitaevStrict.JW.Stages.Rotor.gauged_F
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.long_error
-#check Theory.KitaevStrict.JW.Stages.Rotor.long_error
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.rapid_error
-#check Theory.KitaevStrict.JW.Stages.Rotor.rapid_error
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.rapid_rate
-#check Theory.KitaevStrict.JW.Stages.Rotor.rapid_rate
-#print axioms Theory.KitaevStrict.JW.Stages.Rotor.long_rate
-#check Theory.KitaevStrict.JW.Stages.Rotor.long_rate
-#print axioms Theory.KitaevStrict.JW.Stages.drift_deriv
-#check Theory.KitaevStrict.JW.Stages.drift_deriv
-#print axioms Theory.KitaevStrict.JW.Stages.change_sum
-#check Theory.KitaevStrict.JW.Stages.change_sum
-#print axioms Theory.KitaevStrict.JW.Stages.preserve
-#check Theory.KitaevStrict.JW.Stages.preserve
-#print axioms Theory.KitaevStrict.JW.Stages.Cert.charge_exact
-#check Theory.KitaevStrict.JW.Stages.Cert.charge_exact
-#print axioms Theory.KitaevStrict.JW.Stages.Midpoint.test_eq
-#check Theory.KitaevStrict.JW.Stages.Midpoint.test_eq
-#print axioms Theory.KitaevStrict.JW.Stages.Midpoint.budget
-#check Theory.KitaevStrict.JW.Stages.Midpoint.budget
-#print axioms Theory.KitaevStrict.JW.Stages.Midpoint.total
-#check Theory.KitaevStrict.JW.Stages.Midpoint.total
-#print axioms Theory.KitaevStrict.JW.Stages.exposure_next
-#check Theory.KitaevStrict.JW.Stages.exposure_next
-#print axioms Theory.KitaevStrict.JW.Stages.Burst.remainder_le
-#check Theory.KitaevStrict.JW.Stages.Burst.remainder_le
-#print axioms Theory.KitaevStrict.JW.Stages.Burst.slope_chord
-#check Theory.KitaevStrict.JW.Stages.Burst.slope_chord
-#print axioms Theory.KitaevStrict.JW.Stages.Burst.integral_lowPoly
-#check Theory.KitaevStrict.JW.Stages.Burst.integral_lowPoly
-#print axioms Theory.KitaevStrict.JW.Stages.Burst.integral_highPoly
-#check Theory.KitaevStrict.JW.Stages.Burst.integral_highPoly
-#print axioms Theory.KitaevStrict.JW.Stages.Pulse.edge_cell
-#check Theory.KitaevStrict.JW.Stages.Pulse.edge_cell
-#print axioms Theory.KitaevStrict.JW.Stages.Faster.integral_area
-#check Theory.KitaevStrict.JW.Stages.Faster.integral_area
-#print axioms Theory.KitaevStrict.JW.Stages.Cert.radius_reserve
-#check Theory.KitaevStrict.JW.Stages.Cert.radius_reserve
-#print axioms Theory.KitaevStrict.JW.Stages.Half.block_light
-#check Theory.KitaevStrict.JW.Stages.Half.block_light
-#print axioms Theory.KitaevStrict.JW.Stages.Focus.source_local
-#check Theory.KitaevStrict.JW.Stages.Focus.source_local
-#print axioms Theory.KitaevStrict.JW.Stages.refine_block
-#check Theory.KitaevStrict.JW.Stages.refine_block
-#print axioms Theory.KitaevStrict.JW.Stages.three_blocks
-#check Theory.KitaevStrict.JW.Stages.three_blocks
-#print axioms Theory.KitaevStrict.JW.Stages.Vacuum.both
-#check Theory.KitaevStrict.JW.Stages.Vacuum.both
-#print axioms Theory.KitaevStrict.JW.Stages.split_bound
-#check Theory.KitaevStrict.JW.Stages.split_bound
-#print axioms Theory.KitaevStrict.JW.Stages.Cert.accepts_step
-#check Theory.KitaevStrict.JW.Stages.Cert.accepts_step
-#print axioms Theory.KitaevStrict.JW.Stages.Step.covers
-#check Theory.KitaevStrict.JW.Stages.Step.covers
-#print axioms Theory.KitaevStrict.JW.Stages.Cert.check_covers
-#check Theory.KitaevStrict.JW.Stages.Cert.check_covers
-#print axioms Theory.KitaevStrict.JW.Stages.span_of_cover
-#check Theory.KitaevStrict.JW.Stages.span_of_cover
-#print axioms Theory.KitaevStrict.JW.Stages.Cert.covers_stop499247
-#print axioms Theory.KitaevStrict.JW.Stages.Cert.covers_stop4992
-#check Theory.KitaevStrict.JW.Stages.Cert.covers_stop499247
-#check Theory.KitaevStrict.JW.Stages.Cert.covers_stop4992
-#print axioms Theory.KitaevStrict.span_4998
-#check Theory.KitaevStrict.span_4998
-#print axioms Theory.KitaevStrict.span_4997
-#check Theory.KitaevStrict.span_4997
-#print axioms Theory.KitaevStrict.span_4996
-#check Theory.KitaevStrict.span_4996
-#print axioms Theory.KitaevStrict.span_4995
-#check Theory.KitaevStrict.span_4995
-#print axioms Theory.KitaevStrict.span_4994
-#check Theory.KitaevStrict.span_4994
-#print axioms Theory.KitaevStrict.span_4993
-#check Theory.KitaevStrict.span_4993
-#print axioms Theory.KitaevStrict.span_49925
-#check Theory.KitaevStrict.span_49925
-#print axioms Theory.KitaevStrict.span_499247
-#print axioms Theory.KitaevStrict.span_4992
-#check Theory.KitaevStrict.span_499247
-#check Theory.KitaevStrict.span_4992
-#print axioms Theory.KitaevStrict.least_zero_le_staged
-#check Theory.KitaevStrict.least_zero_le_staged
-#print axioms Theory.KitaevStrict.least_zero_lt_499247
-#print axioms Theory.KitaevStrict.least_zero_lt_4992
-#print axioms Theory.KitaevStrict.staged_width_4992
-#print axioms Theory.KitaevStrict.least_zero_le_staged_4992
-#check Theory.KitaevStrict.least_zero_lt_499247
-#check Theory.KitaevStrict.least_zero_lt_4992
-#check Theory.KitaevStrict.staged_width_4992
-#check Theory.KitaevStrict.least_zero_le_staged_4992
-#print axioms Theory.KitaevStrict.least_zero_lt_49925
-#check Theory.KitaevStrict.least_zero_lt_49925
-#print axioms Theory.KitaevStrict.zero_from_499247
-#print axioms Theory.KitaevStrict.zero_from_4992
-#check Theory.KitaevStrict.zero_from_499247
-#check Theory.KitaevStrict.zero_from_4992
-#print axioms Theory.KitaevStrict.zero_from_49925
-#check Theory.KitaevStrict.zero_from_49925
-#print axioms Theory.KitaevStrict.staged_width
-#check Theory.KitaevStrict.staged_width
-#print axioms Theory.KitaevPauli.restored_and_gapped_49925
-#check Theory.KitaevPauli.restored_and_gapped_49925
-#print axioms Theory.KitaevPauli.restored_and_gapped_499247
-#print axioms Theory.KitaevPauli.restored_and_gapped_4992
-#check Theory.KitaevPauli.restored_and_gapped_499247
-#check Theory.KitaevPauli.restored_and_gapped_4992
-#print axioms Theory.KitaevPauli.all_sizes_gap_499247
-#print axioms Theory.KitaevPauli.all_sizes_gap_4992
-#check Theory.KitaevPauli.all_sizes_gap_499247
-#check Theory.KitaevPauli.all_sizes_gap_4992
-#print axioms Theory.KitaevSpin.DensityBound.staged
-#check Theory.KitaevSpin.DensityBound.staged
-#print axioms Theory.KitaevSpin.first_zero_staged
-#check Theory.KitaevSpin.first_zero_staged
-
-#print axioms Theory.KitaevStrict.JW.Stages.Midpoint.density_bound
-#print axioms Theory.KitaevSpin.DensityBound.staged_4992
-#print axioms Theory.KitaevSpin.first_zero_staged_4992
-#check Theory.KitaevSpin.first_zero_staged_4992
-
-example : KitaevLimit.densityE (2500000/5008013) = 0 :=
-  span_4992.zero ⟨le_rfl, by norm_num⟩
-
-example : KitaevLimit.densityE 0.4992 = 0 :=
-  zero_from_4992 ⟨le_rfl, by norm_num⟩
-
--- Exercise the endpoints in the original normalization.
-example : KitaevLimit.densityE (10000000/20030167) = 0 :=
-  span_499247.zero ⟨le_rfl, by norm_num⟩
-
-example : KitaevLimit.densityE 0.499247 = 0 :=
-  zero_from_499247 ⟨le_rfl, by norm_num⟩
-
-example : KitaevLimit.densityE 0.49925 = 0 :=
-  zero_from_49925 ⟨le_rfl, by norm_num⟩
-
-example : KitaevLimit.densityE (1/2 - 3/3997) = 0 :=
-  zero_from_499247 ⟨by norm_num, by norm_num⟩
-
-example : KitaevLimit.densityE (1/2) = 0 :=
-  zero_from_499247 ⟨by norm_num, le_rfl⟩
+-- Zero density from finite certificates and tables. `checks/cut` supplies the data.
+#print axioms Theory.KitaevCut.density_zero
+#print axioms Theory.KitaevCut.Cert.sound
+#print axioms Theory.KitaevCut.NodeW.of
+#print axioms Theory.KitaevCut.NodeW.between
+#print axioms Theory.KitaevCut.NodeN.of
+#print axioms Theory.KitaevCut.NodeN.between
+#print axioms Theory.KitaevCut.level_step
+#print axioms Theory.KitaevCut.chain_lower
+#check Theory.KitaevCut.density_zero
+#check Theory.KitaevCut.Cert.sound
+#check Theory.KitaevCut.chain_lower
 
 open Lean Elab Command in
 run_cmd do

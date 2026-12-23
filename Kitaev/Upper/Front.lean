@@ -19,6 +19,12 @@ open scoped BigOperators Interval
 section
 variable {A : Type*} [CStarAlgebra A] {H K : A} {D : ℝ}
 
+theorem br_smul' (g : ℝ) (x y : A) : br (g • x) y = g • br x y := by
+  rw [br,br,smul_mul_assoc,mul_smul_comm,smul_sub]
+
+theorem br_scale {g : ℝ} (hg : 0 ≤ g) (x y : A) : ‖br (g • x) y‖ = g*‖br x y‖ := by
+  rw [br_smul',norm_smul,Real.norm_eq_abs,abs_of_nonneg hg]
+
 theorem drift_pos (h : IsSelfAdjoint H) (k : IsSelfAdjoint K)
     (x : A) {t : ℝ} (ht : 0 ≤ t) (hd : 0 ≤ D)
     (c : ∀ u, ‖br (K-H) (evolve H u x)‖ ≤ 18/5*(D*Real.exp (18/5*|u|))) :
@@ -151,80 +157,92 @@ theorem flux_bound {K : ℕ → A} {x : A} {m : ℕ} (hx : ‖x‖ ≤ D)
 end
 
 namespace JW
-variable {N : ℕ} [NeZero N] {s D : ℝ} {a b : ℤ} {x : Register N} {m : ℕ}
+variable {N : ℕ} [NeZero N] {s g D : ℝ} {a b : ℤ} {x : Register N} {m : ℕ}
 
-theorem right_travel (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (hx : Off 0 2 x)
+theorem right_travel (hN : 2 < N) (hg : Slow N s g) (hx : Off 0 2 x)
     (nx : ‖x‖ ≤ D) (lo : a ≤ -2) (hi : b+2 ≤ a+N) (hb : b=m+5) (t : ℝ) :
-    ‖br (restricted N s a (b+2)-restricted N s a b) (evolve (restricted N s a b) t x)‖ ≤
+    ‖br (g • restricted N s a (b+2)-g • restricted N s a b) (evolve (g • restricted N s a b) t x)‖ ≤
       18/5 * (2*(D/2^m)*Real.exp (18/5*|t|)) := by
-  let K (d : ℕ) := restricted N s a (3+d)
-  have sa (d : ℕ) : IsSelfAdjoint (K d) := restricted_sa hN
+  let K (d : ℕ) := g • restricted N s a (3+d)
+  have sa (d : ℕ) : IsSelfAdjoint (K d) := .smul (.all g) (restricted_sa hN)
   have l (d : ℕ) (u : ℝ) : Within a (3+d) (evolve (K d) u x) :=
-    restricted_here.flow (hx.base.mono lo (by omega)) (sa d) u
+    (restricted_here.real g).flow (hx.base.mono lo (by omega)) (sa d) u
   rw [show b+2=3+↑(m+2+2:ℕ) by omega,show b=3+↑(m+2:ℕ) by omega]
   apply flux_bound (K:=K) nx sa _ t
   intro d hd k hk u
-  have z := right_flux hs (by omega : a+2 ≤ 3+↑(d+2:ℕ)) (by omega) (l (d+2) u)
+  have z := right_flux hg (by omega : a+2 ≤ 3+↑(d+2:ℕ)) (by omega) (l (d+2) u)
     ((l (d+1) u).mono le_rfl (by omega)) ((l d u).mono le_rfl (by omega)) hk
-  rw [show 3+↑(d+2:ℕ)+(k:ℤ)=3+↑(d+2+k:ℕ) by omega] at z
+  rw [show 3+↑(d+2:ℕ)+(k:ℤ)=3+↑(d+2+k:ℕ) by omega, ← br_scale hg.nonneg, smul_sub] at z
   exact z
 
-theorem left_travel (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (hx : Off 0 2 x)
+theorem left_travel (hN : 2 < N) (hg : Slow N s g) (hx : Off 0 2 x)
     (nx : ‖x‖ ≤ D) (lo : 3 ≤ b) (hi : b ≤ a-2+N) (ha : a = -4-(m:ℤ)) (t : ℝ) :
-    ‖br (restricted N s (a-2) b-restricted N s a b) (evolve (restricted N s a b) t x)‖ ≤
+    ‖br (g • restricted N s (a-2) b-g • restricted N s a b) (evolve (g • restricted N s a b) t x)‖ ≤
       18/5 * (2*(D/2^m)*Real.exp (18/5*|t|)) := by
-  let K (d : ℕ) := restricted N s (-2-d) b
-  have sa (d : ℕ) : IsSelfAdjoint (K d) := restricted_sa hN
+  let K (d : ℕ) := g • restricted N s (-2-d) b
+  have sa (d : ℕ) : IsSelfAdjoint (K d) := .smul (.all g) (restricted_sa hN)
   have l (d : ℕ) (u : ℝ) : Within (-2-d : ℤ) b (evolve (K d) u x) :=
-    restricted_here.flow (hx.base.mono (by omega) lo) (sa d) u
+    (restricted_here.real g).flow (hx.base.mono (by omega) lo) (sa d) u
   rw [show a-2= -2-↑(m+2+2:ℕ) by omega,show a= -2-↑(m+2:ℕ) by omega]
   apply flux_bound (K:=K) nx sa _ t
   intro d hd k hk u
-  have z := left_flux hs (by omega : -2-↑(d+2:ℕ)+2 ≤ b) (by omega) (l (d+2) u)
+  have z := left_flux hg (by omega : -2-↑(d+2:ℕ)+2 ≤ b) (by omega) (l (d+2) u)
     ((l (d+1) u).mono (by omega) le_rfl) ((l d u).mono (by omega) le_rfl) hk
-  rw [show -2-↑(d+2:ℕ)-(k:ℤ)= -2-↑(d+2+k:ℕ) by omega] at z
+  rw [show -2-↑(d+2:ℕ)-(k:ℤ)= -2-↑(d+2+k:ℕ) by omega, ← br_scale hg.nonneg, smul_sub] at z
   exact z
 
 /-- Independent estimates at the two ends prevent the velocity from
 doubling when the observable has a left and a right boundary. -/
-theorem physical_light (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (hx : Off 0 2 x)
+theorem light_cone (hN : 2 < N) (hg : Slow N s g) (hx : Off 0 2 x)
     (nx : ‖x‖ ≤ D) (hm : 6 ≤ m) (t : ℝ) :
-    tail m (evolve (H N s) t x) * 2^(m+1) ≤
+    tail m (evolve (g • H N s) t x) * 2^(m+1) ≤
       512*D*Real.exp (18/5*|t|) := by
   have hd := (norm_nonneg x).trans nx
   by_cases w : N ≤ 2*m+1
-  · have h : Off 0 m (evolve (H N s) t x) := by
+  · have h : Off 0 m (evolve (g • H N s) t x) := by
       intro i g hg hi
       rw [zero_sub,rd_neg] at hi
       obtain ⟨j,l,u,p⟩ := inside_full (N:=N) (a:=-(m:ℤ)) (i:=i)
       exact False.elim ((not_le_of_gt hi) ((rd_le p).trans (by omega)))
-    have k := tail_le (x:=evolve (H N s) t x) h
+    have k := tail_le (x:=evolve (g • H N s) t x) h
     rw [sub_self,norm_zero] at k
     exact (mul_nonpos_of_nonpos_of_nonneg k (by positivity)).trans (by positivity)
   let d := m-6
   let a : ℤ := -4-d
   let b : ℤ := d+5
-  let K := restricted N s a b
+  let K := g • restricted N s a b
   have lo : a ≤ -2 := by dsimp [a]; omega
   have hi : 3 ≤ b := by dsimp [b]; omega
   have z : b+4 ≤ a+N := by dsimp [a,b,d];omega
   have y : Within a b x := hx.base.mono lo hi
-  have g : IsSelfAdjoint K := restricted_sa hN
-  have ok (u : ℝ) : Within a b (evolve K u x) := restricted_here.flow y g u
-  have c (u : ℝ) : ‖br (H N s-K) (evolve K u x)‖ ≤
+  have q : IsSelfAdjoint K := .smul (.all g) (restricted_sa hN)
+  have ok (u : ℝ) : Within a b (evolve K u x) := (restricted_here.real g).flow y q u
+  have c (u : ℝ) : ‖br (g • H N s-K) (evolve K u x)‖ ≤
       18/5*(4*D/2^d*Real.exp (18/5*|u|)) := by
-    rw [show K = restricted N s a b from rfl,boundary_pair (by omega) z (ok u)]
+    have e : br (g • H N s-K) (evolve K u x) =
+        br (g • restricted N s a (b+2)-g • restricted N s a b) (evolve K u x) +
+        br (g • restricted N s (a-2) b-g • restricted N s a b) (evolve K u x) := by
+      rw [show K = g • restricted N s a b from rfl, ← smul_sub, ← smul_sub, ← smul_sub,
+        br_smul', br_smul', br_smul', boundary_pair (by omega) z (ok u), smul_add]
+    rw [e]
     apply (norm_add_le ..).trans
-    apply (add_le_add (right_travel hN hs hx nx lo (by omega) (m:=d) rfl u)
-      (left_travel hN hs hx nx hi (by omega) (m:=d) rfl u)).trans_eq
+    apply (add_le_add (right_travel hN hg hx nx lo (by omega) (m:=d) rfl u)
+      (left_travel hN hg hx nx hi (by omega) (m:=d) rfl u)).trans_eq
     ring
-  have e := drift g (Hself hN s) x (by positivity : 0 ≤ 4*D/2^d) c t
+  have e := drift q (.smul (.all g) (Hself hN s)) x (by positivity : 0 ≤ 4*D/2^d) c t
   have r : Off 0 m (evolve K t x) := (ok t).off (by dsimp [a,d];omega) (by dsimp [b,d];omega)
   rw [norm_sub_rev] at e
   apply (mul_le_mul_of_nonneg_right ((tail_le r).trans e) (by positivity)).trans_eq
   rw [show m+1=d+7 by dsimp [d];omega,pow_add]
   field_simp
   ring
+
+theorem physical_light (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (hx : Off 0 2 x)
+    (nx : ‖x‖ ≤ D) (hm : 6 ≤ m) (t : ℝ) :
+    tail m (evolve (H N s) t x) * 2^(m+1) ≤
+      512*D*Real.exp (18/5*|t|) := by
+  have h := light_cone hN (Slow.unit hs) hx nx hm t
+  rwa [one_smul] at h
 
 end JW
 

@@ -149,15 +149,6 @@ def main():
     check(alpha == F(1, 2) - F(1, 9999) < F(4999, 10000), "left endpoint")
     check(F(41, 4) * gamma * (2 * alpha)**2 > F(51, 1000), "physical gap")
     print(f"Left endpoint {alpha} < 0.4999. Physical gap > 0.051.")
-    # Theorem 9. Check the exponent at the smallest ring. For larger
-    # rings, 2/(N log 2) < 4/N bounds the derivative of 2 log_2 N.
-    N = 2**30
-    check(256 + 6 <= 4 * 66 and 66 <= 2**7, "Gaussian prefactor")
-    for delta, k in ((F("0.00656"), 2503), (F("0.051"), 324)):
-        check(delta / (F("8.2") + delta) > F(2, k), "decay rate")
-        check(7 + 2 * 30 + F(4, k) <= F(N, k * (k+1)), "initial exponent")
-        check(exp_bound(F(1, 2)) < 2 and F(4, N) <= F(1, k * (k+1)), "slope")
-        print(f"Exponential bound E_N <= 2^(-N/{k+1}) for N >= 2^30.")
     print("All rational inequalities passed.")
 
 

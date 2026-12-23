@@ -1,0 +1,135 @@
+Outside kernel replay (unsafe or partial): Theory.KitaevBlock.move._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCheck.localQ._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCheck.every._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCheck.phase._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevStrict.Ordered.term._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevStrict.stack._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevStrict.Cells.V._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevStrict.Band.tally._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevStrict.Pair.turn._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevStrict.Pair.col._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevStrict.Pin.base._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevBound.zeroProj._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevPauli.cut._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevPacking.Data.code.tree._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCheck.idx._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.Cert.bds._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.Cert.semT._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.Cert.hit._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.Cube._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.cubeFintype._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.D._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.vac._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.cubeDec._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.Window.con._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.Window.wd._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.L._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.Φ._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.SoftLeft.B._unsafe_rec
+Outside kernel replay (unsafe or partial): Theory.KitaevCut.SoftLeft.S._unsafe_rec
+Read 7158 declarations from 162 project modules.
+Distinct constants 7158. Unsafe or partial entries 29.
+Verified 7129 declaration types in the replayed kernel environment.
+Kernel replay verified Theory.KitaevPauli.density_margin
+Kernel replay verified Theory.KitaevPauli.spinSum_eq
+Kernel replay verified Theory.KitaevPauli.spinH_pauli
+Kernel replay verified Theory.KitaevPauli.restored_iff
+Kernel replay verified Theory.KitaevSpin.first_zero_pauli
+Kernel replay verified Theory.KitaevPauli.spin_error
+Kernel replay verified Theory.KitaevPauli.spinGround_iff
+Kernel replay verified Theory.KitaevSpin.first_zero_spin
+Kernel replay verified Theory.KitaevCheck.gram_lower_of_error
+Kernel replay verified Theory.KitaevSpin.of_tests
+Kernel replay verified Theory.KitaevSpin.DensityBound.join
+Kernel replay verified Theory.KitaevLimit.ground_limit
+Kernel replay verified Theory.KitaevLimit.least_zero
+Kernel replay verified Theory.KitaevSpin.DensityBound.least
+Kernel replay verified Theory.KitaevSpin.pauli_estimates
+Kernel replay verified Theory.KitaevSpin.pauli_path
+Kernel replay verified Theory.KitaevSpin.DensityBound.pauli_limit
+Kernel replay verified Theory.KitaevReduced.interval_positive
+Kernel replay verified Theory.KitaevSpin.positive
+Kernel replay verified Theory.KitaevSpin.first_zero_strict
+Kernel replay verified Theory.KitaevSpin.first_zero_target
+Kernel replay verified Theory.KitaevSpin.critical_strict
+Kernel replay verified Theory.Kitaev457.positive
+Kernel replay verified Theory.KitaevStrict.path_numeric
+Kernel replay verified Theory.KitaevStrict.least_zero_le
+Kernel replay verified Theory.KitaevCut.density_zero
+Kernel replay verified Theory.KitaevCut.Cert.sound
+Kernel replay verified Theory.KitaevCut.NodeW.of
+Kernel replay verified Theory.KitaevCut.NodeW.between
+Kernel replay verified Theory.KitaevCut.NodeN.of
+Kernel replay verified Theory.KitaevCut.NodeN.between
+Kernel replay verified Theory.KitaevCut.level_step
+Kernel replay verified Theory.KitaevCut.chain_lower
+Kernel replay verified Theory.KitaevStrict.least_zero_lt_4999
+Kernel replay verified Theory.KitaevStrict.zero_from_4999
+Kernel replay verified Theory.KitaevStrict.Pair.pin_gap
+Kernel replay verified Theory.KitaevStrict.Band.rate_integral
+Kernel replay verified Theory.KitaevStrict.JW.quick_rate
+Kernel replay verified Theory.KitaevStrict.JW.quick_error
+Kernel replay verified Theory.KitaevStrict.JW.moved_tail
+Kernel replay verified Theory.KitaevStrict.JW.Taper.moved_square
+Kernel replay verified Theory.KitaevStrict.ring_rate
+Kernel replay verified Theory.KitaevStrict.zero_before_upper
+Kernel replay verified Theory.KitaevStrict.restoration
+Kernel replay verified Theory.KitaevStrict.GroundDoublet.dimension
+Kernel replay verified Theory.KitaevStrict.GroundDoublet.eigenvalue_gap
+Kernel replay verified Theory.KitaevStrict.JW.exact_doublet
+Kernel replay verified Theory.KitaevStrict.doublet_gap
+Kernel replay verified Theory.KitaevStrict.restored_and_gapped
+Kernel replay verified Theory.KitaevPauli.restored_and_gapped
+Kernel replay verified Theory.KitaevPauli.Ring.no_kernel
+Kernel replay verified Theory.KitaevPauli.finite_doublet
+Kernel replay verified Theory.KitaevPauli.endpoint_doublet
+Kernel replay verified Theory.KitaevPauli.doublet_all
+Kernel replay verified Theory.KitaevPauli.remove_cutoff
+Kernel replay verified Theory.KitaevPauli.all_sizes_gap
+Kernel replay verified Theory.KitaevPauli.Response.variational
+Kernel replay verified Theory.KitaevPauli.Response.monotone_of_dense
+Kernel replay verified Theory.KitaevPauli.Response.interval_iff
+Kernel replay verified Theory.KitaevStrict.GroundDoublet.of_eigenvalues
+Kernel replay verified Theory.KitaevPauli.Ring.rotation_ground
+Kernel replay verified Theory.Goldstone.orthogonal
+Kernel replay verified Theory.Goldstone.gap_bound
+Kernel replay verified Theory.KitaevPauli.periodic_gap_bound
+Kernel replay verified Theory.KitaevPauli.excitation_below
+Kernel replay verified Theory.KitaevPauli.scaled_gapless
+Kernel replay verified Theory.KitaevPauli.gapless
+Kernel replay verified Theory.KitaevPauli.restored_of_gap
+Kernel replay verified Theory.KitaevPauli.restored_of_scaled_gap
+Kernel replay verified Theory.KitaevPauli.energy_of_gap
+Kernel replay verified Theory.KitaevPauli.exponential_energy
+Kernel replay verified Theory.KitaevStrict.first_zero_strict
+Kernel replay verified Theory.KitaevStrict.first_zero_target
+Kernel replay verified Theory.KitaevStrict.critical_strict
+Project kernel replay complete.
+
+leanchecker accepted each of these 215 modules in a separate run:
+Bound46001 Bound46004 Bound46010 Interval46010 N000Data N000Ends0 N000Ends1 N000Good N000Level0
+N000Level1 N000Level2 N000Level3 N000Rows N000Shift N000Tensors N043Data N043Ends0 N043Ends1
+N043Good N043Level0 N043Level1 N043Level2 N043Level3 N043Level4 N043Level5 N043Rows N043Shift
+N043Tensors N062Data N062Ends0 N062Ends1 N062Good N062Level0 N062Level1 N062Level2 N062Level3
+N062Level4 N062Level5 N062Level6 N062Rows N062Shift N062Tensors ProofAudit RejectCut Table0 Table1
+Table2 Table3 Table4 Table5 Table6 Table7 Table8 TableBase0 TableBase1 TableBase2 TableBase3
+TableBase4 TableBase5 TableBase6 TableBase7 TableConstants TableEnds TableRange0 TableRange1
+TableRange2 TableRange3 TableRange4 TableRange5 TableRange6 TableRange7 TableRange8 TableRows
+TableStep0_0 TableStep0_1 TableStep0_2 TableStep0_3 TableStep0_4 TableStep0_5 TableStep0_6
+TableStep0_7 TableStep1_0 TableStep1_1 TableStep1_2 TableStep1_3 TableStep1_4 TableStep1_5
+TableStep1_6 TableStep1_7 TableStep2_0 TableStep2_1 TableStep2_2 TableStep2_3 TableStep2_4
+TableStep2_5 TableStep2_6 TableStep2_7 TableStep3_0 TableStep3_1 TableStep3_2 TableStep3_3
+TableStep3_4 TableStep3_5 TableStep3_6 TableStep3_7 TableStep4_0 TableStep4_1 TableStep4_2
+TableStep4_3 TableStep4_4 TableStep4_5 TableStep4_6 TableStep4_7 TableStep5_0 TableStep5_1
+TableStep5_2 TableStep5_3 TableStep5_4 TableStep5_5 TableStep5_6 TableStep5_7 TableStep6_0
+TableStep6_1 TableStep6_2 TableStep6_3 TableStep6_4 TableStep6_5 TableStep6_6 TableStep6_7
+TableStep7_0 TableStep7_1 TableStep7_2 TableStep7_3 TableStep7_4 TableStep7_5 TableStep7_6
+TableStep7_7 Tables Theorem1 W000Data W000Ends0 W000Ends1 W000Ends2 W000Good W000Level0 W000Level1
+W000Level2 W000Rows W000Shift W000Tensors W016Data W016Ends0 W016Ends1 W016Ends2 W016Good W016Level0
+W016Level1 W016Level2 W016Level3 W016Rows W016Shift W016Tensors W032Data W032Ends0 W032Ends1
+W032Ends2 W032Good W032Level0 W032Level1 W032Level2 W032Level3 W032Level4 W032Rows W032Shift
+W032Tensors W047Data W047Ends0 W047Ends1 W047Ends2 W047Good W047Level0 W047Level1 W047Level2
+W047Level3 W047Level4 W047Rows W047Shift W047Tensors W058Data W058Ends0 W058Ends1 W058Ends2 W058Good
+W058Level0 W058Level1 W058Level2 W058Level3 W058Level4 W058Rows W058Shift W058Tensors W062Data
+W062Ends0 W062Ends1 W062Ends2 W062Good W062Level0 W062Level1 W062Level2 W062Level3 W062Level4
+W062Rows W062Shift W062Tensors Zero

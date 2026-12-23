@@ -11,15 +11,7 @@ python3 -B checks/spin/test_block.py
 
 The first command uses Python 3.10 or later and a C++17 compiler with signed `__int128` support, such as GCC or Clang. It compiles the reduced checker in a temporary directory, verifies both endpoints of every interval needed for [Theorem 1](../../output/pdf/kitaev-bound.pdf), checks for gaps and removes the temporary executable. Set `CXX` to the path of your compiler if needed. The second command tests rejection of corrupted inputs, compares 16 full matrices with their reductions, and checks the Pauli Hamiltonian against the squared charge for 25 pairs of ring sizes and couplings.
 
-The [fifteen-site theorem](lean/Bound46010.lean) proves $0.4601<p<0.4992$ for the first zero. Use `--through 46010` for Theorem 1 in both verifiers. The older `--paper` option and the default retain the fourteen-site endpoint `46001` for reproducibility. The integer checker also includes the overlapping interval through `46004` when run with `--through 46010`.
-
-For the **sharper lower bound in Theorem 5**, run the extended integer calculation from the project root.
-
-~~~sh
-python3 -B checks/spin/verify.py --extend
-~~~
-
-This uses the usual tests through $0.46001$, then checks both $a=0.46001$ and $b'=0.46010005$ with the fifteen-site data at margin 10. It skips the optional overlap ending at $0.46004$. For $b=0.4601$ the same witness and affine boundary give $b'=b+(b-a)/1800$. With $H$ defined below, the exact matrix at the new endpoint, after an additional scaling by 1800, is $1801H_b-H_a$. The verifier checks it directly. With the fixed header, $|H_{ij}|<2^{98}$ at both original endpoints, so the combination is below $2^{110}$ before the adaptive scaling. All subsequent bounds below apply. The [log](../../verification/SpinExtended.log) includes the interval coverage and the uniform bound $e>10^{-38}$. This extension is specific to the C++ verifier with the stated margins.
+The [fifteen-site theorem](lean/Bound46010.lean) proves positive energy density on $[0,0.4601]$, so the first zero satisfies $p>0.4601$. This is the lower half of [Theorem 1](../Theorem1.lean). Use `--through 46010` for it. The older `--paper` option and the default retain the fourteen-site endpoint `46001` for reproducibility. The integer checker also includes the overlapping interval through `46004` when run with `--through 46010`.
 
 The slower command below uses only unbounded Python integers and the standard library. It also checks an additional eleven-site certificate in the full spin basis. The last command compares the generated kernel proofs for the four-, six-, seven-, nine- and ten-site witnesses byte for byte with their Lean sources.
 
@@ -42,35 +34,33 @@ python3 -B checks/spin/make_lean.py --check
 | $[0.46001,0.46004]$ | 14 | `block_46004.txt.gz` | 4,096 reduced |
 | $[0.46001,0.4601]$ | 15 | `block_46010.txt.gz.001` through `.003` | 8,192 reduced |
 
-The final three files are consecutive parts of **one** gzip stream. The verifiers read them in order. The final interval starts at $0.46001$, so the step to $0.46004$ gives an independent check of the overlap and a better quantitative bound there.
+The final three files are consecutive parts of **one** gzip stream. The verifiers read them in order. The final interval starts at $0.46001$, so the step to $0.46004$ is an independent check of the overlap.
 
 The ten-site and eleven-site intervals start at the same point. Either eleven-site file suffices for its interval. The two encodings come from the same numerical solution rounded in different bases. The ten-site certificate provides a separate proof of the shorter step to $0.4586$.
 
-## Checking the full result with Lean
+## Checking the bound with Lean
 
-Lean checks the spin words through ten sites and the reduced matrices from eleven sites onward. The root package checks the periodic spin model, the thermodynamic argument, the reduction, the upper bound and the four-, six-, seven- and nine-site witnesses. The separate driver adds the larger witnesses and proves the final statements from these inputs. It starts from `Kitaev.SpinBase` and skips the overlapping ten-site test. The `--paper` run ends with the first fourteen-site block.
+Lean checks the spin words through ten sites and the reduced matrices from eleven sites onward. The root package checks the periodic spin model, the thermodynamic argument, the reduction and the four-, six-, seven- and nine-site witnesses. The separate driver adds the larger witnesses. It starts from `Kitaev.SpinBase` and skips the overlapping ten-site test.
 
 With the toolchain and cache described in the [project instructions](../../README.md#verify-the-proofs), run the following commands at the project root.
 
 ```sh
 export LEAN_NUM_THREADS=1
 lake build
-lake env python3 -B checks/spin/kernel.py --through 46010 --jobs 3
+lake env python3 -B checks/theorem1.py --only lower --jobs 3
 ```
 
-The driver builds in `.lake/spin/`. Plan for about 12 GiB there for the fifteen-site theorem. It leaves the generated Lean sources, binary inputs, compiled modules and individual logs there. The long checks can take many hours. Each worker checks one set of rows at a time. Reduce `--jobs` to 1 if memory is limited. For a single worker allow at least 24 GiB of RAM. The largest step can use about 17 GiB for one Lean process. The `--paper` calculation omits this step. Use `--through 45900` for a shorter test of the first reduced interval, including the [negative tests](lean/Reject.lean). Use `--resume` to reuse unchanged files from your own local run. For a fresh check omit it. The Gram generator uses a small C++17 dot product routine by default. The slower `--pure` option uses Python integers for that step too.
+Without `--only lower` the [driver](../theorem1.py) also checks the [upper bound](../cut/README.md) and proves Theorem 1. It works in `.lake/theorem1/`. Plan for about 10 GiB there. It leaves the generated Lean sources, binary inputs, compiled modules and individual logs there. The lower bound takes about 12 hours of processor time. Each worker checks one set of rows at a time. Reduce `--jobs` to 1 if memory is limited. The largest step needs about 17 GiB for one process. Add `--through 45900` for a shorter test of the first reduced interval, including the [negative tests](lean/Reject.lean). Use `--resume` to reuse unchanged files from your own local run. For a fresh check omit it. The Gram generator uses a small C++17 dot product routine by default. The slower `--pure` option uses Python integers for that step too.
 
 * [fit.py](fit.py) computes the columns of a candidate Gram factor. [BatchData](lean/BatchData.lean) turns the binary inputs into expressions containing literal natural numbers. The generator and the optimizer are outside the trusted proof.
 * [Batch](lean/Batch.lean) defines the tests. [Sound](lean/Sound.lean) proves `Theory.KitaevBatch.certificate`, which turns those tests into positivity over the entire interval. The proof verifies the first-flip and parity constraints, the routing of indices, both triangles of the matrix and the product with the Gram factor. Taking the Hermitian part covers possible asymmetry in the supplied data.
 * [generate.py](generate.py) emits source files for the finite tests. The kernel reduces each group using `decide +kernel`. [Pack](lean/Pack.lean) joins consecutive groups. [Cache](lean/Cache.lean) expands the dot products, and [Tails](lean/Tails.lean) restores the omitted zero prefixes of triangular columns algebraically. The kernel verifies both optimizations against the original expression.
-* [SpinInterval](../../Kitaev/SpinInterval.lean) defines `DensityBound x y` to mean that the energy density exceeds $10^{-55}$ on $[x,y]$. Its `join` lemma needs only overlap. [SpinBase](../../Kitaev/SpinBase.lean) combines the first four intervals. [Paper](Paper.lean) joins four more intervals through $0.46001$. [Bound46010](lean/Bound46010.lean) covers the final step to $0.4601$.
-* [ProofAudit](lean/ProofAudit.lean) prints [the definition of Bounds and the fourteen-site proof](../../verification/Paper.log) and the [fifteen-site theorems](../../verification/SpinAudit46010.log). The declaration `Theory.KitaevSpin46010.paper` proves `Theory.KitaevPaper.Bounds 0.4601`. The audit rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+* [SpinInterval](../../Kitaev/SpinInterval.lean) defines `DensityBound x y` to mean that the energy density exceeds $10^{-55}$ on $[x,y]$. Its `join` lemma needs only overlap. [SpinBase](../../Kitaev/SpinBase.lean) combines the first four intervals. [Bound46001](lean/Bound46001.lean) joins four more through $0.46001$. [Bound46010](lean/Bound46010.lean) covers the final step to $0.4601$.
+* [ProofAudit](../ProofAudit.lean) prints the [fifteen-site theorems](../../verification/Lower.log). It rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Supplementary intervals
 
-For the fourteen-site corollary, use `--through 46001`. The fifteen-site theorem `Theory.KitaevSpin46010.first_zero_pauli` gives the sharper endpoint for the [Pauli Hamiltonian](../../Kitaev/SpinTests.lean).
-
-Use `--through 46004` for a separate [fourteen-site calculation](lean/Bound46004.lean). Each supplementary Lean run checks four more statements covering the interval, the uniform density bound, the limit for arbitrary ground energies and the first zero.
+With `--only lower`, the option `--through 46001` stops at the [first fourteen-site block](lean/Bound46001.lean) and `--through 46004` at a [second one](lean/Bound46004.lean) on the overlap. Each of the three files states the density bound on the interval, the limit for arbitrary ground energies of the [Pauli Hamiltonian](../../Kitaev/SpinTests.lean) and the bound on every zero.
 
 The [ten-site calculation](Ten.lean) is independent of these larger tests. It checks a subinterval also covered by the eleven-site proof. It can take several hours and about 18 GiB of RAM. To run it after the root build, use
 
@@ -80,15 +70,15 @@ lake env lean -j1 checks/spin/Ten.lean
 ```
 
 The reduced Lean tests prove strict positivity using local margin 1. At order 8,192, [fit.py](fit.py) first multiplies all four integer arrays by eight to leave room for a fixed diagonal reserve. This multiplies $T_+$ by eight. A positive margin after this rescaling still implies strict positivity in the original units. Lean independently checks the rescaled matrices. Write $H_1=2\,\mathrm{den}\,(T_+-I)$ and $d=2^m$. The kernel checks every entry of
-$2^{56}(H_1-2^{27}I)-GG^{\mathsf T}$ against the absolute error bound $2^{70}$. The diagonal reserve covers all errors because $d\,2^{70}\le 2^{56}2^{27}$ for $d\le8192$. The fields are packed in base $2^{160}$. The proof bounds the coefficients before recovering the individual inequalities. The stronger quantitative energy estimate below uses the separate integer verifiers with a larger margin.
+$2^{56}(H_1-2^{27}I)-GG^{\mathsf T}$ against the absolute error bound $2^{70}$. The diagonal reserve covers all errors because $d\,2^{70}\le 2^{56}2^{27}$ for $d\le8192$. The fields are packed in base $2^{160}$. The proof bounds the coefficients before recovering the individual inequalities.
 
 For the larger triangular factors the generator groups columns by their common zero prefix. All fields have bias $2^{71}$, so a prefix of mathematical zeros consists of repeated copies of the bias. To multiply a group by the entries in one row, [Tails](lean/Tails.lean) stores the remaining digits as $y$ and uses $2^{320}y+1$. The low 320 bits of the accumulated product give the sum of the row multipliers. They cannot overflow, since there are at most 8,192 multipliers, each below $2^{160}$. The high part gives the product with the shortened columns. Shifting this product to its original position and adding the omitted prefix times the sum of the multipliers recovers the entire dot product. Lean checks the reconstructed factor, so any change to the factor still has to pass all the matrix inequalities.
 
 ## An explicit energy floor in Lean
 
-The fourteen-site run checks $e(\alpha)>10^{-55}$ on $[0,0.46]$ as `Theory.KitaevPaper.uniform`. The fifteen-site run checks the same inequality on $[0,0.4601]$ as `Theory.KitaevSpin46010.uniform`. In each namespace `pauli` applies to every sequence of Pauli ground energies. These estimates follow from the same endpoint tests without further matrix checks.
+The theorems `Theory.KitaevSpin46001.covered` and `Theory.KitaevSpin46010.covered` prove $e(\alpha)>10^{-55}$ on $[0,0.46001]$ and $[0,0.4601]$. In each namespace `pauli` applies to every sequence of Pauli ground energies. These estimates follow from the same endpoint tests without further matrix checks.
 
-The estimate uses only the range of the stored coefficients. In the reduced tests the two arrays $D=U+E_1(S)$ and $S$ have entries of absolute value at most $2^{71}$. The witness is a sum of three terms after substituting $U=D-E_1(S)$. Inserting zeros, multiplying by Pauli signs and averaging with the adjoint preserve these bounds. The short tests have the smaller entry bound $2^{51}$. A Hermitian matrix of order at most $32768$ with entries of absolute value at most $3\cdot 2^{71}$ has norm at most $V=32768\cdot 3\cdot 2^{71}$. The unit margin therefore gives $e\ge 1/(58V^2)>10^{-55}$. The separate integer calculation uses the actual row sums and larger margins to obtain $e>10^{-36}$.
+The estimate uses only the range of the stored coefficients. In the reduced tests the two arrays $D=U+E_1(S)$ and $S$ have entries of absolute value at most $2^{71}$. The witness is a sum of three terms after substituting $U=D-E_1(S)$. Inserting zeros, multiplying by Pauli signs and averaging with the adjoint preserve these bounds. The short tests have the smaller entry bound $2^{51}$. A Hermitian matrix of order at most $32768$ with entries of absolute value at most $3\cdot 2^{71}$ has norm at most $V=32768\cdot 3\cdot 2^{71}$. The unit margin therefore gives $e\ge 1/(58V^2)>10^{-55}$.
 
 ## From the local matrix to a strict bound
 
@@ -99,7 +89,7 @@ $$
        +\alpha\sum_{j=1}^{n-1} Z_{\lt j-1}X_j.
 $$
 
-This formula includes both end linear terms. The auxiliary open charge in Section 2 of [the earlier lower-bound paper](https://github.com/Kuprel/kitaev-bound/blob/v1.1.1/output/pdf/kitaev-bound.pdf) omits the right one. The open convention of [Miura, Shimomura and Totsuka, Eq. (5)](https://arxiv.org/pdf/2310.19493#page=2) omits both. The periodic charge is $Q_n=R_n+\alpha X_0 Z_{n-1}$, with $H=Q_n^2/2$. [SpinModel](../../Kitaev/SpinModel.lean) checks the equality at every length.
+This formula includes both end linear terms. The auxiliary open charge in Section 2 of [the earlier lower-bound paper](https://github.com/Kuprel/oqm-b28/blob/v1.1.1/output/pdf/kitaev-bound.pdf) omits the right one. The open convention of [Miura, Shimomura and Totsuka, Eq. (5)](https://arxiv.org/pdf/2310.19493#page=2) omits both. The periodic charge is $Q_n=R_n+\alpha X_0 Z_{n-1}$, with $H=Q_n^2/2$. [SpinModel](../../Kitaev/SpinModel.lean) checks the equality at every length.
 
 For $M,N\ge1$, joining two cut chains gives
 $R_{M+N}=R_M\otimes I+P_M\otimes R_N+\alpha D_M\otimes X_0$.
@@ -209,7 +199,7 @@ Each gzip file decompresses to whitespace-separated decimal integers. Its header
 3. Read $b$ for the left endpoint in the same triangular format.
 4. Read $b$ for the right endpoint in the same triangular format.
 
-The verifier forms $H=2\,\mathrm{den}\,(T_+-\mu I)$. The independent integer test uses $\mu=2800$ on the reduced blocks through $0.46004$ and $\mu=100$ on the fifteen-site block. With the norm bounds above, this gives $e(\alpha)>10^{-33}$ on $[0,0.46004]$ and $e(\alpha)>10^{-36}$ on $[0,0.4601]$. Passing `--margin 1` checks all reduced blocks at unit margin in their original units. For example, in row $i$ of the scaled charge, the coefficient of flip $2^j$ is $(\mathrm{den}-t)(-1)^{|i\mathbin{\&}(2^j-1)|}$ plus $t(-1)^{|i\mathbin{\&}(2^{j-1}-1)|}$ for $j>0$. At $j=m$ the flip becomes the identity in the selected subspace. The other rows of (2) use only the parity tests, a shift of the indices by one bit and the first flip on $S$.
+The verifier forms $H=2\,\mathrm{den}\,(T_+-\mu I)$. The independent integer test uses $\mu=2800$ on the reduced blocks through $0.46004$ and $\mu=100$ on the fifteen-site block. Passing `--margin 1` checks all reduced blocks at unit margin in their original units. For example, in row $i$ of the scaled charge, the coefficient of flip $2^j$ is $(\mathrm{den}-t)(-1)^{|i\mathbin{\&}(2^j-1)|}$ plus $t(-1)^{|i\mathbin{\&}(2^{j-1}-1)|}$ for $j>0$. At $j=m$ the flip becomes the identity in the selected subspace. The other rows of (2) use only the parity tests, a shift of the indices by one bit and the first flip on $S$.
 
 ### Exact positivity check
 

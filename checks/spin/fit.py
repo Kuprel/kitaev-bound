@@ -40,7 +40,6 @@ def write(path, rows):
     with path.open("wb") as file:
         for row in rows:
             file.write(b"".join((x + BIAS).to_bytes(9, "little") for x in row))
-    print(path, path.stat().st_size, flush=True)
 
 
 def optimized(matrix, den):
@@ -108,8 +107,11 @@ def optimized(matrix, den):
         block.require(worst <= TOL, "failed uniform residual test")
 
 
-def generate(path, out, fast=True, sides=("lo", "hi")):
-    m, den, (left, right), u, s, bs = block.read(path)
+def generate(path, out, part, fast=True):
+    """Write the common witness, or one boundary matrix with its Gram factor.
+
+    The three parts do not depend on one another."""
+    m, den, ends, u, s, bs = block.read(path)
     block.require(den == 100000 and 2 <= m <= 13, "unsupported block")
     d = len(u)
     # At order 8192 rescale the entire local inequality by eight to
@@ -118,29 +120,31 @@ def generate(path, out, fast=True, sides=("lo", "hi")):
         for matrix in (u, s, *bs):
             for row in matrix:
                 row[:] = [8 * x for x in row]
-    print("Starting", d, left, right, flush=True)
     out.mkdir(exist_ok=True, parents=True)
-    matrix = block.extend(s, 1)
-    for x, y in zip(matrix, u):
-        for j in range(d):
-            x[j] += y[j]
-    write(out / "d.bin", matrix)
-    del matrix
-    write(out / "s.bin", s)
-    for side, t, b in zip(("lo", "hi"), (left, right), bs):
-        if side not in sides:
-            continue
-        write(out / (side + "B.bin"), b)
-        rows = block.reduced(u, s, b, den, t)
-        print("Reduced matrix constructed", t, flush=True)
-        g = list((optimized if fast else gram)(rows, den))
-        del rows
-        write(out / (side + "G.bin"), zip(*g))
-        del g
-    print("Done", flush=True)
+    if part == "witness":
+        matrix = block.extend(s, 1)
+        for x, y in zip(matrix, u):
+            for j in range(d):
+                x[j] += y[j]
+        write(out / "d.bin", matrix)
+        write(out / "s.bin", s)
+        return
+    side = ("lo", "hi").index(part)
+    write(out / (part + "B.bin"), bs[side])
+    rows = block.reduced(u, s, bs[side], den, ends[side])
+    del u, s, bs
+    g = list((optimized if fast else gram)(rows, den))
+    del rows
+    write(out / (part + "G.bin"), zip(*g))
 
 
 if __name__ == "__main__":
-    import sys
+    from argparse import ArgumentParser
 
-    generate(Path(sys.argv[1]), Path(sys.argv[2]))
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("certificate", type=Path)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("part", choices=["witness", "lo", "hi"])
+    parser.add_argument("--pure", action="store_true", help="use only Python")
+    args = parser.parse_args()
+    generate(args.certificate, args.folder, args.part, fast=not args.pure)

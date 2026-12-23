@@ -42,9 +42,6 @@ def flag (a : ℤ) (n : ℕ) := C.V (a-n) n * (1-C.e a)
 theorem markP (a : ℤ) (j : ℕ) : IsStarProjection (C.mark a j) :=
   (C.vP ..).mul (C.proj _).one_sub (negR (C.comV ..))
 
-theorem flagP (a : ℤ) (n : ℕ) : IsStarProjection (C.flag a n) :=
-  (C.vP ..).mul (C.proj _).one_sub (negR (C.comV ..))
-
 theorem mark_sum (a : ℤ) (n : ℕ) : ∑ j ∈ Finset.range n, C.mark a j = 1-C.V a n := by
   convert Finset.sum_range_sub' (C.V a) n using 1
   · exact Finset.sum_congr rfl fun j _ => by rw [mark, mul_sub, mul_one, VS]

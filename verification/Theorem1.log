@@ -1,0 +1,33 @@
+Checked Theory.KitaevPaper.theorem1 with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevPaper.theorem1 :
+  ∃ e p,
+    (∀ α ∈ Set.Icc 0 (1 / 2),
+        (∃ E, ∀ (n : ℕ), Theory.KitaevPauli.sumGround (n + 3) α (E n)) ∧
+          ∀ (E : ℕ → ℝ),
+            (∀ (n : ℕ), Theory.KitaevPauli.sumGround (n + 3) α (E n)) →
+              Filter.Tendsto (fun n => E n / ↑(n + 3)) Filter.atTop (nhds (e α)) ∧
+                ∀ (n : ℕ), |E n / ↑(n + 3) - e α| ≤ √2 * α / ↑(n + 3)) ∧
+      ContinuousOn e (Set.Icc 0 (1 / 2)) ∧
+        IsLeast {α | α ∈ Set.Icc 0 (1 / 2) ∧ e α = 0} p ∧
+          0.4601 < p ∧
+            p ≤ 500 / 1031 ∧
+              500 / 1031 < 0.485 ∧
+                (∀ α ∈ Set.Icc 0 0.4601, 1 / 10 ^ 55 < e α) ∧
+                  (∀ α ∈ Set.Icc (500 / 1031) (1 / 2), e α = 0) ∧
+                    (∀ α ∈ Set.Icc (1 / 2 - 1 / 9999) (1 / 2),
+                        ∀ (N : ℕ) [inst : NeZero N],
+                          2 ^ 30 ≤ N →
+                            ∀ (E : ℝ),
+                              Theory.KitaevPauli.sumGround N α E →
+                                (0 ≤ E ∧ ↑N ^ 2 * E ≤ (1 / 2) ^ 49) ∧
+                                  Module.finrank ℂ
+                                        ↥(Module.End.eigenspace (Matrix.toLin' (Theory.KitaevPauli.spinSum N α)) ↑E) =
+                                      2 ∧
+                                    ∀ (L : ℝ),
+                                      L ≠ E →
+                                        Module.End.HasEigenvalue (Matrix.toLin' (Theory.KitaevPauli.spinSum N α)) ↑L →
+                                          E + 51e-3 < L) ∧
+                      ∃ δ,
+                        0 < δ ∧
+                          ∀ α ∈ Set.Icc (1 / 2 - 1 / 9999) (1 / 2),
+                            ∀ (N : ℕ) [inst : NeZero N], 2 < N → Theory.KitaevPauli.Separated N α δ

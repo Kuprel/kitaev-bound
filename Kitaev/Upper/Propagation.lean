@@ -158,24 +158,6 @@ theorem propagate (hj : 0 ≤ J) (e : Evolution K U) (r : ∀ t ∈ Icc 0 L, W.R
   rw [zero_mul,add_zero] at u
   exact ge_of_tendsto u (Filter.Eventually.of_forall fun n => (v n L (right_mem_Icc.mpr hl)).2 m)
 
-theorem propagate_adjoint (hj : 0 ≤ J) (e : Evolution K U)
-    (r : ∀ t ∈ Icc 0 L, W.Rate (K t) J)
-    (a : W.Has x D) (hl : 0 ≤ L) :
-    W.Has (adj (U L) x) (D * Real.exp (J*L)) := by
-  have u := propagate hj (e.reverse L) (W := W)
-    (fun t ht => (r (L-t) ⟨sub_nonneg.mpr ht.2, sub_le_self _ ht.1⟩).neg) a hl
-  simpa only [sub_self,e.init,one_mul,star_star] using u
-
-theorem propagate_both (hj : 0 ≤ J) (e : Evolution K U)
-    (r : ∀ t, W.Rate (K t) J) (a : W.Has x D) (t : ℝ) :
-    W.Has (adj (star (U t)) x) (D * Real.exp (J*|t|)) := by
-  rcases le_total 0 t with ht|ht
-  · rw [abs_of_nonneg ht]
-    exact propagate hj e (fun t _ => r t) a ht
-  · rw [abs_of_nonpos ht]
-    simpa only [neg_neg] using propagate hj e.flip (fun t _ => (r _).neg) a
-      (show 0 ≤ -t by linarith)
-
 end JW
 
 end

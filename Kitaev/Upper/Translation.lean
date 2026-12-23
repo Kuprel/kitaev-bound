@@ -193,7 +193,6 @@ def system (h : 1 < N) : System (shift N) where
   q := q N
   far _ _ a b := plus_comm (ZX_far a b)
   half _ := plus_half (ZX_right h) (Zsq _)
-  half' _ := plus_half (XZ_same h) (Xsq _)
   flip₀ j := toggle_plus (by rw [XZ_same h,neg_neg]) (Zsq j)
   flip₁ j := toggle_plus (ZX_right h) (Zsq (j+1))
   twist := twist _ _ (fun _ => rfl) (fun _ => rfl)

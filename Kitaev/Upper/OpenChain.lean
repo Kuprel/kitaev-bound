@@ -62,12 +62,6 @@ theorem Hf (a : ℤ) (n : ℕ) :
   rw [Nat.add_comm, Ha]
   simp [H]
 
-theorem ph_add (a : ℤ) {m : ℕ} (hm : 1 ≤ m) (n : ℕ) :
-    C.pinned a (m+n) = C.pinned a m + C.H (a+m-1) n := by
-  rw [pinned, pinned, show m+n-1 = m-1+n by omega, Ha, ← add_assoc]
-  congr 2
-  omega
-
 theorem ep_com (i : ℤ) {a : ℤ} {n : ℕ} (h : i < a) (g : a+n < i+N) :
     Commute (C.p.e i) (C.q.V a n) :=
   (C.q.Vcom fun j _ _ => (C.distant (by omega) (by omega)).symm).symm

@@ -37,11 +37,11 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}Supersymmetry restoration in the interacting Kitaev chain}
-\fancyhead[R]{\sffamily\footnotesize\color{sea}Preprint v1.4.1}
+\fancyhead[R]{\sffamily\footnotesize\color{sea}Preprint v1.5.0}
 \fancyfoot[L]{\sffamily\footnotesize\color{muted}Brett Kuprel\quad\textcolor{ruleline}{/}\quad Periodic Kitaev chain}
 \fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
 \fancypagestyle{opening}{\fancyhead[L]{\sffamily\small\bfseries\color{sea}SUPERSYMMETRY IN ONE DIMENSION}
-\fancyhead[R]{\sffamily\small\color{muted}Preprint v1.4.1 \enspace / \enspace 21 December 2026}}
+\fancyhead[R]{\sffamily\small\color{muted}Preprint v1.5.0 \enspace / \enspace 22 December 2026}}
 \raggedbottom
 \linespread{1.000}
 \newcommand{\partline}{\par\addvspace{4pt}}
@@ -100,7 +100,7 @@
 \newcommand{\Qop}{Q^{\rm o}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{E}
-\newcommand{\repo}{https://github.com/Kuprel/kitaev-bound}
+\newcommand{\repo}{https://github.com/Kuprel/oqm-b28}
 \let\newpart\partline
 \colorlet{teal}{sea}
 \colorlet{slate}{muted}
@@ -123,17 +123,17 @@ restoration in the interacting Kitaev chain\par}
 \href{https://orcid.org/0000-0002-5714-3972}{ORCID 0000-0002-5714-3972}}\par
 \vspace{3pt}
 
-\lead{Abstract}For the periodic interacting Kitaev chain, the first zero
-$p$ of the thermodynamic ground energy density satisfies $0.4601<p<0.4992$.
-A fifteen-site spin inequality gives the lower bound. For the upper bound
-we transport the ground doublet from $\alpha=1/2$, adjusting the frequency
-cutoff as the gap estimate changes. On $[0.4992,1/2]$ the density vanishes
-and the excitation gap is uniformly positive for all ring sizes $N\ge3$.
-For $N\ge2^{30}$ the gap exceeds $0.00656$. Lean~4 verifies these
-results and the implication from positive density to gap closure at
-interior couplings. For the Sannomiya--Katsura Majorana chain, an analytic
-argument with exact integer checks proves supersymmetry breaking for
-$|g|\ge1.225$.
+\lead{Abstract}For the periodic interacting Kitaev chain we prove that the
+thermodynamic ground energy density is positive for $0\le\alpha\le0.4601$ and
+zero for $500/1031\le\alpha\le1/2$. Its first zero $p$ therefore satisfies
+$0.4601<p<0.485$. A fifteen-site spin inequality gives the lower bound. For the
+upper bound we use a signed supercharge on open chains whose square has no
+positive off-diagonal entries. We bound this square below, uniformly in the
+length, by cutting the chain at empty runs of twelve sites and comparing blocks
+on doubling scales. On $[0.4999,1/2]$ the excitation gap is uniformly positive
+for all ring sizes $N\ge3$ and exceeds $0.051$ for $N\ge2^{30}$. At interior
+couplings positive density forces the gap to close as the ring grows. All
+results are proved in Lean~4 from its three standard axioms.
 
 \section{The first zero of the energy density}
 Consider the chain of Miura, Shimomura and Totsuka~\cite{mst}.
@@ -162,17 +162,18 @@ breaking~\cite{mst,mt}.
 exists uniformly on $[0,1/2]$ and is continuous. The first zero
 $p=\min\{\alpha\in[0,1/2]:e(\alpha)=0\}$ exists and satisfies
 \begin{equation}\label{eq:bound}
- \boxed{\quad 0.4601<p<0.4992 \quad}.
+ \boxed{\quad 0.4601<p\le\tfrac{500}{1031}<0.485 \quad}.
 \end{equation}
-In fact $e(\alpha)>10^{-55}$ throughout $[0,0.4601]$. On $I=[0.4992,1/2]$
-the density vanishes and $\inf_{\alpha\in I,\,N\ge3}\Delta_N(\alpha)>0$.
-For $\alpha\in I$ and $N\ge2^{30}$ the ground space has dimension two
-and $\Delta_N(\alpha)>0.00656$. The ground energy satisfies
+In fact $e(\alpha)>10^{-55}$ throughout $[0,0.4601]$ and $e(\alpha)=0$ throughout
+$[500/1031,1/2]$. On $I=[\frac12-\frac1{9999},\frac12]$, which contains
+$[0.4999,1/2]$, the gap has a uniform lower bound,
+$\inf_{\alpha\in I,\,N\ge3}\Delta_N(\alpha)>0$. For $\alpha\in I$ and
+$N\ge2^{30}$ the ground space has dimension two, $\Delta_N(\alpha)>0.051$ and
 \begin{equation}\label{eq:rate}
              0\le E_N(\alpha)\le \frac{2^{-49}}{N^2}.
 \end{equation}
-We write $\alpha_*=p$. No assumption about the number of transitions enters the proof.
-
+We write $\alpha_*=p$. No assumption about the number of transitions enters the
+proof. Every change between zero and positive density lies between the two bounds.
 
 \majorbreak
 \subsection{Comparison with earlier estimates}
@@ -184,13 +185,13 @@ Sannomiya obtained the lower bound in a different parametrization
 and investigated restoration near the solvable point by exact
 diagonalization~\cite[Secs.~4.2.2 and 4.2.3]{sannomiya}.
 The six- and seven-site argument~\cite{data} gave $p>0.457$.
-The fifteen-site bound leaves a difference of $0.0029$ to the
-numerical estimate. Our upper bound proves restoration on an explicit interval below the solvable point.
+The numerical estimate lies $0.0029$ above our lower bound and $0.022$ below
+our upper bound.
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.99\linewidth]{figures/spin-bounds.pdf}
 \captionof{figure}{Bounds on the first zero. The left segment marks
 positive density through $0.4601$. The right segment marks zero
-density from $0.4992$ to $1/2$. The dashed line gives the numerical
+density from $500/1031$ to $1/2$. The dashed line gives the numerical
 estimate~\cite{mt}. Theorem~1 places $p$ in the gray interval.}
 \label{fig:bounds}
 \end{minipage}\end{center}
@@ -199,10 +200,12 @@ estimate~\cite{mt}. Theorem~1 places $p$ in the gray interval.}
 energy while its energy per site tends to zero. To prove breaking,
 we find a local operator whose anticommutator with the charge is positive
 after a boundary correction. Summing its translates gives a lower bound
-proportional to the number of sites. To prove restoration, we follow the
-two ground states at $\alpha=1/2$. Supersymmetry expresses their common
-energy through a single matrix element. Locality forces that matrix
-element to vanish in the limit.
+proportional to the number of sites. To prove restoration, we give trial states
+on open chains whose total energy stays bounded as the chain grows. They are
+the ground vectors of the square of a signed charge. We need only a lower bound
+on that square, and it can be proved scale by scale (Section~\ref{sec:range}).
+Close to $\alpha=1/2$ a second argument follows the two ground states of the
+solvable point and also controls the excitation gap (Section~\ref{sec:upper}).
 
 \section{The thermodynamic limit}\label{sec:limit}
 \lead{Proposition 2}For $0\le\alpha\le1/2$, the limit in Theorem~1 exists and
@@ -500,30 +503,29 @@ Since $D$ is symmetric, $2|x_i x_j|\le x_i^2+x_j^2$ implies $D\succeq0$.
 Thus $H\succeq0$. The inequalities are exact even though the search
 used approximate eigenvectors and the factors were rounded.
 
-Run \code{python3 -B checks/spin/verify.py -{}-through 46010}.
-The checker uses Python and a C++17 compiler with signed 128-bit integers.
-It also checks a redundant fourteen-site interval ending at $0.46004$.
-The lower bound in \eqref{density} exceeds $10^{-33}$ through
-$0.46001$ and $10^{-36}$ through $0.4601$. Thus every nonnegative
-zero exceeds $0.4601$. Appendix~\ref{sec:verification} gives the Lean proof.
+Lean proves the inequalities of the table with the variant of this test in
+Appendix~\ref{sec:verification}. Thus every nonnegative zero exceeds $0.4601$.
+The program \code{python3 -B checks/spin/verify.py -{}-through 46010}
+repeats the check independently of Lean. It uses Python and a C++17 compiler
+with signed 128-bit integers.
 
+\input{range}
 \input{upper-summary}
 
+\input{range-appendix}
 \input{reference-and-transport}
 \input{extensions}
-\input{stages}
 \input{verification}
 \majorbreak
 \lead{Data availability}The Lean proofs, numerical certificates and
 verification scripts are publicly available in
-\href{\repo/tree/v1.4.1}{version 1.4.1 of the project repository}~\cite{data}.
+\href{\repo/tree/v1.5.0}{version 1.5.0 of the project repository}~\cite{data}.
 The directory \code{verification/} contains logs and source checksums.
 
-\lead{Scope of the formal proof}Lean verifies Theorem~1, Proposition~2,
-the fixed-scale estimate \eqref{eq:wide}, Theorems~7 and~8, and all
-nine intervals in Appendix~\ref{app:stages}. The extension to
-$0.46010005$ and Theorem~6 combine exact integer checks with analytic
-arguments. The exponential energy estimate in Theorem~9 is analytic.
+\lead{Scope of the formal proof}Lean proves every theorem and proposition in
+this paper: Theorems~1, A, B and~5--8 and Propositions~2--4. The proofs use only
+propositional extensionality, choice and quotient soundness. The programs with
+integer arithmetic repeat some of the finite tests independently.
 
 \lead{Funding}The author received no external support for this research.
 
@@ -533,12 +535,14 @@ no other relevant interests.
 \lead{AI use disclosure}Brett Kuprel set the research objective, directed the work and requested
 a standalone formal proof. Anthropic Claude Fable 5.2 assisted with the
 initial analytic estimate and its formalization. OpenAI Codex Astra 6.3
-developed the initial block argument and the upper bound, implemented
+developed the initial block argument and the first upper bound, implemented
 the checks, assisted with the literature review and drafted the two
 earlier working papers. OpenAI GPT-6 helped combine and edit those papers.
 OpenAI Codex (GPT-6) assisted with the spin formulation, the larger
 witnesses, their search and verification, the Lean proofs, the figures,
-the arguments in the appendices and this manuscript. The author directed
+the arguments in the appendices and this manuscript. Anthropic Claude Opus 5.6
+developed the proof of zero density on $[500/1031,1/2]$ and its Lean
+formalization and helped revise the manuscript. The author directed
 the formalization, the axiom audits and independent checks
 with integer arithmetic. The author takes responsibility for the results
 and their presentation.
@@ -561,10 +565,11 @@ Emergent spacetime supersymmetry in an interacting Kitaev chain with explicit su
 Spontaneous supersymmetry breaking and Nambu-Goldstone modes in interacting Majorana chains,
 doctoral thesis, University of Tokyo. \href{https://arxiv.org/abs/2401.07419}{arXiv:2401.07419}.
 \bibitem{data} B. Kuprel, Bounds on supersymmetry restoration in the interacting
-Kitaev chain, \href{\repo/tree/v1.4.1}{Lean proofs and data, version 1.4.1 (2026)}.
+Kitaev chain, \href{\repo/tree/v1.5.0}{Lean proofs and data, version 1.5.0 (2026)}.
 Earlier calculations appear in \href{\repo/tree/v1.1.1}{version 1.1.1},
 \href{\repo/tree/v1.2.1}{version 1.2.1} and \href{\repo/tree/v1.3.0}{version 1.3.0}.
 The \href{\repo/blob/v1.4.0/output/pdf/kitaev-bound.pdf}{longer version 1.4.0} includes additional results on the open interval.
+\href{\repo/tree/v1.4.1}{Version 1.4.1} proves a uniform gap on $[0.4992,1/2]$.
 \bibitem{bmns} S. Bachmann, S. Michalakis, B. Nachtergaele, and R. Sims,
 Automorphic equivalence within gapped phases of quantum lattice systems,
 \href{https://doi.org/10.1007/s00220-011-1380-0}{Commun. Math. Phys. \textbf{309}, 835 (2012)}.
@@ -576,10 +581,6 @@ Contemp. Math. \textbf{717}, 93 (2018).
 \bibitem{clarabel} P. J. Goulart and Y. Chen,
 Clarabel: An interior-point solver for conic programs with quadratic objectives
 (2024). \href{https://arxiv.org/abs/2405.12762}{arXiv:2405.12762}.
-\bibitem{sk} N. Sannomiya and H. Katsura,
-Supersymmetry breaking and Nambu-Goldstone fermions in interacting Majorana chains,
-\href{https://doi.org/10.1103/PhysRevD.99.045002}{Phys. Rev. D \textbf{99}, 045002 (2019)}.
-\href{https://arxiv.org/abs/1712.01148}{arXiv:1712.01148}.
 \end{thebibliography}
 \endgroup
 \end{document}

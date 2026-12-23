@@ -28,7 +28,7 @@ private theorem coeff_rescale {s : ℝ} (e : 2*(1+s)*α = 1) (i : Fin N) :
   rw [smul_add, smul_smul, h, plusP, coeff]
   module
 
-private theorem density_rescale {s : ℝ} (e : 2*(1+s)*α = 1) (i : Fin N) :
+theorem density_rescale {s : ℝ} (e : 2*(1+s)*α = 1) (i : Fin N) :
     (2*α) • JW.r N s i.val = density α i := by
   rw [JW.r, ← smul_mul_assoc, coeff_rescale e, JW.B, Int.cast_add,
     Int.cast_natCast, Fin.cast_val_eq_self, Int.cast_one, density]

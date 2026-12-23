@@ -1,4 +1,4 @@
-$ python3.12 -B checks/gap/pin.py
+$ python3 -B checks/gap/pin.py
 Checking pin.json
 B: vacuum row zero and all 31 complementary leading minors positive
 Base: vacuum row zero and all 31 complementary leading minors positive
@@ -7,82 +7,19 @@ Checking pin7.json
 B: vacuum row zero and all 127 complementary leading minors positive
 Base: vacuum row zero and all 127 complementary leading minors positive
 Step: vacuum row zero and all 255 complementary leading minors positive
-$ python3.12 -B checks/gap/make_pin.py --check
+$ python3 -B checks/gap/make_pin.py --check
 Verified the credit table and all 9 Gram factors in PinData.lean.
-$ python3.12 -B checks/gap/constants.py
+$ python3 -B checks/gap/constants.py
 Crossing rate < 284,785 <= 285,000
 Left endpoint 9997/19998 < 0.4999. Physical gap > 0.051.
-Exponential bound E_N <= 2^(-N/2504) for N >= 2^30.
-Exponential bound E_N <= 2^(-N/325) for N >= 2^30.
 All rational inequalities passed.
-$ python3.12 -B checks/gap/check_stages.py
- 681 steps   left =   2000000/4001601   gap > 0.10160
-1055 steps   left =   1000000/2001201   gap > 0.08922
-1461 steps   left =   2000000/4003203   gap > 0.07598
-1912 steps   left =     400000/800801   gap > 0.06174
-2429 steps   left =   1000000/2002403   gap > 0.04627
-3066 steps   left = 10000000/20028041   gap > 0.02887
-3477 steps   left = 10000000/20030047   gap > 0.01887
-3505 steps   left = 10000000/20030167   gap > 0.01822
-4073 steps   left =   2500000/5008013   gap > 0.00656
-$ python3.12 -B checks/gap/test_pin.py -v
+$ python3 -B checks/gap/test_pin.py -v
 test_integer_rounding_and_encoding (__main__.PinTests.test_integer_rounding_and_encoding) ... ok
 test_lean_grams (__main__.PinTests.test_lean_grams) ... ok
 test_negative_controls (__main__.PinTests.test_negative_controls) ... ok
 test_tensor_products (__main__.PinTests.test_tensor_products) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 37.603s
-
-OK
-$ python3.12 -B checks/gap/test_duality.py -v
-test_amplitude_average (__main__.RingDuality.test_amplitude_average) ... ok
-test_block_flip (__main__.RingDuality.test_block_flip) ... ok
-test_cover_translation (__main__.RingDuality.test_cover_translation) ... ok
-test_cut_charge (__main__.RingDuality.test_cut_charge) ... ok
-test_hamiltonian (__main__.RingDuality.test_hamiltonian) ... ok
-test_lift_and_edge_weights (__main__.RingDuality.test_lift_and_edge_weights) ... ok
-test_local_changes (__main__.RingDuality.test_local_changes)
-Square of the charge and norm estimate for inhomogeneous couplings. ... ok
-test_odd_ring_sector (__main__.RingDuality.test_odd_ring_sector)
-Check both signs in the complementary sector of the cover. ... ok
-test_reflected_duality (__main__.RingDuality.test_reflected_duality)
-Untwisted even-to-even map, including the two boundary bonds. ... ok
-test_rounded_observables (__main__.RingDuality.test_rounded_observables) ... ok
-test_transform (__main__.RingDuality.test_transform) ... ok
-
-----------------------------------------------------------------------
-Ran 11 tests in 1.411s
-
-OK
-$ python3.12 -B checks/gap/test_exterior.py -v
-test_charge_and_reflection (__main__.Exterior.test_charge_and_reflection) ... ok
-test_moving_sites (__main__.Exterior.test_moving_sites)
-Vacuum cuts, an ordered bond window and both removed parities. ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 0.667s
-
-OK
-$ python3.12 -B checks/gap/test_roots.py -v
-test_boundary_identity (__main__.EndTerms.test_boundary_identity) ... ok
-test_duality_and_square (__main__.EndTerms.test_duality_and_square) ... ok
-test_one_positive_root_at_small_sizes (__main__.EndTerms.test_one_positive_root_at_small_sizes) ... ok
-test_one_site_recursion (__main__.EndTerms.test_one_site_recursion)
-Split off bit 0, retaining the order of the remaining bits. ... ok
-test_original_open_chain (__main__.EndTerms.test_original_open_chain)
-Reduce the open charge in Miura et al., Eq. (5), in all eight sectors. ... ok
-
-----------------------------------------------------------------------
-Ran 5 tests in 5.046s
-
-OK
-$ python3.12 -B checks/gap/test_exchange.py -v
-test_filtered_exchange (__main__.Exchange.test_filtered_exchange) ... ok
-test_hybrid_split (__main__.Exchange.test_hybrid_split) ... ok
-test_locality (__main__.Exchange.test_locality) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.796s
+Ran 4 tests in 98.185s
 
 OK

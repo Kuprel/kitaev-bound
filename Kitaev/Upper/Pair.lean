@@ -20,7 +20,6 @@ structure Pair (T : Shift N A) where
   q : Cells T
   far : ∀ i j, ¬ Int.ModEq N i j → ¬ Int.ModEq N i (j+1) → Commute (p.e i) (q.e j)
   half : ∀ j, p.e (j+1) * q.e j * p.e (j+1) = (1/2 : ℝ) • p.e (j+1)
-  half' : ∀ j, q.e j * p.e j * q.e j = (1/2 : ℝ) • q.e j
   flip₀ : ∀ j, ((2:ℝ) • p.e j-1)*q.e j =
     (1-q.e j)*((2:ℝ) • p.e j-1)
   flip₁ : ∀ j, ((2:ℝ) • p.e (j+1)-1)*q.e j =
@@ -150,12 +149,6 @@ theorem g_le (a : ℤ) {n : ℕ} (h : 1 ≤ n) : C.groundP ≤ C.W a n := by
 
 theorem kill (a : ℤ) {n : ℕ} (h : 1 ≤ n) : C.D a n * C.groundP = 0 := by
   rw [D, sub_mul, one_mul, pmR C.gp (C.wP a h) (C.g_le a h), sub_self]
-
-theorem kill_p (a : ℤ) {n : ℕ} (h : 1 ≤ n) : C.D a n * C.p.V a (n+1) = 0 := by
-  rw [D, sub_mul, one_mul, (C.wacts a h).1, sub_self]
-
-theorem kill_q (a : ℤ) {n : ℕ} (h : 1 ≤ n) : C.D a n * C.q.V a n = 0 := by
-  rw [D, sub_mul, one_mul, (C.wacts a h).2, sub_self]
 
 theorem p_q {a b i : ℤ} {n m k : ℕ} (u : a ≤ i) (v : i + 2*k + 1 ≤ a + n)
     (w : b ≤ i) (x : i + 2*k ≤ b + m) (hk : 2*k < N) :

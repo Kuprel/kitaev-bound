@@ -30,15 +30,6 @@ theorem rd_le (e : Int.ModEq N i j) : rd N i ≤ j.natAbs :=
 
 theorem rd_abs (N : ℕ) (i : ℤ) : rd N i ≤ i.natAbs := rd_le (Int.ModEq.refl _)
 
-@[simp] theorem rd_zero (N : ℕ) : rd N 0 = 0 := Nat.eq_zero_of_le_zero (rd_abs ..)
-
-theorem rd_mod_le (e : Int.ModEq N i j) : rd N i ≤ rd N j := by
-  obtain ⟨k,hk,h⟩ := rd_repr N j
-  exact (rd_le (e.trans hk)).trans_eq h
-
-theorem rd_mod (e : Int.ModEq N i j) : rd N i = rd N j :=
-  (rd_mod_le e).antisymm (rd_mod_le e.symm)
-
 theorem rd_n (N : ℕ) (i : ℤ) : rd N (-i) ≤ rd N i := by
   obtain ⟨k,hk,h⟩ := rd_repr N i
   exact (rd_le hk.neg).trans_eq (by rw [Int.natAbs_neg,h])
@@ -97,34 +88,6 @@ theorem rd_sum (i : ℤ) (f : ℕ → ℝ) (hf : ∀ n, 0 ≤ f n) :
 theorem rd_sum_self (f : ℕ → ℝ) (hf : ∀ n, 0 ≤ f n) :
     ∑ j ∈ Finset.range N, f (rd N j) ≤ 2 * ∑ k ∈ Finset.range N, f k := by
   simpa using rd_sum (N := N) 0 f hf
-
-theorem rd_count (i : ℤ) (m : ℕ) :
-    ((Finset.range N).filter (fun j : ℕ => rd N (i-j) ≤ m)).card ≤ 2 * (m+1) := by
-  have hi := rd_sum (N := N) i (fun n => if n ≤ m then 1 else 0) (by intro n;split <;> norm_num)
-  simp only [← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one] at hi
-  have sub : (Finset.range N).filter (fun j => j ≤ m) ⊆ Finset.range (m+1) :=
-    fun _ h => Finset.mem_range.mpr (Nat.lt_succ_of_le (Finset.mem_filter.mp h).2)
-  have l := Finset.card_le_card sub
-  rw [Finset.card_range] at l
-  exact (show _ ≤ 2 * ((Finset.range N).filter (fun j => j ≤ m)).card by exact_mod_cast hi).trans
-    (Nat.mul_le_mul_left _ l)
-
-theorem decay_sum (n : ℕ) :
-    (∑ k ∈ Finset.range n, 1/((k:ℝ)+1)^2) ≤ 2 := by
-  have v (m : ℕ) : (∑ k ∈ Finset.range m, 1/((k:ℝ)+1)^2) ≤ 2-2/((m:ℝ)+1) := by
-    induction m with
-    | zero => simp
-    | succ m ih =>
-      rw [Finset.sum_range_succ,Nat.cast_succ]
-      apply (add_le_add_left ih _).trans
-      field_simp
-      nlinarith
-  exact (v n).trans (sub_le_self _ (by positivity))
-
-theorem decay_ring :
-    (∑ j ∈ Finset.range N, 1/((rd N j:ℝ)+1)^2) ≤ 4 :=
-  (rd_sum_self (fun n => 1/((n:ℝ)+1)^2) (fun _ => by positivity)).trans
-    (by linarith [decay_sum N])
 
 end
 end Theory.KitaevStrict

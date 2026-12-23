@@ -109,7 +109,7 @@ theorem stack_single (x : Register N) : ∃ z : ℂ, stack e N * x * stack e N =
   single_from_trace (stackP F.p F.com N).isIdempotentElem F.tr_vac x
 
 theorem asFrame {T : Shift N (Register N)} {C : Cells T} (h : C.e = e) : Frame C u := by
-  refine ⟨F.sa,F.sq,by rw [h]; exact F.flip,by rw [h]; exact F.other,?_⟩
+  refine ⟨F.sa,by rw [h]; exact F.flip,by rw [h]; exact F.other,?_⟩
   rw [vac_eq_stack, h]
   exact F.stack_single
 

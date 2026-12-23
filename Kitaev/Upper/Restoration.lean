@@ -81,11 +81,9 @@ def epsilonWidth : ℝ := 1/10^4
 /-- Left endpoint of the interval stated in the paper. -/
 def upper : ℝ := 1/2 - epsilonWidth
 
-theorem upper_pos : 0 < upper := by norm_num [upper,epsilonWidth]
 theorem upper_lt : upper < 1/2 := by norm_num [upper,epsilonWidth]
 theorem upper_exact : upper = 1/2 - 1/10^4 := rfl
 theorem upper_decimal : upper = 0.4999 := by norm_num [upper_exact]
-theorem upper_width : 1/2 - upper = epsilonWidth := sub_sub_cancel _ _
 
 /-- The proof continues to a coupling strictly smaller than the stated endpoint. -/
 def pathLeft : ℝ := 1/(2*(1+JW.stepSize))
@@ -150,13 +148,6 @@ theorem path_restoration (ha : α ∈ Icc pathLeft (1/2:ℝ)) {E : ℕ → ℝ}
 theorem in_path (ha : α ∈ Icc upper (1/2:ℝ)) : α ∈ Icc pathLeft (1/2:ℝ) :=
   ⟨path_lt_upper.le.trans ha.1,ha.2⟩
 
-theorem upper_mem (ha : α ∈ Icc upper (1/2:ℝ)) : α ∈ Icc 0 (1/2:ℝ) :=
-  path_mem (in_path ha)
-
-theorem parametrization (ha : α ∈ Icc upper (1/2:ℝ)) :
-    ∃ s ∈ Icc 0 JW.stepSize, 2*(1+s)*α = 1 :=
-  path_parametrization (in_path ha)
-
 theorem ring_rate {N : ℕ} [NeZero N] (hN : 2^30 ≤ N)
     (ha : α ∈ Icc upper (1/2:ℝ)) {E : ℝ} (g : ground N α E) :
     0 ≤ E ∧ (N:ℝ)^2 * E ≤ (1/2:ℝ)^49 :=
@@ -188,14 +179,6 @@ theorem least_zero_le {p : ℝ}
 theorem least_zero_lt_4999 {p : ℝ}
     (h : IsLeast {α : ℝ | α ∈ Icc 0 (1/2 : ℝ) ∧ densityE α = 0} p) : p < 0.4999 :=
   (least_zero_le h).trans_lt (path_lt_upper.trans_eq upper_decimal)
-
-theorem first_zero_le :
-    ∃ a : ℝ, π/(π+4) ≤ a ∧ a ≤ upper ∧ densityE a = 0 ∧
-      ∀ α : ℝ, 0 ≤ α → α < a → 0 < densityE α := by
-  obtain ⟨a, ha, hp⟩ := least_zero
-  exact ⟨a, le_of_not_gt fun h => (density_pos ha.1.1 h).ne' ha.1.2,
-    (least_zero_le ha).trans path_lt_upper.le, ha.1.2, hp⟩
-
 
 end
 end Theory.KitaevStrict

@@ -48,26 +48,42 @@ theorem br_close (hx : Commute x z) :
 /-- The second three-site term enters only for a two-site extension. -/
 def nearFlux (k : ℕ) : ℝ := if k = 1 then 13/25 else 51/50
 
-theorem flux (k : ℕ) {u v w B C E : Register N}
+/-- Units of time in which the interaction terms stay below the constants of the light cone. -/
+structure Slow (N : ℕ) [NeZero N] (s g : ℝ) : Prop where
+  nonneg : 0 ≤ g
+  le_one : g ≤ 1
+  bond : ∀ i, g*‖bond N s i‖ ≤ 13/50
+
+theorem Slow.unit (hs : s ∈ Icc 0 (1/96)) : Slow N s 1 :=
+  ⟨zero_le_one, le_rfl, fun i => by rw [one_mul]; exact bond_small hs i⟩
+
+variable {g : ℝ}
+
+theorem Slow.triple (h : Slow N s g) (i : ℤ) : g*‖JW.triple N i‖ ≤ 1/4 :=
+  (mul_le_of_le_one_left (norm_nonneg _) h.le_one).trans (triple_small i)
+
+theorem flux (k : ℕ) {u v w B C E : Register N} (hg : 0 ≤ g)
     (a : Commute B v) (b : Commute C w) (c : Commute E v)
-    (p : ‖B‖ ≤ 13/50) (q : ‖C‖ ≤ 1/4) (r : ‖E‖ ≤ 1/4)
+    (p : g*‖B‖ ≤ 13/50) (q : g*‖C‖ ≤ 1/4) (r : g*‖E‖ ≤ 1/4)
     (e : ‖y‖ ≤ ‖br B u‖ + ‖br C u‖ + (if k = 1 then 0 else ‖br E u‖)) :
-    ‖y‖ ≤ nearFlux k*‖v-u‖ + 1/2*‖w-u‖ := by
-  apply e.trans
+    g*‖y‖ ≤ nearFlux k*‖v-u‖ + 1/2*‖w-u‖ := by
+  apply (mul_le_mul_of_nonneg_left e hg).trans
   unfold nearFlux
-  split <;> linarith [br_close (y:=u) a,br_close (y:=u) b,br_close (y:=u) c,
+  split <;> linarith [mul_le_mul_of_nonneg_left (br_close (y:=u) a) hg,
+    mul_le_mul_of_nonneg_left (br_close (y:=u) b) hg,
+    mul_le_mul_of_nonneg_left (br_close (y:=u) c) hg,
     mul_le_mul_of_nonneg_right p (norm_nonneg (v-u)),mul_le_mul_of_nonneg_right q (norm_nonneg (w-u)),
     mul_le_mul_of_nonneg_right r (norm_nonneg (v-u))]
 
-theorem right_flux (hs : s ∈ Icc 0 (1/96)) (lo : a+2 ≤ b) (hi : b+2 ≤ a+N)
+theorem right_flux (hg : Slow N s g) (lo : a+2 ≤ b) (hi : b+2 ≤ a+N)
     (u : Within a b x) (v : Within a (b-1) y) (w : Within a (b-2) z)
     {k : ℕ} (hk : k=1 ∨ k=2) :
-    ‖br (restricted N s a (b+k)-restricted N s a b) x‖ ≤
+    g*‖br (restricted N s a (b+k)-restricted N s a b) x‖ ≤
       nearFlux k*‖y-x‖ + 1/2*‖z-x‖ := by
-  apply flux k ((bond_here (s:=s) (b-1)).right (bond_even _) v le_rfl (by omega))
+  apply flux k hg.nonneg ((bond_here (s:=s) (b-1)).right (bond_even _) v le_rfl (by omega))
     ((triple_here (b-2)).right (triple_even _) w le_rfl (by omega))
     ((triple_here (b-1)).right (triple_even _) v le_rfl (by omega))
-    (bond_small hs _) (triple_small _) (triple_small _)
+    (hg.bond _) (hg.triple _) (hg.triple _)
   have a0 := (site_here (s:=s) b).right (site_even _) u le_rfl (by omega)
   have a1 := (site_here (s:=s) (b+1)).right (site_even _) u (by omega) (by omega)
   have a2 := (bond_here (s:=s) b).right (bond_even _) u le_rfl (by omega)
@@ -87,15 +103,15 @@ theorem right_flux (hs : s ∈ Icc 0 (1/96)) (lo : a+2 ≤ b) (hi : b+2 ≤ a+N)
     show b+1-1=b by omega,br_eq a2,zero_add,zero_add,show b+1-2=b-1 by omega]
   exact (norm_add_le ..).trans (add_le_add h le_rfl)
 
-theorem left_flux (hs : s ∈ Icc 0 (1/96)) (lo : a+2 ≤ b) (hi : b ≤ a-2+N)
+theorem left_flux (hg : Slow N s g) (lo : a+2 ≤ b) (hi : b ≤ a-2+N)
     (u : Within a b x) (v : Within (a+1) b y) (w : Within (a+2) b z)
     {k : ℕ} (hk : k=1 ∨ k=2) :
-    ‖br (restricted N s (a-k) b-restricted N s a b) x‖ ≤
+    g*‖br (restricted N s (a-k) b-restricted N s a b) x‖ ≤
       nearFlux k*‖y-x‖ + 1/2*‖z-x‖ := by
-  apply flux k ((bond_here (s:=s) (a-1)).left (bond_even _) v (by omega) (by omega))
+  apply flux k hg.nonneg ((bond_here (s:=s) (a-1)).left (bond_even _) v (by omega) (by omega))
     ((triple_here (a-1)).left (triple_even _) w (by omega) (by omega))
     ((triple_here (a-2)).left (triple_even _) v (by omega) (by omega))
-    (bond_small hs _) (triple_small _) (triple_small _)
+    (hg.bond _) (hg.triple _) (hg.triple _)
   have a0 := (site_here (s:=s) (a-1)).left (site_even _) u (by omega) (by omega)
   have a1 := (site_here (s:=s) (a-2)).left (site_even _) u (by omega) (by omega)
   have a2 := (bond_here (s:=s) (a-2)).left (bond_even _) u (by omega) (by omega)

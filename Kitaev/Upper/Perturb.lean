@@ -136,11 +136,6 @@ theorem nh_diff (hs : s ∈ Icc 0 1) : ‖h N s - h N 0‖ ≤ 3*s := by
     abs_of_nonneg (by positivity)]
   nlinarith [mul_le_mul_of_nonneg_left (nV (N := N)) hs.1,hs.1,hs.2]
 
-theorem nh (hs : s ∈ Icc 0 1) : ‖h N s‖ ≤ 4 := by
-  have q := norm_add_le (h N s-h N 0) (h N 0)
-  rw [sub_add_cancel] at q
-  linarith [nh_diff (N := N) hs,nh0 (N := N),hs.2]
-
 theorem nr (hs : s ∈ Icc 0 1) : ‖r N s 0‖ ≤ 2 := by
   rw [r]
   apply (normR _ (siteB _).norm).trans

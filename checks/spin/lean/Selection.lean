@@ -93,7 +93,6 @@ theorem fixed (hm : 1 ≤ m) (hw : every (witnessRow m p w) (2^m) = true) : Fixe
   have h := good (hw i (by have := dbl hm; omega)).1.1.2
   rwa [Nat.mod_eq_of_lt hi] at h
 
-def matchPar (m i j : ℕ) (v : ℤ) : ℤ := if phase m i = phase m j then v else 0
 def rep (m : ℕ) (b : Code) (i j : ℕ) := val (b (i % 2^(m-1))) (j % 2^(m-1))
 
 theorem repeat_spec {b : Code} (hm : 1 ≤ m) (hb : ∀ k < 2^(m-1), Good (2^(m-1)) (b k))

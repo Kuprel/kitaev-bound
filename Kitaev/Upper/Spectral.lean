@@ -237,22 +237,6 @@ theorem low_cont {G : ℝ → A} (hg : Continuous G) (h : ∀ t, IsSelfAdjoint (
   · intro t;rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (f_nn _),evolve_norm (h _)]
   · intro t;exact continuous_const.smul (evolve_cont hg continuous_const _)
 
-theorem drive_tight (h : IsSelfAdjoint H) (x : A) :
-    ‖drive H x‖ ≤ ‖x‖ * timeScale * 3 := by
-  have a (t : ℝ) : ‖f t • window H x t‖ ≤
-      ‖x‖ * timeScale * (2*f t + (1/64)*moment t) := by
-    rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (f_nn _)]
-    apply (mul_le_mul_of_nonneg_left (window_norm h x t) (f_nn _)).trans
-    rw [show f t * (‖x‖ * (timeScale*|t|)) = ‖x‖ * timeScale * (f t * |t|) by ring]
-    exact mul_le_mul_of_nonneg_left (first_dom _) (mul_nonneg (norm_nonneg _) timeScale_pos.le)
-  have t := f_int.const_mul 2
-  have k := moment_int.const_mul (1/64)
-  apply (norm_integral_le_of_norm_le ((t.add k).const_mul _) (ae_of_all _ a)).trans
-  simp only [Pi.add_apply]
-  rw [integral_const_mul,integral_add t k,integral_const_mul,integral_const_mul,f_total]
-  exact mul_le_mul_of_nonneg_left (by linarith [moment_bound])
-    (mul_nonneg (norm_nonneg _) timeScale_pos.le)
-
 end Spectral
 
 end

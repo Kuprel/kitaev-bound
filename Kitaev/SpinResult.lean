@@ -7,9 +7,6 @@ namespace Theory.KitaevSpin
 open Filter Set UnsolvedTargets.Kitaev KitaevBound KitaevLimit
 open scoped Topology
 
-theorem density_positive {α : ℝ} (h : α ∈ Icc 0 (0.4584 : ℝ)) : 0 < densityE α :=
-  start.positive h
-
 theorem positive {α : ℝ} (ha : α ∈ Icc 0 (0.4584 : ℝ))
     {E : ℕ → ℝ} (h : ∀ n, ground (n+3) α (E n)) :
     ∃ e : ℝ, Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) ∧ 0 < e :=

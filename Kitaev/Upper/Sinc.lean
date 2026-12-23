@@ -40,11 +40,6 @@ theorem sinc_int (n : ℕ) (hn : 2 ≤ n) :
   rw [sq_abs]
   exact sinc_base _
 
-theorem sinc_cos_int (n : ℕ) (hn : 2 ≤ n) (w : ℝ) :
-    Integrable (fun t : ℝ => cos (w*t) * sinc t ^ n) volume := by
-  apply (sinc_int n hn).bdd_mul (c := 1) (by fun_prop)
-  exact ae_of_all _ fun _ => abs_cos_le_one _
-
 def dil (a t : ℝ) := a^2 * sinc (a*t)^2
 
 theorem int_dil (a : ℝ) : Integrable (dil a) volume := by
@@ -135,26 +130,6 @@ theorem band (n : ℕ) (hn : 2 ≤ n) (w : ℝ) (h : (n:ℝ) ≤ |w|) :
     simp_rw [e] at v
     rw [integral_const_mul] at v
     linarith
-
-theorem band_complex (n : ℕ) (hn : 2 ≤ n) (w : ℝ) (h : (n:ℝ) ≤ |w|) :
-    (∫ t : ℝ, sinc t ^ n • Complex.exp (↑(w*t)*Complex.I)) = 0 := by
-  have v : (∫ t : ℝ, sin (w*t)*sinc t^n) = 0 := by
-    have z := integral_neg_eq_self (fun t : ℝ => sin (w*t) * sinc t^n) volume
-    simp only [mul_neg, sin_neg,sinc_neg,neg_mul,integral_neg] at z
-    linarith
-  have u : Integrable (fun t : ℝ => sin (w*t) * sinc t^n) volume :=
-    (sinc_int n hn).bdd_mul (c := 1) (by fun_prop) (ae_of_all _ fun _ => abs_sin_le_one _)
-  have e (t : ℝ) : sinc t ^ n • Complex.exp (↑(w*t)*Complex.I) =
-      ↑(cos (w*t)*sinc t^n) + ↑(sin (w*t)*sinc t^n)*Complex.I := by
-    simp only [Complex.real_smul,Complex.exp_mul_I,Complex.ofReal_mul,
-      Complex.ofReal_cos,Complex.ofReal_sin]
-    ring
-  simp_rw [e]
-  rw [integral_add (f := fun t => (↑(cos (w*t)*sinc t^n):ℂ))
-    (g := fun t => ↑(sin (w*t)*sinc t^n)*Complex.I)
-    ((sinc_cos_int n hn w).ofReal (𝕜 := ℂ)) (u.ofReal.mul_const Complex.I),integral_mul_const,integral_complex_ofReal,
-    integral_complex_ofReal,band n hn w h,v]
-  simp
 
 
 /-! ### Four wider factors and sixteen narrower factors -/

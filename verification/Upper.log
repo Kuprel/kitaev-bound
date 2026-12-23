@@ -1,0 +1,10 @@
+Checked Theory.KitaevCut.square_lower with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevCut.square_lower {e : ℝ} (he : 0 < e) (h1 : e ≤ 31 / 500) (n : ℕ) (v : Theory.KitaevCut.Cube n → ℝ) :
+  1 / 1000 * v ⬝ᵥ v ≤ Theory.KitaevCut.q (Theory.KitaevCut.D e n) v
+Checked Theory.KitaevCut.density_zero_range with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevCut.density_zero_range {α : ℝ} (h1 : 500 / 1031 ≤ α) (h2 : α ≤ 1 / 2) : Theory.KitaevLimit.densityE α = 0
+Checked Theory.KitaevCut.least_zero_le with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevCut.least_zero_le {p : ℝ}
+  (hp : IsLeast {α | α ∈ Set.Icc 0 (1 / 2) ∧ Theory.KitaevLimit.densityE α = 0} p) : p ≤ 500 / 1031
+Checked Theory.KitaevCut.restored_range with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevCut.restored_range {α : ℝ} (h1 : 500 / 1031 ≤ α) (h2 : α ≤ 1 / 2) : Theory.KitaevPauli.restored α

@@ -1,23 +1,24 @@
-\section{Why the gap and the energy must be controlled together}\label{sec:upper}
-A gap above two states still allows both energies to rise together.
-We control both quantities by following the two states at $\alpha=1/2$.
+\section{A uniform gap close to one half}\label{sec:upper}
+Section~\ref{sec:range} says nothing about excited states. Close to
+$\alpha=1/2$ we follow the two ground states of the solvable point. We
+control their energy and the gap above them together, because a gap above
+two states still allows both energies to rise.
 Write $N$ for the ring size and use the parameter
 \[
   s=\frac{1-2\alpha}{2\alpha},\qquad
   \alpha(s)=\frac{1}{2(1+s)},\qquad
   H_N(\alpha(s))=(2\alpha(s))^2 K_s .
 \]
+The interval $I$ of Theorem~1 is $0\le s\le s_*=2/9997$.
 For $N\ge2^{30}$ let $P=P_p+P_q$ project onto the two zero-energy
 states of $K_0$, one in each parity sector. In a moving basis defined by a
-unitary $U_s$, put $F_s=U_s^\dagger K_s U_s$. We maintain
+unitary $U_s$, put $F_s=U_s^\dagger K_s U_s$. We prove
 \begin{equation}\label{eq:maininvariant}
  F_s P=c_s P,\qquad 0\le c_s\le 2^{-49}/N^2,\qquad
- F_s-c_s\one\ge k_s K_0,\quad k_s>0 .
+ F_s-c_s\one\ge \tfrac{41}{800}(\one-P)\qquad(0\le s\le s_*).
 \end{equation}
-At $s=0$ take $U_0=\one$, $c_0=0$ and $k_0=1$. The seven-bond
-estimate of Appendix~\ref{app:frame} gives
-$K_0\ge 0.123874(\one-P)$. Thus the first two conditions bound the
-energy on the doublet, while the last keeps every other state above it.
+At $s=0$ take $U_0=\one$ and $c_0=0$. The estimate
+$K_0\ge0.119(\one-P)$ of Appendix~\ref{app:pin} holds there.
 
 \subsection{The energy of the doublet}
 The unitary $U_s$ commutes with translations and parity. While the
@@ -35,84 +36,73 @@ the site and bond tests defining them have overlap exponentially small
 in the block length. Approximating the transported term by an operator
 supported away from that block costs a second, controlled error.
 Summing over the $N$ translates gives $|z_s|\le 2^{-24}/N$
-(Appendix~\ref{app:increment}), which proves the bound on $c_s$.
+(Appendix~\ref{app:comparison}), which proves the bound on $c_s$.
 
 \subsection{The separation from all other states}
-A frequency filter suppresses matrix elements between the doublet
-and its complement. The narrower the gap, the longer the time over
-which the filter must average and the farther a local term can spread.
-We choose the cutoff anew at each step and carry the estimates for
-this spread forward.
+The unitary $U_s$ comes from a frequency filter that suppresses matrix
+elements between the doublet and its complement. The narrower the gap, the
+longer the time over which the filter must average and the farther a local
+term can spread. A single cutoff of $1/20$ suffices on the whole path.
 
-For a step of length $h$ from $b$, let $d$ be the multiplier in the
-local energy estimate. For $0\le t\le h$, the error is
-a sum of translates of a quasi-local operator $y_t$. The sum annihilates
-the doublet, and all translates have the same expectation in each
-vacuum. Thus both diagonal entries of $y_t$ on the doublet vanish.
-Parity forbids mixing, and the filter eliminates the matrix elements
-to the complement. Hence $y_tP=0$, which
-allows a bound relative to $K_0$ that is independent of ring size.
-In the notation of Appendix~\ref{app:increment}, this gives
+The square of the supercharge gives a second useful identity
+(Section~\ref{sec:rescale}). With $\sigma(s)=1+2200s$,
 \[
- (1+dt)(F_{b+t}-c_{b+t}\one)
- \ \ge\ (k_b-\mathcal E_h)K_0,\qquad
- \mathcal E_h=(33.370R+2714+12280a)C_h .
+ \sigma(s)(F_s-c_s\one)=K_0-\sum_{j}\tau_j(y_s),
 \]
-Here $a$ controls the filter, $R$ is a spatial radius, and $C_h$ bounds
-the error of a single term. Any positive $k'\le k_b$ satisfying
-$(1+dh)k'+\mathcal E_h\le k_b$ works for the entire step. A strict
-margin in the spectral separation lets the argument continue to the
-right endpoint (Appendix~\ref{app:stepclose}).
+where $y_s$ is quasi-local and $\tau_j$ are the translations. The sum on the
+right annihilates the doublet, and all translates have the same expectation in
+each vacuum. Thus both diagonal entries of $y_s$ on the doublet vanish. Parity
+forbids mixing, and the filter eliminates the matrix elements to the
+complement. Hence $y_sP=0$, which allows a bound relative to $K_0$ that is
+independent of the ring size. With $y_s\le b\one$, $b=7.25\cdot10^{-8}$, and the
+radius $r=140\,000$ it reads $\sum_j\tau_j(y_s)\le37rb\,K_0$, and
+\[
+ F_s-c_s\one\ \ge\ \frac{1-37rb}{\sigma(s)}K_0\ \ge\ \tfrac{41}{800}(\one-P).
+\]
+The right side exceeds the cutoff. This strict margin lets the argument
+continue from $s=0$ to $s_*$ (Appendix~\ref{app:close}).
 
-\subsection{The strict upper bound}
-The certificate in Appendix~\ref{app:certificate} verifies 4,073 such
-steps, ending at $s_f=0.0016026$ with $k_f=0.05315818$. The estimates
-hold at every intermediate time, and we choose the retained
-coefficients to be nonincreasing. Hence \eqref{eq:maininvariant} holds with $k_s\ge k_f$ for
-$0\le s\le s_f$. The two final comparisons are
-\[
- 624\,s_f=1.0000224>1,\qquad
- \frac{0.123874\,k_f}{(1+s_f)^2}>0.00656 .
-\]
-The first gives $\alpha(s_f)<\alpha(1/624)=0.4992$. The second bounds
-the gap after restoring the physical units of $H_N$. Dividing the
-energy estimate by $N$ gives $e=0$ through the entire closed interval
-$[\alpha(s_f),1/2]$, including its left endpoint. In particular
-$p\le\alpha(s_f)<0.4992$.
+\subsection{Completing Theorem 1}
+Returning to $H_N$ multiplies the gap by $(2\alpha)^2\ge(9997/9999)^2$, and
+$(9997/9999)^2\cdot\frac{41}{800}>0.051$. This and \eqref{eq:maininvariant} prove
+the statements on $I$ for $N\ge2^{30}$.
 
 For every smaller ring with $N\ge3$, the ground space has dimension
-two throughout the interval (Theorem~7). The third eigenvalue, counted
+two throughout the interval (Theorem~6). The third eigenvalue, counted
 with multiplicity, therefore exceeds the first by a continuous positive
 function. Compactness and the finite number of remaining sizes give a
-single positive lower bound for all $N\ge3$. Together with the estimates in the appendices,
-this proves Theorem~1.
+single positive lower bound for all $N\ge3$. Together with
+Sections~\ref{sec:test} and~\ref{sec:range}, this proves Theorem~1.
+
+With a cutoff that changes along the path the same method gives a gap above
+$0.00656$ on $[0.4992,1/2]$ for $N\ge2^{30}$. The certificate has 4,073 steps and
+is part of \href{\repo/tree/v1.4.1}{version 1.4.1} of the
+repository~\cite{data}.
 
 \section{What remains between the bounds}\label{sec:outlook}
-For any fixed $0<\alpha<1/2$ with $e(\alpha)>0$, Theorem~8 gives
+Only couplings in $(0.4601,500/1031)$ remain undecided.
+\href{https://openquantumproblems.com/p/B28}{Open Quantum Problems B28} asks
+whether $p<0.47$ and whether the zeros form an interval. By Theorem~A the first
+statement follows from a lower bound for $\mathsf H_n$ that is uniform in $n$ and
+larger than $\eps^2/4$ at $\eps=0.128$. Such bounds at every $\eps<1/p-2$ would
+prove the second. Couplings below $500/1031$ need new local inequalities.
+
+The gap is a separate question.
+For any fixed $0<\alpha<1/2$ with $e(\alpha)>0$, Theorem~7 gives
 \[
  0<\Delta_N(\alpha)<\frac{8\pi}{N\sqrt{e(\alpha)}}
  \qquad (N\ge4,\; N e(\alpha)\ge2).
 \]
-A positive lower bound on the gap as $N\to\infty$ at each fixed
-$\alpha\in(p,1/2]$ would therefore imply that the zero set is
-$[p,1/2]$. This argument allows the gap to decrease as $\alpha$
-approaches $p$. Extending the gap proof to those couplings is open,
-as is the quantitative target $p<0.47$ in
-\href{https://openquantumproblems.com/p/B28}{Open Quantum Problems B28}.
-
-\lead{A second chain}For the Majorana chain of Sannomiya and
-Katsura~\cite{sk}, with $H=Q^2$, comparison with the charge square
-at $g=4/\pi$ gives $e_{\rm M}(1.5)\ge(1.5-4/\pi)^2>0.0514$.
-Local witnesses extend the proof of breaking to $|g|\ge1.225$
-(Appendices~\ref{app:sk}--\ref{app:majorana-check}).
+A positive lower bound on the gap as $N\to\infty$ at a fixed coupling therefore
+implies zero density there. The converse is open. We do not know whether the gap
+stays positive between $500/1031$ and the interval $I$.
 
 \lead{Verification}The Lean 4 statement
-\href{\repo/blob/v1.4.1/checks/spin/lean/Bound46010.lean}{\code{Theory.KitaevSpin46010.paper}}
-combines the strict bounds with the thermodynamic limit, uniform gap
-and finite-size estimates. The audit reports only propositional
+\href{\repo/blob/v1.5.0/checks/Theorem1.lean}{\code{Theory.KitaevPaper.theorem1}}
+is Theorem~1 with the thermodynamic limit. The same project proves every other
+theorem and proposition of this paper. The audit reports only propositional
 extensionality, choice and quotient soundness. Appendix~\ref{sec:verification}
-explains how to repeat the checks. The extra digits of the lower bound in
-Theorem~5 and the Majorana result use separate integer checks.
+explains how to repeat the checks.
 
 \begin{center}\small
 \renewcommand{\arraystretch}{1.07}
@@ -120,12 +110,11 @@ Theorem~5 and the Majorana result use separate integer checks.
 \toprule
 \multicolumn{4}{@{}l}{\sffamily\bfseries\color{ink}Guide to the appendices}\\[1pt]
 \midrule
-\ref{app:reference}--\ref{app:short} & Reference gap and transport &
+\ref{app:certs}--\ref{app:tables} & Zero density on $[500/1031,1/2]$ &
 \ref{app:pairing}--\ref{app:exponential} & Doublet and gap closure\\
-\ref{app:wide}--\ref{app:close} & Fixed cutoff &
-\ref{app:stages}--\ref{app:certificate} & Proof up to $s_f$\\
-\ref{app:sk}--\ref{app:majorana-check} & Majorana chain &
+\ref{app:reference}--\ref{app:short} & Reference gap and transport &
 \ref{sec:verification} & Reproducing the checks\\
+\ref{app:wide}--\ref{app:close} & The gap on $I$ & &\\
 \bottomrule
 \end{tabular*}
 \end{center}
