@@ -27,11 +27,6 @@ theorem DensityBound.join {a b c d : ℝ} (left : DensityBound a b) (right : Den
   · exact left ⟨h.1, h₁⟩
   · exact right ⟨overlap.trans h₁, h.2⟩
 
-theorem DensityBound.restrict {a b c : ℝ} (h : DensityBound a b) (hcb : c ≤ b) :
-    DensityBound a c := by
-  intro α hα
-  exact h ⟨hα.1, hα.2.trans hcb⟩
-
 theorem DensityBound.positive {x y α : ℝ} (h : DensityBound x y) (hα : α ∈ Icc x y) :
     0 < densityE α :=
   lt_trans (by norm_num) (h hα)

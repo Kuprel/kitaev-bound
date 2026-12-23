@@ -319,19 +319,6 @@ theorem full_test {U : Register (n+2)} {S b : Register (n+1)} {α : ℝ}
   simp only [back_add, back_sub, back_smul, front_add, front_smul, front_back]
   module
 
-/-- The two endpoint tests use the same U and S. The boundary matrices
-are free to differ. This conclusion holds on the whole closed interval. -/
-theorem interval_positive {U : Register (n+2)} {S b₀ b₁ : Register (n+1)} {x y α : ℝ}
-    (hu : Uᴴ = U) (hp : parity (n+2) * U = -(U * parity (n+2)))
-    (hx : head (n+1) * U = -(U * head (n+1))) (hs : Sᴴ = S)
-    (h₀ : b₀ᴴ = b₀) (h₁ : b₁ᴴ = b₁) (lo : Reduced x U S b₀) (hi : Reduced y U S b₁)
-    (hxy : x < y) (hα : α ∈ Icc 0 (1/2 : ℝ)) (h : α ∈ Icc x y) :
-    0 < densityE α :=
-  KitaevCheck.interval_positive (admissible hu hp hx hs)
-    (boundary_herm x hs h₀) (boundary_herm y hs h₁)
-    (full_test hu hp hx lo) (full_test hu hp hx hi) hxy hα h
-
-
 /-! ## Identifying the matrix entries in the computational basis -/
 
 private theorem entry_p (i j : Fin 2) : p i j = 1/2 := by

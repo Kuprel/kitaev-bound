@@ -1,95 +1,47 @@
-'Theory.KitaevCheck.gram_lower_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.DensityBound.join' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevLimit.ground_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevLimit.least_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.DensityBound.least' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.pauli_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.pauli_path' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.DensityBound.pauli_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevReduced.interval_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevPauli.density_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.spinSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.spinH_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.periodic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.spin_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.spinGround_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevPauli.spinSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevPauli.spinH_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.restored_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.first_zero_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.first_zero_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.four' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.first_zero_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.first_zero_target' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevSpin.critical_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.Kitaev457.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.Kitaev457.first_zero_gt_457' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.Kitaev457.first_zero_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.Kitaev457.critical_window' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.Taper.moved_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.moved_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.quick_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.quick_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.Band.rate_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.Pair.pin_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.least_zero_lt_4999' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.zero_from_4999' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevStrict.least_zero_lt_4999 {p : ℝ} (h : IsLeast {α | α ∈ Icc 0 (1 / 2) ∧ KitaevLimit.densityE α = 0} p) :
-  p < 0.4999
-Theory.KitaevStrict.zero_from_4999 {α : ℝ} (ha : α ∈ Icc 0.4999 (1 / 2)) : KitaevLimit.densityE α = 0
-'Theory.KitaevStrict.path_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.least_zero_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.ring_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.zero_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.upper_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.path_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.path_lt_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.path_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.path_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.path_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.zero_before_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.gap_above' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.GroundDoublet.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.GroundDoublet.eigenvalue_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.exact_doublet' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.doublet_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.restored_and_gapped' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevPauli.restored_and_gapped' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevPauli.restored_and_gapped {α : ℝ} (ha : α ∈ Icc (1 / 2 - 1 / 9999) (1 / 2)) :
-  KitaevPauli.restored α ∧
-    ∀ (N : ℕ) [inst : NeZero N],
-      2 ^ 30 ≤ N →
-        ∀ (E : ℝ),
-          KitaevPauli.sumGround N α E →
-            (0 ≤ E ∧ ↑N ^ 2 * E ≤ (1 / 2) ^ 49) ∧
-              Module.finrank ℂ ↥(Module.End.eigenspace (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑E) = 2 ∧
-                ∀ (L : ℝ), L ≠ E → Module.End.HasEigenvalue (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑L → E + 51e-3 < L
+'Theory.KitaevCheck.gram_lower_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.DensityBound.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.DensityBound.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.DensityBound.pauli_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevSpin.pauli_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.density_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevCut.density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevCut.Cert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevCut.NodeW.of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevCut.NodeW.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevCut.NodeN.of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevCut.NodeN.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevCut.level_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevCut.chain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.Pair.directed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevStrict.JW.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.Ring.gap_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.LCert.RawW.Good.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.LCert.RawN.Good.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.level_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.chain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.Ring.chainLow_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.Raw.RawR.Good.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.Raw.RawI.Good.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.Ring.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.Ring.separated_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevPauli.remove_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.Ring.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.Ring.gap_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.Ring.no_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.finite_doublet' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevPauli.finite_doublet {N : ℕ} [NeZero N] {α E : ℝ} (hN : 2 < N) (hα : α ∈ Ioo 0 (1 / 2))
-  (hE : KitaevPauli.sumGround N α E) :
-  0 < E ∧ Module.finrank ℂ ↥(Module.End.eigenspace (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑E) = 2
 'Theory.KitaevPauli.endpoint_doublet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.doublet_all' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevPauli.remove_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevPauli.all_sizes_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevPauli.energy_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevPauli.exponential_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevPauli.Response.variational' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevPauli.Response.monotone_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevPauli.Response.interval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevPauli.all_sizes_gap :
-  ∃ δ, 0 < δ ∧ ∀ α ∈ Icc (1 / 2 - 1 / 9999) (1 / 2), ∀ (N : ℕ) [inst : NeZero N], 2 < N → KitaevPauli.Separated N α δ
-Theory.KitaevPauli.energy_of_gap {N : ℕ} [NeZero N] {α E δ : ℝ} (hN : 15 ≤ N) (hα : α ∈ Ioo 0 (1 / 2))
-  (hE : KitaevPauli.sumGround N α E) (hδ : 0 < δ) (h : KitaevPauli.Separated N α δ) :
-  E ≤ 130 * ↑N ^ 2 * 2 ^ (-(↑((N - 3) / 2) * δ / (36 / 5 + δ)))
-Theory.KitaevPauli.exponential_energy {N : ℕ} [NeZero N] {α E : ℝ} (hN : 2 ^ 30 ≤ N)
-  (ha : α ∈ Icc (1 / 2 - 1 / 9999) (1 / 2)) (hE : KitaevPauli.sumGround N α E) : 0 ≤ E ∧ E ≤ 2 ^ (-↑N / 300)
-Theory.KitaevPauli.Response.interval_iff {G : ℝ} (hG : 1 ≤ G)
-  (hz : KitaevPauli.restored (KitaevPauli.Response.coupling G)) :
-  (∀ α ∈ Icc (KitaevPauli.Response.coupling G) (1 / 2), KitaevPauli.restored α) ↔
-    Icc 1 G ⊆ closure {g | KitaevPauli.Response.test g}
+'Theory.KitaevStrict.GroundDoublet.eigenvalue_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevStrict.GroundDoublet.of_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.Ring.rotation_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.Goldstone.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -100,87 +52,5 @@ Theory.KitaevPauli.Response.interval_iff {G : ℝ} (hG : 1 ≤ G)
 'Theory.KitaevPauli.gapless' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.restored_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.restored_of_scaled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevPauli.periodic_gap_bound {N : ℕ} [NeZero N] {α E δ : ℝ} (hN : 4 ≤ N) (hα : α ∈ Ioo 0 (1 / 2))
-  (hE : KitaevPauli.sumGround N α E) (hδ : 0 < δ)
-  (h : ∀ (L : ℝ), L ≠ E → Module.End.HasEigenvalue (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑L → E + δ ≤ L) :
-  δ ^ 2 * (2 * E / ↑N) ≤ 28 * α ^ 2 * (1 + α) ^ 2 * (2 * Real.sin (Real.pi / ↑N)) ^ 2
-Theory.KitaevPauli.excitation_below {N : ℕ} [NeZero N] {α E : ℝ} (hN : 4 ≤ N) (hα : α ∈ Ioo 0 (1 / 2))
-  (hE : KitaevPauli.sumGround N α E) (large : 2 ≤ ↑N * KitaevLimit.densityE α) :
-  ∃ L,
-    Module.End.HasEigenvalue (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑L ∧
-      E < L ∧ L < E + 8 * Real.pi / (↑N * √(KitaevLimit.densityE α))
-Theory.KitaevPauli.gapless {α δ : ℝ} (hα : α ∈ Ioo 0 (1 / 2)) (he : 0 < KitaevLimit.densityE α) (hδ : 0 < δ) :
-  ∃ n,
-    ∀ (N : ℕ) [inst : NeZero N],
-      n ≤ N →
-        ∀ (E : ℝ),
-          KitaevPauli.sumGround N α E →
-            ∃ L, Module.End.HasEigenvalue (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑L ∧ E < L ∧ L < E + δ
-Theory.KitaevPauli.restored_of_gap {α δ : ℝ} (hα : α ∈ Ioo 0 (1 / 2)) (hδ : 0 < δ)
-  (hg :
-    ∀ (n : ℕ),
-      ∃ N,
-        ∃ (x : NeZero N),
-          n ≤ N ∧
-            ∃ E,
-              KitaevPauli.sumGround N α E ∧
-                ∀ (L : ℝ), E < L → Module.End.HasEigenvalue (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑L → E + δ ≤ L) :
-  KitaevPauli.restored α
-Theory.KitaevPauli.restored_of_scaled_gap {α : ℝ} (hα : α ∈ Ioo 0 (1 / 2))
-  (hg :
-    ∀ (c : ℝ),
-      0 < c →
-        ∀ (n : ℕ),
-          ∃ N,
-            ∃ (x : NeZero N),
-              n ≤ N ∧
-                ∃ E,
-                  KitaevPauli.sumGround N α E ∧
-                    ∀ (L : ℝ),
-                      E < L →
-                        Module.End.HasEigenvalue (Matrix.toLin' (KitaevPauli.spinSum N α)) ↑L → c ≤ ↑N * (L - E)) :
-  KitaevPauli.restored α
-'Theory.KitaevStrict.first_zero_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.first_zero_target' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.critical_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.reference_long' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.physical_light' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.Taper.test_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.Taper.local_total' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.increment_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.upgraded' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.Pair.directed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.System.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.System.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.site_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevStrict.JW.history' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevSpin.first_zero_strict :
-  ∃ a,
-    0.4584 < a ∧
-      a < 1 / 2 - epsilonWidth ∧ KitaevLimit.densityE a = 0 ∧ ∀ (α : ℝ), 0 ≤ α → α < a → 0 < KitaevLimit.densityE α
-Theory.KitaevStrict.ring_rate {α : ℝ} {N : ℕ} [NeZero N] (hN : 2 ^ 30 ≤ N) (ha : α ∈ Icc upper (1 / 2)) {E : ℝ}
-  (g : ground N α E) : 0 ≤ E ∧ ↑N ^ 2 * E ≤ (1 / 2) ^ 49
-Theory.KitaevStrict.zero_before_upper : ∃ α, 0 ≤ α ∧ α < 1 / 2 - 1 / 10 ^ 4 ∧ KitaevLimit.densityE α = 0
-Theory.KitaevStrict.restoration {α : ℝ} (ha : α ∈ Icc upper (1 / 2)) {E : ℕ → ℝ}
-  (g : ∀ (n : ℕ), ground (n + 3) α (E n)) : Tendsto (fun n => E n / ↑(n + 3)) atTop (𝓝 0)
-'Theory.KitaevCut.density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevCut.Cert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevCut.NodeW.of' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevCut.NodeW.between' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevCut.NodeN.of' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevCut.NodeN.between' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevCut.level_step' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevCut.chain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-Theory.KitaevCut.density_zero {α : ℝ} (ha : 1 / 3 < α) (hb : α < 1 / 2) {κ : ℝ} (hκ : ((1 - 2 * α) / α) ^ 2 / 4 < κ)
-  (low : ∀ (n : ℕ) (v : KitaevCut.Cube n → ℝ), κ * v ⬝ᵥ v ≤ KitaevCut.q (KitaevCut.D ((1 - 2 * α) / α) n) v) :
-  KitaevLimit.densityE α = 0
-Theory.KitaevCut.Cert.sound {w m b t c : ℕ} {ts : List KitaevCut.Cert.Tm} (h : KitaevCut.Cert.chk w m ts b t c = true)
-  (v : ℕ → ℝ) : 0 ≤ ∑ i ∈ Finset.range m, ∑ j ∈ Finset.range m, ↑(KitaevCut.Cert.semT w i j ts) * (v i * v j)
-Theory.KitaevCut.chain_lower {e E w₁ w₂ d0 : ℝ} (he : 0 < e) (h1 : e ≤ 31 / 500) (HW : KitaevCut.HeldW e E w₁ w₂ d0)
-  (HN : KitaevCut.HeldN e he) {V0 V8 : KitaevCut.Pack.Code}
-  (base : ∀ (s B M : ℕ), 35 ≤ s → s ≤ 881 → 1 ≤ B → s + 847 * B + 16 = M → KitaevCut.Tab e he s B M 0 V0)
-  (up : ∀ (s B M : ℕ), 4 ≤ s → s + 847 * B + 16 = M → KitaevCut.Tab e he s B M 0 V0 → KitaevCut.Tab e he s B M 8 V8)
-  {m : ℕ} (hm : 3600 ≤ m) (hm' : m ≤ 4000) (fit : ∀ p < 200, ∀ q < 200, KitaevCut.fitOK V8 m p q = true) (n : ℕ)
-  (v : KitaevCut.Cube n → ℝ) : 1 / 1000 * v ⬝ᵥ v ≤ KitaevCut.q (KitaevCut.D e n) v
-Audited 7158 declarations in 162 Kitaev modules
+'Theory.KitaevPauli.energy_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 8268 declarations in 159 Kitaev modules

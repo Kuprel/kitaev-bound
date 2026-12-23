@@ -1,17 +1,18 @@
 import ProofAudit
-import Kitaev.SpinGap
+import Kitaev.CompactGap
 import Bound46010
 import Zero
+import UniformGap
 
 /-!
 # Theorem 1
 
-`checks/spin` proves positive energy density on [0, 0.4601] and `checks/cut` proves
-zero energy density on [500/1031, 1/2]. The root library proves the thermodynamic limit
-and the excitation gap near 1/2. This file joins them for the explicit Pauli Hamiltonian.
+`checks/spin` proves positive energy density on [0, 0.4601], `checks/cut` proves zero
+energy density on [500/1031, 1/2], and `checks/gap` proves one energy gap for all rings
+on the same interval. The root library proves the thermodynamic limit and that there are
+exactly two ground states. This file joins them for the explicit Pauli Hamiltonian.
 
-`sumGround N α E` says that `E` is the ground energy of the periodic chain with `N` sites,
-and `Separated N α δ` that every other eigenvalue lies at least `δ` above it.
+`sumGround N α E` says that `E` is the ground energy of the periodic chain with `N` sites.
 -/
 
 set_option autoImplicit false
@@ -34,21 +35,18 @@ theorem theorem1 :
       0.4601 < p ∧ p ≤ 500/1031 ∧ (500/1031 : ℝ) < 0.485 ∧
       (∀ α ∈ Icc 0 (0.4601 : ℝ), 1 / 10^55 < e α) ∧
       (∀ α ∈ Icc (500/1031 : ℝ) (1/2), e α = 0) ∧
-      -- Energy, multiplicity and gap on long rings near 1/2.
-      (∀ α ∈ Icc (1/2 - 1/9999 : ℝ) (1/2), ∀ (N : ℕ) [NeZero N], 2^30 ≤ N →
+      -- Two ground states and one gap for all sizes on the interval of zero density.
+      ∃ δ : ℝ, 0 < δ ∧ ∀ α ∈ Icc (500/1031 : ℝ) (1/2), ∀ (N : ℕ) [NeZero N], 2 < N →
         ∀ E : ℝ, sumGround N α E →
-          (0 ≤ E ∧ (N : ℝ)^2 * E ≤ (1/2 : ℝ)^49) ∧
           Module.finrank ℂ (Module.End.eigenspace (spinSum N α).toLin' (E : ℂ)) = 2 ∧
           ∀ L : ℝ, L ≠ E → Module.End.HasEigenvalue (spinSum N α).toLin' (L : ℂ) →
-            E + 0.051 < L) ∧
-      -- One gap for all sizes on the same interval.
-      ∃ δ : ℝ, 0 < δ ∧ ∀ α ∈ Icc (1/2 - 1/9999 : ℝ) (1/2),
-        ∀ (N : ℕ) [NeZero N], 2 < N → Separated N α δ := by
-  obtain ⟨p, lo, _, least⟩ := KitaevSpin46010.covered.least
+            E + δ ≤ L := by
+  obtain ⟨p, lo, least⟩ := KitaevSpin46010.covered.least
+  obtain ⟨δ, hδ, gap⟩ := KitaevGap.uniform_gap_range
   exact ⟨densityE, p, KitaevSpin.pauli_estimates, density_continuous, least, lo,
     KitaevCut.least_zero_le least, by norm_num, fun _ h => KitaevSpin46010.covered h,
-    fun _ h => KitaevCut.density_zero_range h.1 h.2, fun _ h => (restored_and_gapped h).2,
-    all_sizes_gap⟩
+    fun _ h => KitaevCut.density_zero_range h.1 h.2, δ, hδ, fun α h N _ hN E hE =>
+      ⟨doublet_all hN ⟨lt_of_lt_of_le (by norm_num) h.1, h.2⟩ hE, gap α h N hN E hE⟩⟩
 
 end Theory.KitaevPaper
 

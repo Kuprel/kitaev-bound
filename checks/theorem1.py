@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Prove Theorem 1 with Lean's kernel.
 
-The proof has two large parts. The lower part proves positive energy density on
+The proof has three large parts. The lower part proves positive energy density on
 [0, 0.4601] and uses the certificates in checks/spin. The upper part proves zero
-energy density on [500/1031, 1/2] and uses those in checks/cut. This script writes
-the Lean files of both parts into .lake/theorem1 and compiles them, several at a
-time. Theorem1.lean joins the two results and rejects any additional axiom.
+energy density on [500/1031, 1/2] and uses those in checks/cut. The gap part proves
+one energy gap for all rings on the same interval and uses those in checks/gap. This
+script writes the Lean files of all parts into .lake/theorem1 and compiles them,
+several at a time. Theorem1.lean joins the results and rejects any additional axiom.
 
 Run it with `lake env` after `lake build`.
 """
@@ -26,11 +27,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SPIN = HERE / "spin"
 CUT = HERE / "cut"
-sys.path[:0] = [str(SPIN), str(CUT)]
+GAP = HERE / "gap"
+sys.path[:0] = [str(SPIN), str(CUT), str(GAP)]
 
 import block  # noqa: E402
 import certificates  # noqa: E402
+import chains  # noqa: E402
+import doubling  # noqa: E402
 import generate  # noqa: E402
+import rings  # noqa: E402
 import tables  # noqa: E402
 
 # Reduced certificates: number of sites less two, and both ends of the interval times 10^5.
@@ -254,9 +259,31 @@ def upper(build):
     build.copy(CUT / "lean" / "Zero.lean", again=True)
 
 
+def gap(build):
+    """One gap for all rings from 500/1031 to 1/2."""
+    writer = certificates.Writer(build.out)
+    for name in chains.ENERGY:
+        chains.energy(writer, name)
+    for name in chains.NOISE:
+        chains.noise(writer, name)
+    for name in rings.NOISE:
+        rings.noise(writer, name)
+    for name in rings.COUNT:
+        rings.count(writer, name)
+    doubling.write(writer)
+    for name in writer.names:
+        build.module(name)
+    build.copy(GAP / "lean" / "RejectGap.lean")
+    for name in ("ChainRange", "RingRange", "UniformGap"):
+        build.copy(GAP / "lean" / f"{name}.lean", again=True)
+
+
+PARTS = {"lower": lower, "upper": upper, "gap": gap}
+
+
 def main():
     parser = ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--only", choices=["lower", "upper"], help="check one of the two parts")
+    parser.add_argument("--only", choices=list(PARTS), help="check one of the three parts")
     parser.add_argument(
         "--through",
         type=int,
@@ -278,10 +305,8 @@ def main():
         parser.error("--through requires --only lower")
     build = Build(args.jobs, args.resume)
     build.copy(HERE / "ProofAudit.lean")
-    if args.only != "upper":
-        lower(build, args.through, args.pure)
-    if args.only != "lower":
-        upper(build)
+    for name in [args.only] if args.only else PARTS:
+        PARTS[name](build, *((args.through, args.pure) if name == "lower" else ()))
     if not args.only:
         build.copy(HERE / "Theorem1.lean", again=True)
     build.run()

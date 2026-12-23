@@ -1,10 +1,9 @@
 import Kitaev.Model
 
 /-!
-# Supersymmetry stays broken in the Kitaev ring below `α = π/(π+4)`
+# Elementary bounds on the ground energy
 
-Lower bounds for the ground energy of `UnsolvedTargets.Kitaev.hamiltonian`,
-the model of the U6 statement `UnsolvedTargets.kitaevSupersymmetry`.
+The register, the Majorana operators and two bounds for `UnsolvedTargets.Kitaev.hamiltonian`.
 Write `Q = charge L α`, `X = Σⱼ bⱼ` and `K = Σⱼ i(bⱼ₊₁ - bⱼ)cⱼ`.
 
 * `anticomm`: on a ring of `L ≥ 2` sites `QX + XQ = 2(1-α)L + 2αK`, and
@@ -12,19 +11,11 @@ Write `Q = charge L α`, `X = Σⱼ bⱼ` and `K = Σⱼ i(bⱼ₊₁ - bⱼ)c�
 * `hamiltonian_sub`: for all real `s, κ`,
   `H - (s((1-α)L - ακ) - s²L/2) = ½(Q - sX)ᴴ(Q - sX) + sα(K + κ)`. So if
   `α ≥ 0` and `K ≥ -κ`, every `s ≥ 0` gives `E ≥ s((1-α)L - ακ) - s²L/2`
-  (`ground_ge_of_hop`), and when `ακ ≤ (1-α)L` the best `s` gives
-  `E ≥ ((1-α)L - ακ)²/(2L)`.
-* `hop_psd`: each term of `K` squares to `2`, so `K ≥ -√2 L`, and
-  `ground_ge` (T1) gives `E ≥ (L/2)(1 - α(1+√2))²` for `0 ≤ α ≤ 1/(1+√2)`.
+  (`ground_ge_of_hop`).
 * `cert`, `hop_cot_psd`: a Fourier sum of squares gives the exact bound
-  `K ≥ -2 cot(π/2L) ≥ -4L/π`, so `ground_ge_pi` (T3) gives
-  `E ≥ (L/2)(1 - α(1+4/π))²` for `0 ≤ α ≤ π/(π+4)`, and `ground_ge_cot` gives
-  `E ≥ ((1-α)L - 2α cot(π/2L))²/(2L)` when `0 ≤ α` and `2α cot(π/2L) ≤ (1-α)L`.
-* `ground_half` (T2): at `α = 1/2` the ground energy of every ring is exactly `0`.
-* `critical_window`: any critical coupling with the phase structure of
-  `kitaevSupersymmetry` lies in `[π/(π+4), 1/2] = [0.4399…, 0.5]`; this is
-  consistent with, and does not decide, the claimed window `(0.46, 0.47)`
-  (`kitaevSupersymmetry_window`).
+  `K ≥ -2 cot(π/2L) ≥ -4L/π`, so `ground_ge_pi` gives
+  `E ≥ (L/2)(1 - α(1+4/π))²` for `0 ≤ α ≤ π/(π+4)`.
+* `ground_half`: at `α = 1/2` the ground energy of every ring is exactly `0`.
 -/
 
 set_option autoImplicit false
@@ -344,59 +335,7 @@ theorem charge_herm [NeZero L] (hL : 2 ≤ L) (α : ℝ) : (charge L α)ᴴ = ch
   have e2 : -star (Complex.I * (α : ℂ)) = Complex.I * (α : ℂ) := by simp
   rw [e1, e2]
 
-theorem hopTerm_herm [NeZero L] (j : Fin L) : (hopTerm j)ᴴ = hopTerm j := by
-  rw [hopTerm, conjTranspose_smul, conjTranspose_mul, conjTranspose_sub, b_herm, b_herm,
-    c_herm, mul_sub, cb_anti j (j + 1), cb_anti j j, sub_mul, Complex.star_def, Complex.conj_I]
-  module
-
 /-! ## The bound `K ≥ -√2 L` -/
-
-theorem hopTerm_sq [NeZero L] (hL : 2 ≤ L) (j : Fin L) :
-    hopTerm j * hopTerm j = (2 : ℂ) • (1 : Register L) := by
-  set D := b (j + 1) - b j with hD
-  have hDD : D * D = (2 : ℂ) • (1 : Register L) := by
-    rw [hD, sub_mul, mul_sub, mul_sub, b_sq, b_sq, b_anti (succ_ne hL j), two_smul]
-    abel
-  have hcD : c j * D = -(D * c j) := by
-    rw [hD, mul_sub, sub_mul, cb_anti j (j + 1), cb_anti j j]
-    abel
-  have h1 : (D * c j) * (D * c j) = -((2 : ℂ) • (1 : Register L)) := by
-    calc (D * c j) * (D * c j) = D * (c j * D) * c j := by noncomm_ring
-      _ = -(D * D * (c j * c j)) := by rw [hcD]; noncomm_ring
-      _ = -((2 : ℂ) • (1 : Register L)) := by rw [hDD, c_sq, mul_one]
-  rw [hopTerm, ← hD, smul_mul_smul_comm, h1, Complex.I_mul_I, neg_one_smul, neg_neg]
-
-/-- A Hermitian matrix whose square is `2` is at least `-√2`. -/
-theorem psd_of_sq {M : Register L} (hM : Mᴴ = M) (hsq : M * M = (2 : ℂ) • (1 : Register L)) :
-    (M + ((√2 : ℝ) : ℂ) • (1 : Register L)).PosSemidef := by
-  set N := M + ((√2 : ℝ) : ℂ) • (1 : Register L) with hN
-  have hr : ((√2 : ℝ) : ℂ) * ((√2 : ℝ) : ℂ) = 2 := by
-    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]
-    norm_num
-  have hNN : Nᴴ * N = ((2 * √2 : ℝ) : ℂ) • N := by
-    rw [hN, conjTranspose_add, hM, conjTranspose_smul, conjTranspose_one, Complex.star_def,
-      Complex.conj_ofReal]
-    push_cast
-    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
-      smul_add, mul_assoc, hsq, hr]
-    module
-  have hpos : (0 : ℝ) < 2 * √2 := by positivity
-  have e : N = ((1 / (2 * √2) : ℝ) : ℂ) • (Nᴴ * N) := by
-    rw [hNN, smul_smul, ← Complex.ofReal_mul, one_div_mul_cancel hpos.ne', Complex.ofReal_one,
-      one_smul]
-  rw [e]
-  exact (posSemidef_conjTranspose_mul_self N).smul
-    (Complex.zero_le_real.mpr (by positivity))
-
-theorem hop_psd [NeZero L] (hL : 2 ≤ L) :
-    (hop L + ((√2 * L : ℝ) : ℂ) • (1 : Register L)).PosSemidef := by
-  have e : hop L + ((√2 * L : ℝ) : ℂ) • (1 : Register L) =
-      ∑ j : Fin L, (hopTerm j + ((√2 : ℝ) : ℂ) • (1 : Register L)) := by
-    rw [Finset.sum_add_distrib, hop, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
-    push_cast
-    module
-  rw [e]
-  exact posSemidef_sum _ (fun j _ => psd_of_sq (hopTerm_herm j) (hopTerm_sq hL j))
 
 /-! ## The ground-energy bound -/
 
@@ -447,21 +386,6 @@ theorem ground_ge_of_hop [NeZero L] (hL : 2 ≤ L) {α s κ E : ℝ} (hα : 0 �
   obtain ⟨-, ψ, hψ, he⟩ : _ ∧ ∃ ψ : Bits L → ℂ, ψ ≠ 0 ∧ hamiltonian L α *ᵥ ψ = (E : ℂ) • ψ := hg
   exact eigen_ge (hamiltonian_sub_psd hL hα hs hκ) hψ he
 
-/-- **T1.** On a ring of `L ≥ 2` sites with `0 ≤ α ≤ 1/(1+√2)`, the ground
-energy is at least `(L/2)(1 - α(1+√2))²`. -/
-theorem ground_ge [NeZero L] (hL : 2 ≤ L) {α E : ℝ} (hα : 0 ≤ α) (hs : α * (1 + √2) ≤ 1)
-    (hg : ground L α E) : (L / 2 : ℝ) * (1 - α * (1 + √2)) ^ 2 ≤ E := by
-  have h := ground_ge_of_hop hL hα (s := 1 - α * (1 + √2)) (by linarith) (hop_psd hL) hg
-  calc (L / 2 : ℝ) * (1 - α * (1 + √2)) ^ 2 =
-      (1 - α * (1 + √2)) * ((1 - α) * L - α * (√2 * L)) -
-        (1 - α * (1 + √2)) ^ 2 * L / 2 := by ring
-    _ ≤ E := h
-
-/-- The same bound in the indexing of `kitaevSupersymmetry`. -/
-theorem ground_ge' (n : ℕ) {α E : ℝ} (hα : 0 ≤ α) (hs : α * (1 + √2) ≤ 1)
-    (hg : ground (n + 3) α E) : ((n + 3 : ℕ) / 2 : ℝ) * (1 - α * (1 + √2)) ^ 2 ≤ E :=
-  ground_ge (by omega) hα hs hg
-
 /-- A linear lower bound on ground energies bounds the limiting energy density. -/
 theorem density_of {c : ℝ} {E : ℕ → ℝ} {e : ℝ} (hc : ∀ n, c * ((n + 3 : ℕ) : ℝ) ≤ E n)
     (lim : Tendsto (fun n => E n / ((n + 3 : ℕ) : ℝ)) atTop (𝓝 e)) : c ≤ e := by
@@ -469,58 +393,6 @@ theorem density_of {c : ℝ} {E : ℕ → ℝ} {e : ℝ} (hc : ∀ n, c * ((n + 
   have hpos : (0 : ℝ) < ((n + 3 : ℕ) : ℝ) := by positivity
   rw [le_div_iff₀ hpos]
   exact hc n
-
-/-- The energy density of any convergent sequence of ground energies is at
-least `(1 - α(1+√2))²/2`, which is positive for `α < 1/(1+√2)`. -/
-theorem density_ge {α : ℝ} (hα : 0 ≤ α) (hs : α * (1 + √2) ≤ 1) {E : ℕ → ℝ} {e : ℝ}
-    (hE : ∀ n, ground (n + 3) α (E n))
-    (lim : Tendsto (fun n => E n / ((n + 3 : ℕ) : ℝ)) atTop (𝓝 e)) :
-    (1 - α * (1 + √2)) ^ 2 / 2 ≤ e := by
-  refine density_of (fun n => ?_) lim
-  have h := ground_ge' n hα hs (hE n)
-  linarith
-
-/-- A critical coupling with the phase structure of `kitaevSupersymmetry` lies
-above every `c ∈ (0, 1/2]` below which all limiting energy densities are positive. -/
-theorem critical_of {c : ℝ} (hc0 : 0 < c) (hc : c ≤ 1 / 2)
-    (hpos : ∀ α, 0 ≤ α → α < c → ∀ (E : ℕ → ℝ) (e : ℝ), (∀ n, ground (n + 3) α (E n)) →
-      Tendsto (fun n => E n / ((n + 3 : ℕ) : ℝ)) atTop (𝓝 e) → 0 < e)
-    (αc : ℝ)
-    (h : ∀ α : ℝ, α ∈ Icc 0 (1 / 2 : ℝ) →
-      ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, ground (n + 3) α (E n)) ∧
-        Tendsto (fun n => E n / ((n + 3 : ℕ) : ℝ)) atTop (𝓝 e) ∧
-        (α < αc → 0 < e) ∧ (αc ≤ α → e = 0)) :
-    c ≤ αc := by
-  by_contra hlt
-  push Not at hlt
-  have hα0 : 0 ≤ max αc 0 := le_max_right _ _
-  have hαc : max αc 0 < c := max_lt hlt hc0
-  obtain ⟨E, e, hE, lim, -, zero⟩ := h (max αc 0) ⟨hα0, by linarith⟩
-  have he := hpos _ hα0 hαc E e hE lim
-  rw [zero (le_max_left _ _)] at he
-  exact lt_irrefl _ he
-
-/-- Any critical coupling with the phase structure of `kitaevSupersymmetry`
-is at least `1/(1+√2) = 0.4142…`. -/
-theorem critical_ge (αc : ℝ)
-    (h : ∀ α : ℝ, α ∈ Icc 0 (1 / 2 : ℝ) →
-      ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, ground (n + 3) α (E n)) ∧
-        Tendsto (fun n => E n / ((n + 3 : ℕ) : ℝ)) atTop (𝓝 e) ∧
-        (α < αc → 0 < e) ∧ (αc ≤ α → e = 0)) :
-    1 / (1 + √2) ≤ αc := by
-  have hr : (0 : ℝ) < 1 + √2 := by positivity
-  have hsqrt : (1 : ℝ) < √2 := by
-    have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
-    nlinarith [Real.sqrt_nonneg 2]
-  refine critical_of (by positivity) ?_ ?_ αc h
-  · exact one_div_le_one_div_of_le (by norm_num) (by linarith)
-  · intro α hα hlt E e hE lim
-    have hs : α * (1 + √2) < 1 := (lt_div_iff₀ hr).mp hlt
-    have hd := density_ge hα hs.le hE lim
-    have : 0 < (1 - α * (1 + √2)) ^ 2 / 2 := by
-      have : 0 < 1 - α * (1 + √2) := by linarith
-      positivity
-    linarith
 
 /-! ## Exact zero modes at `α = 1/2` -/
 
@@ -662,7 +534,7 @@ theorem ground_half [NeZero L] (hL : 2 ≤ L) : ground L (1 / 2) 0 := by
     rw [hamiltonian, pow_two, smul_mulVec, ← mulVec_mulVec, hQψ, mulVec_zero, smul_zero]
     simp
 
-/-- **T2** in the indexing of `kitaevSupersymmetry`. -/
+/-- The same for the ring with `n + 3` sites. -/
 theorem ground_half' (n : ℕ) : ground (n + 3) (1 / 2) 0 := ground_half (by omega)
 
 /-- The ground energy is unique. -/
@@ -673,26 +545,6 @@ theorem ground_unique [NeZero L] {α E E' : ℝ} (h : ground L α E) (h' : groun
   obtain ⟨hp', ψ', hψ', he'⟩ : (hamiltonian L α - (E' : ℂ) • (1 : Register L)).PosSemidef ∧
       ∃ ψ : Bits L → ℂ, ψ ≠ 0 ∧ hamiltonian L α *ᵥ ψ = (E' : ℂ) • ψ := h'
   exact le_antisymm (eigen_ge hp hψ' he') (eigen_ge hp' hψ he)
-
-/-- Any critical coupling with the phase structure of `kitaevSupersymmetry`
-is at most `1/2`: at `α = 1/2` every ground energy is `0`. -/
-theorem critical_le_half (αc : ℝ)
-    (h : ∀ α : ℝ, α ∈ Icc 0 (1 / 2 : ℝ) →
-      ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, ground (n + 3) α (E n)) ∧
-        Tendsto (fun n => E n / ((n + 3 : ℕ) : ℝ)) atTop (𝓝 e) ∧
-        (α < αc → 0 < e) ∧ (αc ≤ α → e = 0)) :
-    αc ≤ 1 / 2 := by
-  by_contra hlt
-  push Not at hlt
-  obtain ⟨E, e, hE, lim, pos, -⟩ := h (1 / 2) ⟨by norm_num, le_rfl⟩
-  have hE0 : ∀ n, E n = 0 := fun n => ground_unique (hE n) (ground_half' n)
-  have hf : (fun n => E n / ((n + 3 : ℕ) : ℝ)) = fun _ => (0 : ℝ) := by
-    funext n
-    rw [hE0, zero_div]
-  rw [hf] at lim
-  have he : e = 0 := tendsto_nhds_unique lim tendsto_const_nhds
-  have := pos hlt
-  linarith
 
 /-! ## The sharp bound `K ≥ -2 cot(π/2L)`
 
@@ -1108,40 +960,6 @@ theorem ground_ge_pi [NeZero L] (hL : 2 ≤ L) {α E : ℝ} (hα : 0 ≤ α)
         (1 - α * (1 + 4 / π)) ^ 2 * L / 2 := by ring
     _ ≤ E := h
 
-/-- **T3**, exact free-fermion form: whenever `2α cot(π/2L) ≤ (1-α)L`, the ground
-energy is at least `((1-α)L - 2α cot(π/2L))² / (2L)`. -/
-theorem ground_ge_cot [NeZero L] (hL : 2 ≤ L) {α E : ℝ} (hα : 0 ≤ α)
-    (hs : 2 * α * Real.cot (π / (2 * L)) ≤ (1 - α) * L) (hg : ground L α E) :
-    ((1 - α) * L - 2 * α * Real.cot (π / (2 * L))) ^ 2 / (2 * L) ≤ E := by
-  have hL0 : (0 : ℝ) < L := Nat.cast_pos.mpr (by omega)
-  set κ := 2 * Real.cot (π / (2 * L)) with hκ
-  have h := ground_ge_of_hop hL hα (s := ((1 - α) * L - α * κ) / L)
-    (div_nonneg (by linarith) hL0.le) (hop_cot_psd hL) hg
-  calc ((1 - α) * L - 2 * α * Real.cot (π / (2 * L))) ^ 2 / (2 * L) =
-      ((1 - α) * L - α * κ) / L * ((1 - α) * L - α * κ) -
-        (((1 - α) * L - α * κ) / L) ^ 2 * L / 2 := by
-        rw [hκ]
-        field_simp
-        ring
-    _ ≤ E := h
-
-/-- Sannomiya's published bound (arXiv 2401.07419, eqs. 4.8–4.9, in these units)
-is the member `s = 1 - 2α` of the same family. -/
-theorem ground_ge_sannomiya [NeZero L] (hL : 2 ≤ L) {α E : ℝ} (hα : 0 ≤ α) (hα2 : α ≤ 1 / 2)
-    (hg : ground L α E) :
-    (1 - 2 * α) / 2 * (L - 4 * α * Real.cot (π / (2 * L))) ≤ E := by
-  have h := ground_ge_of_hop hL hα (s := 1 - 2 * α) (by linarith) (hop_cot_psd hL) hg
-  calc (1 - 2 * α) / 2 * (L - 4 * α * Real.cot (π / (2 * L))) =
-      (1 - 2 * α) * ((1 - α) * L - α * (2 * Real.cot (π / (2 * L)))) -
-        (1 - 2 * α) ^ 2 * L / 2 := by ring
-    _ ≤ E := h
-
-/-- The bound of `ground_ge_cot` exceeds Sannomiya's by `α²(L - 2c)²/(2L) ≥ 0`. -/
-theorem sannomiya_le_cot (L c α : ℝ) (hL : 0 < L) :
-    (1 - 2 * α) / 2 * (L - 4 * α * c) ≤ ((1 - α) * L - 2 * α * c) ^ 2 / (2 * L) := by
-  rw [le_div_iff₀ (by positivity)]
-  nlinarith [sq_nonneg (α * (L - 2 * c))]
-
 /-- The energy density is at least `(1 - α(1+4/π))²/2`. -/
 theorem density_ge_pi {α : ℝ} (hα : 0 ≤ α) (hs : α * (1 + 4 / π) ≤ 1) {E : ℕ → ℝ} {e : ℝ}
     (hE : ∀ n, ground (n + 3) α (E n))
@@ -1150,49 +968,6 @@ theorem density_ge_pi {α : ℝ} (hα : 0 ≤ α) (hs : α * (1 + 4 / π) ≤ 1)
   refine density_of (fun n => ?_) lim
   have h := ground_ge_pi (L := n + 3) (by omega) hα hs (hE n)
   linarith
-
-/-- Any critical coupling with the phase structure of `kitaevSupersymmetry`
-is at least `π/(π+4) = 0.4399…`. -/
-theorem critical_ge_pi (αc : ℝ)
-    (h : ∀ α : ℝ, α ∈ Icc 0 (1 / 2 : ℝ) →
-      ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, ground (n + 3) α (E n)) ∧
-        Tendsto (fun n => E n / ((n + 3 : ℕ) : ℝ)) atTop (𝓝 e) ∧
-        (α < αc → 0 < e) ∧ (αc ≤ α → e = 0)) :
-    π / (π + 4) ≤ αc := by
-  have hπ := Real.pi_pos
-  have hπ0 : π ≠ 0 := Real.pi_ne_zero
-  refine critical_of (by positivity) ?_ ?_ αc h
-  · rw [div_le_iff₀ (by positivity)]
-    linarith [Real.pi_le_four]
-  · intro α hα hlt E e hE lim
-    have h1 : α * (π + 4) < π := (lt_div_iff₀ (by positivity)).mp hlt
-    have h2 : α * (1 + 4 / π) < 1 := by
-      have e : α * (1 + 4 / π) = α * (π + 4) / π := by
-        rw [mul_div_assoc, add_div, div_self hπ0]
-      rw [e, div_lt_one hπ]
-      exact h1
-    have hd := density_ge_pi hα h2.le hE lim
-    have : 0 < (1 - α * (1 + 4 / π)) ^ 2 / 2 := by
-      have : 0 < 1 - α * (1 + 4 / π) := by linarith
-      positivity
-    linarith
-
-/-- The rigorous window: any critical coupling with the phase structure of
-`kitaevSupersymmetry` lies in `[π/(π+4), 1/2] = [0.4399…, 0.5]`. -/
-theorem critical_window (αc : ℝ)
-    (h : ∀ α : ℝ, α ∈ Icc 0 (1 / 2 : ℝ) →
-      ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, ground (n + 3) α (E n)) ∧
-        Tendsto (fun n => E n / ((n + 3 : ℕ) : ℝ)) atTop (𝓝 e) ∧
-        (α < αc → 0 < e) ∧ (αc ≤ α → e = 0)) :
-    π / (π + 4) ≤ αc ∧ αc ≤ 1 / 2 :=
-  ⟨critical_ge_pi αc h, critical_le_half αc h⟩
-
-/-- Every witness of `kitaevSupersymmetry` lies in `(0.46, 0.47) ∩ [π/(π+4), 1/2]`;
-the proven window does not decide the statement. -/
-theorem kitaevSupersymmetry_window (h : kitaevSupersymmetry) :
-    ∃ αc : ℝ, 46 / 100 < αc ∧ αc < 47 / 100 ∧ π / (π + 4) ≤ αc ∧ αc ≤ 1 / 2 := by
-  obtain ⟨αc, h1, h2, h3⟩ := h
-  exact ⟨αc, h1, h2, critical_window αc h3⟩
 
 end
 end Theory.KitaevBound

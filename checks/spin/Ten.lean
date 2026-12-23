@@ -13,9 +13,10 @@ theorem ten : DensityBound 0.4584 0.4586 :=
     KitaevSpinTen.hi_data KitaevSpinTen.hi_gram
     (by norm_num) (by norm_num) (by norm_num)
 
-theorem ten_first_zero : ∃ a : ℝ, 0.4586 < a ∧ a < 1/2 - KitaevStrict.epsilonWidth ∧
-    densityE a = 0 ∧ ∀ α : ℝ, 0 ≤ α → α < a → 0 < densityE α :=
-  (start.join ten).strict
+/-- The least zero of the energy density lies above 0.4586. -/
+theorem ten_first_zero :
+    ∃ p : ℝ, p > 0.4586 ∧ IsLeast {α : ℝ | α ∈ Set.Icc 0 (1/2 : ℝ) ∧ densityE α = 0} p :=
+  (start.join ten).least
 
 end Theory.KitaevSpin
 

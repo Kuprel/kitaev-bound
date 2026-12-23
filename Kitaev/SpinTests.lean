@@ -1,5 +1,5 @@
 import Kitaev.SpinModel
-import Kitaev.Upper.Normalization
+import Kitaev.Half.Normalization
 
 /-!
 # Spin projections in the restoration argument

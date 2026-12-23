@@ -104,7 +104,7 @@ theorem lvl_psd {k z : ℕ} {u v w : ℝ} {A B C A' C' : Mat} (hz : z < d) (e0 :
     simp only [LV, rd, lvl, if_pos c0, mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
     exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
   · rw [cut0, if_neg c0, cut0, if_neg c0]
-    simp only [LV, rd, lvl, if_neg c0, mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
+    simp only [LV, rd, lvl, if_neg c0, mul_sum, ← sum_add_distrib]
     simp only [sub_zero]
     exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
 

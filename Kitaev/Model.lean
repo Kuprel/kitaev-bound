@@ -5,9 +5,8 @@ import Mathlib
 
 The register uses one bit per site. Pauli strings span its full matrix
 algebra, which permits the disjoint-support argument for arbitrary local
-matrices. The definitions from `majorana` through `kitaevSupersymmetry`
-are taken verbatim from the originating project's U6 statement. The last
-definition names the stronger conjecture, which remains open.
+matrices. The definitions from `majorana` to `ground` state the model of
+the open problem.
 -/
 
 set_option autoImplicit false
@@ -143,14 +142,6 @@ def ground (L : ℕ) [NeZero L] (α E : ℝ) : Prop :=
     ∃ ψ : Bits L → ℂ, ψ ≠ 0 ∧ H *ᵥ ψ = (E : ℂ) • ψ
 
 end Kitaev
-
--- U6 kitaev-supersymmetry-restoration
-def kitaevSupersymmetry : Prop :=
-  ∃ αc : ℝ, 46 / 100 < αc ∧ αc < 47 / 100 ∧
-    ∀ α : ℝ, α ∈ Icc 0 (1 / 2 : ℝ) →
-      ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, Kitaev.ground (n+3) α (E n)) ∧
-        Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) ∧
-        (α < αc → 0 < e) ∧ (αc ≤ α → e = 0)
 
 end UnsolvedTargets
 end

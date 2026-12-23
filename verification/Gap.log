@@ -1,0 +1,22 @@
+Checked Theory.KitaevGap.Tables.chain_all with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevGap.Tables.chain_all (e : ℝ) (he : 0 < e) (h1 : e ≤ 31 / 500) :
+  Theory.KitaevGap.Ring.ChainLow e ↑Theory.KitaevGap.Tables.low
+Checked Theory.KitaevGap.Ring.ring_noise with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevGap.Ring.ring_noise {e : ℝ} (h0 : 0 ≤ e) (h1 : e ≤ 31 / 500) :
+  ∃ d, Theory.KitaevGap.Ring.NoiseLow e 16 45 70 (93 / 10000) d ∧ -(248 / 10000) ≤ 0 + 15 * e ^ 2 - d
+Checked Theory.KitaevGap.Ring.ring_count with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevGap.Ring.ring_count {e : ℝ} (h0 : 0 ≤ e) (h1 : e ≤ 31 / 500) :
+  Theory.KitaevGap.Ring.TwoLow e 16 45 40 (9 / 10)
+Checked Theory.KitaevGap.uniform_gap_range with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevGap.uniform_gap_range :
+  ∃ δ,
+    0 < δ ∧ ∀ α ∈ Set.Icc (500 / 1031) (1 / 2), ∀ (N : ℕ) [inst : NeZero N], 2 < N → Theory.KitaevPauli.Separated N α δ
+Checked Theory.KitaevGap.energy_range with axioms [propext, Classical.choice, Quot.sound]
+Theory.KitaevGap.energy_range :
+  ∃ δ,
+    0 < δ ∧
+      ∀ α ∈ Set.Ico (500 / 1031) (1 / 2),
+        ∀ (N : ℕ) [inst : NeZero N],
+          15 ≤ N →
+            ∀ (E : ℝ),
+              Theory.KitaevPauli.sumGround N α E → E ≤ 130 * ↑N ^ 2 * 2 ^ (-(↑((N - 3) / 2) * δ / (36 / 5 + δ)))

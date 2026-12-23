@@ -1,14 +1,12 @@
 import Kitaev.Analytic
 
 /-!
-# Thermodynamic limit and first zero for the supersymmetric Kitaev chain (U6)
+# The energy density in the limit of long chains
 
-* `thermodynamic_limit` proves existence at every coupling in [0, 1/2].
-  The convergence is uniform, with error at most 9/L per site (`ring_error`).
-* `first_zero` locates the first zero of the continuous limiting density in
-  [π/(π+4), 1/2], using the lower bound and the endpoint of `KitaevBound`.
-* `target_iff` reduces U6 to a statement about finite open chains. The narrower
-  window and the absence of later positive values are still open.
+* `ground_limit` proves that the ground energy per site converges at every coupling in
+  [0, 1/2]. The convergence is uniform, with error at most 9/L per site (`ring_error`).
+* `density_continuous` and `density_half`: the limit is continuous and vanishes at 1/2.
+* `least_zero`: the limit has a first zero.
 
 Delete one summand from the charge. Only intersecting pairs survive in the
 change of its square. Their operator norms give a constant bound for each cut.
@@ -595,12 +593,6 @@ theorem ground_limit {α : ℝ} (ha : α ∈ Icc 0 (1/2 : ℝ)) {E : ℕ → ℝ
   rw [show E = ringE α from funext fun n => ground_unique (h n) (ring_ground α n)]
   exact ring_limit ha
 
-/-- The thermodynamic-limit clause of U6, with the target's exact indexing. -/
-theorem thermodynamic_limit (α : ℝ) (ha : α ∈ Icc 0 (1/2 : ℝ)) :
-    ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, ground (n+3) α (E n)) ∧
-      Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) :=
-  ⟨ringE α, densityE α, ring_ground α, ring_limit ha⟩
-
 /-! ## Continuity and the first zero -/
 
 theorem ring_continuous (n : ℕ) : Continuous (fun α => ringE α n) := by
@@ -633,17 +625,6 @@ theorem density_half : densityE (1/2) = 0 := by
   simp only [hz, zero_div] at h
   exact tendsto_nhds_unique h tendsto_const_nhds
 
-theorem density_pos {α : ℝ} (ha : α ∈ Icc 0 (1/2 : ℝ)) (hlt : α < π / (π + 4)) :
-    0 < densityE α := by
-  have hπ := Real.pi_pos
-  have hs : α * (1 + 4 / π) < 1 := by
-    rw [show α * (1 + 4 / π) = α * (π + 4) / π by
-      rw [mul_div_assoc, add_div, div_self Real.pi_ne_zero], div_lt_one hπ]
-    exact (lt_div_iff₀ (by positivity)).mp hlt
-  apply lt_of_lt_of_le _ (density_ge_pi ha.1 hs.le (ring_ground α) (ring_limit ha))
-  have := sub_pos.mpr hs
-  positivity
-
 /-- The least zero exists by compactness. This argument also gives strict
 positivity to its left, without any assumption on the shape of the zero set. -/
 theorem least_zero :
@@ -659,12 +640,6 @@ theorem least_zero :
   intro α h0 hlt
   have hi : α ∈ Icc 0 (1/2 : ℝ) := ⟨h0, hlt.le.trans ha.1.1.2⟩
   exact lt_of_le_of_ne (density_nonneg hi) fun h => hlt.not_ge (ha.2 ⟨hi, h.symm⟩)
-
-theorem first_zero :
-    ∃ a : ℝ, π / (π + 4) ≤ a ∧ a ≤ 1/2 ∧ densityE a = 0 ∧
-      ∀ α : ℝ, 0 ≤ α → α < a → 0 < densityE α := by
-  obtain ⟨a, ha, hp⟩ := least_zero
-  exact ⟨a, le_of_not_gt fun h => (density_pos ha.1.1 h).ne' ha.1.2, ha.1.1.2, ha.1.2, hp⟩
 
 /-! ## Finite-chain criteria for the remaining phase question -/
 
@@ -688,26 +663,6 @@ theorem positive_iff_witness {α : ℝ} (ha : α ∈ Icc 0 (1/2 : ℝ)) :
   rw [lt_iff_le_and_ne, and_iff_right (density_nonneg ha), ne_comm, Ne, zero_iff_bounded ha]
   push Not
   rfl
-
-/-- Equivalent to U6. All spectral minima and limits are supplied above.
-The remaining obligations are the location and shape of the zero set. -/
-theorem target_iff :
-    kitaevSupersymmetry ↔
-      ∃ a : ℝ, 46/100 < a ∧ a < 47/100 ∧
-        ∀ α ∈ Icc 0 (1/2 : ℝ), (a ≤ α ↔ ∀ n, lineE α n ≤ 9/2) := by
-  constructor
-  · rintro ⟨a, hlo, hhi, phases⟩
-    refine ⟨a, hlo, hhi, fun α ha => ?_⟩
-    obtain ⟨E, e, hE, he, hpos, hz⟩ := phases α ha
-    have heq := tendsto_nhds_unique he (ground_limit ha hE)
-    rw [← zero_iff_bounded ha, ← heq]
-    exact ⟨hz, fun hzero => le_of_not_gt fun hlt => (hpos hlt).ne' hzero⟩
-  · rintro ⟨a, hlo, hhi, phases⟩
-    refine ⟨a, hlo, hhi, fun α ha =>
-      ⟨ringE α, densityE α, ring_ground α, ring_limit ha, ?_, ?_⟩⟩
-    · exact fun hlt => lt_of_le_of_ne (density_nonneg ha) fun h =>
-        hlt.not_ge ((phases α ha).mpr ((zero_iff_bounded ha).mp h.symm))
-    · exact fun hge => (zero_iff_bounded ha).mpr ((phases α ha).mp hge)
 
 end
 

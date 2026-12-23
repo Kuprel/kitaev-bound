@@ -21,8 +21,8 @@ set_option linter.all false
 """
 
 
-def read(name):
-    with gzip.open(HERE / f"{name}.json.gz", "rt") as f:
+def read(name, folder=HERE):
+    with gzip.open(folder / f"{name}.json.gz", "rt") as f:
         return json.load(f)
 
 
@@ -88,8 +88,11 @@ class Writer:
         self.names.append(name)
 
 
-def tensors(writer, name, c, bits, shift):
-    """The tensors L, R and the word matrix U, with the sparse matrices made from them."""
+def tensors(writer, name, c, bits, shift, units):
+    """The tensors L, R and the word matrix U, with the sparse matrices made from them.
+
+    The first `units` rows of U from row 12 on hold a single word each.
+    """
     left, right, words = c["L"], c["R"], c["U"]
     d, n = len(right), 1 << bits
     pairs = range(2 * d)
@@ -115,12 +118,12 @@ def tensors(writer, name, c, bits, shift):
     writer.write(f"{name}Shift", [f"{name}Tensors"], body)
     more = f"{use} {name}RR {name}LL {name}E1 {name}E2"
     body = f"theorem {name}_rows : rowsB {sizes} {more} = true := {KERNEL}\n"
-    for v in range(1 if bits == 6 else 2):  # rows 12 and 13 of U hold a single word each
+    for v in range(units):
         word = f"{n} {v} (Int.ofNat (Nat.pow 2 {16 * bits})) ({name}Uc {12 + v})"
         unit = f"{2 * d} (2*{12 + v}) (Int.ofNat (Nat.pow 2 16)) ({name}Rc {12 + v})"
         body += f"theorem {name}_u{v} : oneB 320 {shift} {word} = true := {KERNEL}\n"
         body += f"theorem {name}_z{v} : oneB 256 17 {unit} = true := {KERNEL}\n"
-    if bits == 5:
+    if units == 2:
         sizes = "21 12 5 256 17 320 81"
         body += f"theorem {name}_fp : fpB {sizes} {name}Rc {name}Uc = true := {KERNEL}\n"
     writer.write(f"{name}Rows", [f"{name}Tensors"], body)
@@ -164,7 +167,7 @@ def cut(writer, name):
     levels = len(c["CL"])
     s = [full(a) for a in c["S"]]
     lam = [full(a) for a in c["Lambda"]]
-    tensors(writer, name, c, 6, 97)
+    tensors(writer, name, c, 6, 97, 1)
 
     def define(label, matrix, width):
         return f"def {name}{label} : Code := {literal(matrix, width, width - 1)}\n"
@@ -234,7 +237,7 @@ def cut(writer, name):
 def noise(writer, name):
     c = read(name)
     levels = len(c["P"])
-    tensors(writer, name, c, 5, 81)
+    tensors(writer, name, c, 5, 81, 2)
     la, lb = full(c["La"]), full(c["Lb"])
     body = ""
     single = [("S", full(c["S"]), 72), ("SL", full(c["SL"]), 52), ("SR", full(c["SR"]), 52)]

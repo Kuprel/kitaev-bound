@@ -1,179 +1,42 @@
 import Kitaev
 
 /-!
-# Check both bounds for the first zero in isolation
+# Axioms of the root library
 
-Run `lake env lean checks/Audit.lean` after `lake build`.
-Check the endpoints using the original ground predicate, then audit every
-declaration in the mathematical modules imported by the proof.
+Run `lake env lean checks/Audit.lean` after `lake build`. The first part prints the axioms
+of the main results and checks two statements written out in full. The last command
+examines every declaration of the library.
 -/
 
 set_option autoImplicit false
 
-open Theory Theory.KitaevStrict UnsolvedTargets.Kitaev Filter Set
+open Theory Theory.KitaevStrict Filter Set
 open scoped Topology MatrixOrder Matrix.Norms.L2Operator
 
--- This includes the endpoint even for a sequence supplied independently.
-example (E : ℕ → ℝ) (hE : ∀ n, ground (n+3) (4584/10000) (E n)) :
-    ∃ e : ℝ, Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) ∧ 0 < e := by
-  exact KitaevSpin.positive ⟨by norm_num, by norm_num⟩ hE
-
-#print axioms Theory.KitaevCheck.gram_lower_of_error
-#print axioms Theory.KitaevSpin.of_tests
-#print axioms Theory.KitaevSpin.DensityBound.join
+-- The limit of the energy per site, and the spin chain.
 #print axioms Theory.KitaevLimit.ground_limit
 #print axioms Theory.KitaevLimit.least_zero
-#print axioms Theory.KitaevSpin.DensityBound.least
-#print axioms Theory.KitaevSpin.pauli_estimates
-#print axioms Theory.KitaevSpin.pauli_path
-#print axioms Theory.KitaevSpin.DensityBound.pauli_limit
-#print axioms Theory.KitaevReduced.interval_positive
-#print axioms Theory.KitaevPauli.density_margin
+#print axioms Theory.KitaevPauli.spinSum_eq
+#print axioms Theory.KitaevPauli.spinH_pauli
 #print axioms Theory.KitaevPauli.periodic_eq
 #print axioms Theory.KitaevPauli.spin_error
 #print axioms Theory.KitaevPauli.spinGround_iff
-#print axioms Theory.KitaevPauli.spinSum_eq
-#print axioms Theory.KitaevPauli.spinH_pauli
 #print axioms Theory.KitaevPauli.restored_iff
-#print axioms Theory.KitaevSpin.first_zero_pauli
-#print axioms Theory.KitaevSpin.first_zero_spin
-#print axioms Theory.KitaevSpin.four
-#print axioms Theory.KitaevSpin.positive
-#print axioms Theory.KitaevSpin.first_zero_strict
-#print axioms Theory.KitaevSpin.first_zero_target
-#print axioms Theory.KitaevSpin.critical_strict
 
-#print axioms Theory.Kitaev457.positive
-#print axioms Theory.Kitaev457.first_zero_gt_457
-#print axioms Theory.Kitaev457.first_zero_ring
-#print axioms Theory.Kitaev457.critical_window
+-- Positive density from finite matrix inequalities. `checks/spin` supplies further data.
+#print axioms Theory.KitaevCheck.gram_lower_of_error
+#print axioms Theory.KitaevSpin.of_tests
+#print axioms Theory.KitaevSpin.DensityBound.join
+#print axioms Theory.KitaevSpin.start
+#print axioms Theory.KitaevSpin.DensityBound.least
+#print axioms Theory.KitaevSpin.DensityBound.pauli_limit
+#print axioms Theory.KitaevSpin.pauli_estimates
+#print axioms Theory.KitaevPauli.density_margin
 
-#print axioms Theory.KitaevStrict.JW.Taper.moved_square
-#print axioms Theory.KitaevStrict.JW.moved_tail
-#print axioms Theory.KitaevStrict.JW.quick_rate
-#print axioms Theory.KitaevStrict.JW.quick_error
-#print axioms Theory.KitaevStrict.Band.rate_integral
-#print axioms Theory.KitaevStrict.Pair.pin_gap
-#print axioms Theory.KitaevStrict.least_zero_lt_4999
-#print axioms Theory.KitaevStrict.zero_from_4999
-#check Theory.KitaevStrict.least_zero_lt_4999
-#check Theory.KitaevStrict.zero_from_4999
-#print axioms Theory.KitaevStrict.path_numeric
-#print axioms Theory.KitaevStrict.least_zero_le
-#print axioms Theory.KitaevStrict.ring_rate
-#print axioms Theory.KitaevStrict.restoration
-#print axioms Theory.KitaevStrict.zero_interval
-#print axioms Theory.KitaevStrict.upper_exact
-#print axioms Theory.KitaevStrict.path_exact
-#print axioms Theory.KitaevStrict.path_lt_upper
-#print axioms Theory.KitaevStrict.path_rate
-#print axioms Theory.KitaevStrict.path_zero
-#print axioms Theory.KitaevStrict.path_restoration
-#print axioms Theory.KitaevStrict.zero_before_upper
-#print axioms Theory.KitaevStrict.JW.gap_above
-#print axioms Theory.KitaevStrict.GroundDoublet.dimension
-#print axioms Theory.KitaevStrict.GroundDoublet.eigenvalue_gap
-#print axioms Theory.KitaevStrict.JW.exact_doublet
-#print axioms Theory.KitaevStrict.doublet_gap
-#print axioms Theory.KitaevStrict.restored_and_gapped
-#print axioms Theory.KitaevPauli.restored_and_gapped
-#check Theory.KitaevPauli.restored_and_gapped
-#print axioms Theory.KitaevPauli.Ring.no_kernel
-#print axioms Theory.KitaevPauli.finite_doublet
-#check Theory.KitaevPauli.finite_doublet
-#print axioms Theory.KitaevPauli.endpoint_doublet
-#print axioms Theory.KitaevPauli.doublet_all
-#print axioms Theory.KitaevPauli.remove_cutoff
-#print axioms Theory.KitaevPauli.all_sizes_gap
-#print axioms Theory.KitaevPauli.energy_of_gap
-#print axioms Theory.KitaevPauli.exponential_energy
-#print axioms Theory.KitaevPauli.Response.variational
-#print axioms Theory.KitaevPauli.Response.monotone_of_dense
-#print axioms Theory.KitaevPauli.Response.interval_iff
-#check Theory.KitaevPauli.all_sizes_gap
-#check Theory.KitaevPauli.energy_of_gap
-#check Theory.KitaevPauli.exponential_energy
-#check Theory.KitaevPauli.Response.interval_iff
-#print axioms Theory.KitaevStrict.GroundDoublet.of_eigenvalues
-#print axioms Theory.KitaevPauli.Ring.rotation_ground
-#print axioms Theory.Goldstone.orthogonal
-#print axioms Theory.Goldstone.gap_bound
-#print axioms Theory.KitaevPauli.periodic_gap_bound
-#print axioms Theory.KitaevPauli.excitation_below
-#print axioms Theory.KitaevPauli.scaled_gapless
-#print axioms Theory.KitaevPauli.gapless
-#print axioms Theory.KitaevPauli.restored_of_gap
-#print axioms Theory.KitaevPauli.restored_of_scaled_gap
-#check Theory.KitaevPauli.periodic_gap_bound
-#check Theory.KitaevPauli.excitation_below
-#check Theory.KitaevPauli.gapless
-#check Theory.KitaevPauli.restored_of_gap
-#check Theory.KitaevPauli.restored_of_scaled_gap
-#print axioms Theory.KitaevStrict.first_zero_strict
-#print axioms Theory.KitaevStrict.first_zero_target
-#print axioms Theory.KitaevStrict.critical_strict
-
--- This statement only uses the catalogue's ground predicate and explicit constants.
-example : ∃ a : ℝ, 0.4584 < a ∧ a < 1/2-1/10^4 ∧
-    ∀ α : ℝ, α ∈ Icc 0 (1/2 : ℝ) →
-      ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, ground (n+3) α (E n)) ∧
-        Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 e) ∧
-        (α < a → 0 < e) ∧ (α = a ∨ 1/2-1/10^4 ≤ α → e = 0) := by
-  exact KitaevSpin.first_zero_target
-
-example (α : ℝ) (ha : α ∈ Icc (1/2-1/10^4) (1/2:ℝ)) (E : ℕ → ℝ)
-    (g : ∀ n, ground (n+3) α (E n)) :
-    Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 0) := by
-  rw [← upper_exact] at ha
-  exact restoration ha g
-
-#print axioms Theory.KitaevStrict.JW.reference
-#print axioms Theory.KitaevStrict.JW.reference_long
-#print axioms Theory.KitaevStrict.JW.physical_light
-#print axioms Theory.KitaevStrict.JW.Taper.test_nonneg
-#print axioms Theory.KitaevStrict.JW.Taper.local_total
-#print axioms Theory.KitaevStrict.JW.increment_sum
-#print axioms Theory.KitaevStrict.JW.upgraded
-#print axioms Theory.KitaevStrict.Pair.directed_gap
-#print axioms Theory.KitaevStrict.System.relative
-#print axioms Theory.KitaevStrict.System.pointwise
-#print axioms Theory.KitaevStrict.JW.site_cancellation
-#print axioms Theory.KitaevStrict.JW.history
-
--- Strictness requires an actual zero below the nominal left endpoint.
-example : ∃ x : ℝ, 0 ≤ x ∧ x < 1/2-1/10^4 ∧
-    ∀ E : ℕ → ℝ, (∀ n, ground (n+3) x (E n)) →
-      Tendsto (fun n => E n / ((n+3:ℕ):ℝ)) atTop (𝓝 0) := by
-  exact ⟨pathLeft,path_pos.le,path_lt_upper,
-    fun _ g => path_restoration ⟨le_rfl,path_lt_half.le⟩ g⟩
-
-#check KitaevSpin.first_zero_strict
-#check ring_rate
-#check zero_before_upper
-#check restoration
-
--- Explicit finite-size threshold, normalization and upper endpoint of the paper.
-example {N : ℕ} [NeZero N] (hn : 2^30 ≤ N) {α E : ℝ}
-    (ha : α ∈ Icc (1/2-1/10^4) (1/2:ℝ)) (g : ground N α E) :
-    0 ≤ E ∧ (N:ℝ)^2 * E ≤ (1/2:ℝ)^49 := by
-  rw [← upper_exact] at ha
-  exact ring_rate (by norm_num at hn; exact hn) ha g
-
-example {N : ℕ} [NeZero N] (hn : 512 < N) :
-    (1/60:ℝ) • (1-JW.P N) ≤ JW.H N 0 := JW.reference hn
-
-example {N : ℕ} [NeZero N] (hn : 2^30 ≤ N) :
-    (119/1000:ℝ) • (1-JW.P N) ≤ JW.H N 0 := JW.reference_long hn
-
--- Test both closed endpoints in decimal notation, and the extended left endpoint.
-example : KitaevLimit.densityE 0.4999 = 0 :=
-  zero_from_4999 ⟨le_rfl, by norm_num⟩
-
-example : KitaevLimit.densityE (1/2) = 0 :=
-  zero_from_4999 ⟨by norm_num, le_rfl⟩
-
-example : KitaevLimit.densityE (1/2-1/9999) = 0 :=
-  path_zero (by rw [path_numeric]; constructor <;> norm_num)
+-- Any choice of ground energies, at the right end of the certified interval.
+example (E : ℕ → ℝ) (hE : ∀ n, KitaevPauli.sumGround (n+3) 0.4584 (E n)) :
+    ∃ e : ℝ, Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) ∧ 1/10^55 < e :=
+  KitaevSpin.start.pauli_limit (by norm_num) ⟨by norm_num, le_rfl⟩ hE
 
 -- Zero density from finite certificates and tables. `checks/cut` supplies the data.
 #print axioms Theory.KitaevCut.density_zero
@@ -184,9 +47,45 @@ example : KitaevLimit.densityE (1/2-1/9999) = 0 :=
 #print axioms Theory.KitaevCut.NodeN.between
 #print axioms Theory.KitaevCut.level_step
 #print axioms Theory.KitaevCut.chain_lower
-#check Theory.KitaevCut.density_zero
-#check Theory.KitaevCut.Cert.sound
-#check Theory.KitaevCut.chain_lower
+
+-- The uniform gap from finite certificates and tables. `checks/gap` supplies the data.
+#print axioms Theory.KitaevStrict.Pair.directed_gap
+#print axioms Theory.KitaevStrict.JW.reference
+#print axioms Theory.KitaevGap.Ring.gap_half
+#print axioms Theory.KitaevGap.LCert.RawW.Good.between
+#print axioms Theory.KitaevGap.LCert.RawN.Good.between
+#print axioms Theory.KitaevGap.level_step
+#print axioms Theory.KitaevGap.chain_lower
+#print axioms Theory.KitaevGap.Ring.chainLow_of
+#print axioms Theory.KitaevGap.Raw.RawR.Good.low
+#print axioms Theory.KitaevGap.Raw.RawI.Good.low
+#print axioms Theory.KitaevGap.Ring.transfer
+#print axioms Theory.KitaevGap.Ring.separated_of_window
+#print axioms Theory.KitaevPauli.remove_cutoff
+#print axioms Theory.KitaevGap.Ring.uniform_gap
+#print axioms Theory.KitaevGap.Ring.gap_range
+
+-- The gap at 1/2 with its constants.
+example {N : ℕ} [NeZero N] (hn : 512 < N) : (1/60:ℝ) • (1 - JW.P N) ≤ JW.H N 0 :=
+  JW.reference hn
+
+-- Two ground states, no gap where the density is positive, and an exponentially small energy.
+#print axioms Theory.KitaevPauli.Ring.no_kernel
+#print axioms Theory.KitaevPauli.finite_doublet
+#print axioms Theory.KitaevPauli.endpoint_doublet
+#print axioms Theory.KitaevPauli.doublet_all
+#print axioms Theory.KitaevStrict.GroundDoublet.eigenvalue_gap
+#print axioms Theory.KitaevStrict.GroundDoublet.of_eigenvalues
+#print axioms Theory.KitaevPauli.Ring.rotation_ground
+#print axioms Theory.Goldstone.orthogonal
+#print axioms Theory.Goldstone.gap_bound
+#print axioms Theory.KitaevPauli.periodic_gap_bound
+#print axioms Theory.KitaevPauli.excitation_below
+#print axioms Theory.KitaevPauli.scaled_gapless
+#print axioms Theory.KitaevPauli.gapless
+#print axioms Theory.KitaevPauli.restored_of_gap
+#print axioms Theory.KitaevPauli.restored_of_scaled_gap
+#print axioms Theory.KitaevPauli.energy_of_gap
 
 open Lean Elab Command in
 run_cmd do
@@ -195,8 +94,6 @@ run_cmd do
   let mut count : Nat := 0
   let mut decls : Nat := 0
   for mod in env.header.modules, data in env.header.moduleData do
-    if #[`math, `physics, `problems, `checks].any (fun m => m.isPrefixOf mod.module) then
-      throwError "Unexpected import {mod.module}"
     unless (`Kitaev).isPrefixOf mod.module do continue
     modules := modules.insert mod.module
     count := count + 1

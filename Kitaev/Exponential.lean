@@ -1,5 +1,6 @@
-import Kitaev.Upper.Average
-import Kitaev.SpinGap
+import Kitaev.CompactGap
+import Kitaev.Cone.Average
+import Kitaev.Cone.Front
 import Kitaev.Goldstone.Bound
 
 /-!
@@ -261,72 +262,6 @@ theorem energy_of_gap (hN : 15 ≤ N) (hα : α ∈ Ioo (0:ℝ) (1/2)) (hE : sum
   rw [this]
   nlinarith [mul_le_mul_of_nonneg_left tp (show 0 ≤ (N:ℝ)^2/4 by positivity),
     mul_pos (pow_pos hn 2) e0]
-
-private theorem growth {x : ℝ} (hx : 2^30 ≤ x) : 132*x^2 ≤ (2:ℝ)^(x/8700) := by
-  have l2 : 0.6931471803 < Real.log 2 := Real.log_two_gt_d9
-  have y0 : 10000 ≤ x/104400 := by rw [le_div_iff₀ (by norm_num)]; linarith
-  have lo : x/104400 ≤ Real.exp (Real.log 2*(x/69600)) :=
-    le_trans (by nlinarith) ((le_add_of_nonneg_right zero_le_one).trans (Real.add_one_le_exp _))
-  have eq : (2:ℝ)^(x/8700) = Real.exp (Real.log 2*(x/69600))^8 := by
-    rw [Real.rpow_def_of_pos two_pos, ← Real.exp_nat_mul]
-    congr 1
-    push_cast
-    ring
-  rw [eq]
-  apply le_trans _ (pow_le_pow_left₀ (by linarith) lo 8)
-  have six := pow_le_pow_left₀ (by norm_num) y0 6
-  have : 132*x^2 = (132*104400^2)*(x/104400)^2 := by ring
-  rw [this, show (x/104400)^8 = (x/104400)^6*(x/104400)^2 by ring]
-  exact mul_le_mul_of_nonneg_right (le_trans (by norm_num) six) (sq_nonneg _)
-
-/-- On the interval with a proved gap the two ground states are
-exponentially close to zero energy. -/
-theorem exponential_energy (hN : 2^30 ≤ N) (ha : α ∈ Icc (1/2 - 1/9999 : ℝ) (1/2))
-    (hE : sumGround N α E) : 0 ≤ E ∧ E ≤ (2:ℝ)^(-(N:ℝ)/300) := by
-  obtain ⟨⟨e0, -⟩, -, gap⟩ := (restored_and_gapped ha).2 N hN E hE
-  refine ⟨e0, ?_⟩
-  rcases ha.2.eq_or_lt with rfl | lt
-  · have z := ground_unique ((sumGround_iff (by omega) _ _).mp hE) (ground_half (by omega))
-    rw [z]
-    positivity
-  have hα : α ∈ Ioo (0:ℝ) (1/2) := ⟨lt_of_lt_of_le (by norm_num) ha.1, lt⟩
-  have sep : Separated N α 0.051 := by
-    intro E' hE' L ne ev
-    obtain rfl := ground_unique ((sumGround_iff (by omega) _ _).mp hE')
-      ((sumGround_iff (by omega) _ _).mp hE)
-    exact (gap L ne ev).le
-  apply (energy_of_gap (by omega) hα hE (by norm_num) sep).trans
-  have hn : (2^30:ℝ) ≤ N := by exact_mod_cast hN
-  have hm : ((N:ℝ)-4)/2 ≤ ((N-3)/2 : ℕ) := by
-    have : N ≤ 2*((N-3)/2)+4 := by omega
-    have : (N:ℝ) ≤ 2*((N-3)/2 : ℕ)+4 := by exact_mod_cast this
-    linarith
-  have p : (2:ℝ)^(-(((N-3)/2 : ℕ)*0.051/(36/5+0.051)) : ℝ) ≤ (2:ℝ)^(-((N:ℝ)-4)/290) := by
-    apply Real.rpow_le_rpow_of_exponent_le one_le_two
-    norm_num
-    linarith
-  have q : (2:ℝ)^(-((N:ℝ)-4)/290) = (2:ℝ)^((4:ℝ)/290)*(2:ℝ)^(-(N:ℝ)/290) := by
-    rw [← Real.rpow_add two_pos]
-    congr 1
-    ring
-  have r : (2:ℝ)^((4:ℝ)/290) ≤ 1.015 := by
-    rw [Real.rpow_def_of_pos two_pos]
-    have l2 : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
-    have := Real.exp_bound' (x := Real.log 2*(4/290)) (by positivity) (by linarith) (n := 2) (by norm_num)
-    norm_num [Finset.sum_range_succ] at this
-    nlinarith [Real.log_pos one_lt_two]
-  have s : (2:ℝ)^(-(N:ℝ)/300) = (2:ℝ)^((N:ℝ)/8700)*(2:ℝ)^(-(N:ℝ)/290) := by
-    rw [← Real.rpow_add two_pos]
-    congr 1
-    ring
-  have w : 0 < (2:ℝ)^(-(N:ℝ)/290) := by positivity
-  rw [q] at p
-  rw [s]
-  calc _ ≤ 130*(N:ℝ)^2*(1.015*(2:ℝ)^(-(N:ℝ)/290)) := by
-        apply mul_le_mul_of_nonneg_left (p.trans _) (by positivity)
-        exact mul_le_mul_of_nonneg_right r w.le
-    _ ≤ 132*(N:ℝ)^2*(2:ℝ)^(-(N:ℝ)/290) := by nlinarith [mul_pos (pow_pos (by linarith : (0:ℝ) < N) 2) w]
-    _ ≤ _ := mul_le_mul_of_nonneg_right (growth hn) w.le
 
 end
 end Theory.KitaevPauli

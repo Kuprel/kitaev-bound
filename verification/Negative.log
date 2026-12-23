@@ -1,6 +1,6 @@
 Lean 4.33.0  -j1 -DwarningAsError=true checks/Negative.lean
 
-real	0m14.684s
-user	0m8.472s
-sys	0m5.611s
+real	0m15.946s
+user	0m9.069s
+sys	0m5.860s
 Exit status 0

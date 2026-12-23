@@ -101,7 +101,7 @@ theorem LV_dgM {z a k r : ℕ} (hz : z < d) (ha : a < d) (hne : z ≠ a) (hr : h
     · have c2 : ¬ x/2%2^(h+1+k) = y/2%2^(h+1+k) := fun H => c (same.2 ⟨c0.1, c0.2, H⟩)
       rw [if_pos c0]
       by_cases a0 : x/2%2^(h+1+k) = 0
-      · rw [a0] at c2 ⊢; simp [Ne.symm (fun H => c2 H.symm : ¬ y/2%2^(h+1+k) = 0)]
+      · rw [a0] at c2 ⊢; simp
         intro H; exact absurd H.symm c2
       · by_cases a1 : x/2%2^(h+1+k) = 1
         · rw [a1] at c2 ⊢; simp

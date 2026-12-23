@@ -15,8 +15,8 @@ open Finset
 noncomputable section
 
 theorem emp01 (p r x : ℕ) : emp p r x = 0 ∨ emp p r x = 1 := by unfold emp; split_ifs <;> simp
-theorem emp0 (p r x : ℕ) : 0 ≤ emp p r x := by rcases emp01 p r x with h | h <;> rw [h] <;> norm_num
-theorem emp1 (p r x : ℕ) : emp p r x ≤ 1 := by rcases emp01 p r x with h | h <;> rw [h] <;> norm_num
+theorem emp0 (p r x : ℕ) : 0 ≤ emp p r x := by unfold emp; split_ifs <;> norm_num
+theorem emp1 (p r x : ℕ) : emp p r x ≤ 1 := by unfold emp; split_ifs <;> norm_num
 
 theorem reorder (s G b t q : ℕ) : s+G*(b+t)+q = s+G*b+(G*t+q) := by ring
 

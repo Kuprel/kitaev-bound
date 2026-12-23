@@ -1,0 +1,143 @@
+\section{The gap at one half}\label{app:reference}
+The counting in Section~\ref{sec:upper} starts at $\alpha=1/2$, where the ground states
+are product states. Here we prove that all other energies are at least $1/60$ on every
+ring with $N>512$ sites. For the finitely many smaller rings the ground space has
+dimension two (Theorem~6). So one positive number bounds the gap at $\alpha=1/2$ for all
+$N\ge3$.
+
+\subsection{Two vacua at the solvable point}\label{sec:vacua}
+Define site and bond projections
+\[
+ p_j=\tfrac12(\one+L_j)=\tfrac12(\one+i b_j c_j),\qquad
+ q_j=\tfrac12(\one+J_j)=\tfrac12(\one-i b_{j+1}c_j).
+\]
+The $p_j$ commute with one another, and the same holds for the $q_j$.
+The reflection $2p_j-\one$ interchanges $q_i$ and $\one-q_i$ for
+$i=j-1,j$ and commutes with all other $q_i$. We write $\bar x=\one-x$
+for the complement of a projection. At $\alpha=1/2$ the Hamiltonian
+\eqref{eq:polynomial} is
+\[
+ K_0:=H_N(\tfrac12)=\sum_j\eta_j,\qquad \eta_j=\bar p_j\bar q_{j+1}.
+\]
+Each $\eta_j$ is a projection.
+Translation $\tau_i$ shifts the indices of the strings $b_j,c_j$ cyclically.
+It preserves their relations and includes the parity sign at the seam.
+With $\cT(x)=\sum_{i=0}^{N-1}\tau_i(x)$, we have $K_0=\cT(\eta_0)$.
+
+\lowerheading{Parity and overlap}
+Write $p[a,n]=\prod_{j=0}^{n-1}p_{a+j}$ and similarly for $q$. The empty
+product is $\one$. Put $\vacp=p[0,N]$, $\vacq=q[0,N]$ and $P=\vacp+\vacq$.
+Both products have trace one. In fact, conjugating by $c_i$ flips exactly
+the $i$th test in either family. Each family therefore splits the $2^N$
+dimensional space into $2^N$ equal-dimensional joint eigenspaces.
+The periodic convention gives the sign
+\begin{equation}\label{eq:paritysign}
+ \Pi:=\prod_jL_j=-\prod_jJ_j .
+\end{equation}
+The states have opposite parities, so $P$ is a rank-two projection. We
+have $K_0P=0$. Section~\ref{sec:ring} shows that these states exhaust the
+ground space for $N>512$.
+
+On an interval with $1\le n<N$, let $X=p[a,n+1]$ and $Y=q[a,n]$. Then
+\begin{equation}\label{eq:pinch}
+ XYX=2^{-n}X,\qquad \norm{XY}\le 2^{-n/2} .
+\end{equation}
+To obtain the identity, insert the last site test on both sides of
+the last bond. It commutes with earlier bonds, and
+$p_{i+1}q_i p_{i+1}=p_{i+1}/2$. Iteration proves the formula.
+
+\subsection{An estimate from the first failed test}
+Let $H[a,m]=\sum_{i=0}^{m-1}\eta_{a+i}$ and add a single boundary term to
+form $A[a,n]=\bar q_a+H[a,n-1]$. We first prove
+\begin{equation}\label{eq:pinned}
+ A[a,n]\ \ge\ \gamma\bigl(\one-q[a,n]\bigr),\qquad
+ \gamma=\frac{23}{660},\quad 1\le n<N .
+\end{equation}
+Here and below all operator inequalities are in the positive semidefinite
+order. The estimate is uniform in the position and the length of the interval.
+
+\lowerheading{A weighted square}
+Suppose $U=2p-\one$ interchanges two projections $x,y$ under conjugation.
+For any $t>0$, expand $(tx-Uy)^\dagger(tx-Uy)\ge0$ to obtain
+\[
+ (\one-p)(x+y)\ \ge\
+ \frac{1-t}{2}x-\frac{t^{-1}-1}{2}y .
+\]
+Take $U=2p_{a+j+1}-\one$. It flips the two commuting tests
+$u=q_{a+j}$ and $v=q_{a+j+1}$. Use $t=42/55$ for the pair $uv,\bar u\bar v$
+and $t=6/7$ for $u\bar v,\bar u v$. Adding gives
+\[
+ \bar p_{a+j+1}\ \ge\
+ \tfrac{13}{110}uv+\tfrac1{14}u\bar v
+ -\tfrac1{12}\bar u-\tfrac1{14}\bar u\bar v .
+\]
+Multiply by the commuting projections $q[a,j]$ and $\bar q_{a+j+2}$.
+Dropping $\bar q_{a+j+2}$ from the negative terms weakens the bound. With
+\[
+ F_j=q[a,j]\bar q_{a+j},\qquad
+ B_j=\tfrac1{12}F_j+\tfrac1{14}F_j\bar q_{a+j+1}
+\]
+we obtain, for $j+2<N$,
+\[
+ \eta_{a+j+1}\ \ge\
+ \tfrac{13}{110}F_{j+2}+\tfrac1{14}F_{j+1}\bar q_{a+j+2}-B_j .
+\]
+The first bond uses only the pair $q_a,\bar q_a$ and gives
+$\eta_a\ge(13/110)F_1-(13/84)F_0$. The projections $F_j$ are orthogonal
+and sum to $\one-q[a,n]$ for $0\le j<n$. Since $13/110=\gamma+1/12$,
+induction starting at $n=2$ gives
+\[
+ A[a,n]\ \ge\ \gamma(\one-q[a,n])+\tfrac1{12}F_{n-1}+B_{n-2}.
+\]
+The first bond starts the induction because $1-13/84\ge\gamma+13/84$.
+The last term cancels the negative contribution at the next step.
+For $n=1$, $A[a,1]=F_0$ gives~\eqref{eq:pinned} directly.
+
+\lowerheading{Removing the boundary term}
+For $k\ge0$, $n\ge1$ and $k+n<N$, we have
+\begin{equation}\label{eq:zone}
+ (\one-p[a,k])(\one-q[a+k,n])\ \le\ 29\,H[a,k+n-1].
+\end{equation}
+Split at the first failed site test in the prefix. On that branch the term
+$\eta_i$ at the failure becomes $\bar q_{i+1}$, which starts the pinned
+estimate on the suffix. On the passing branch continue one site to the right.
+At each split the tested projection commutes with the remaining terms.
+Adding the two compressions costs no factor of $k$, and $1/\gamma\le29$.
+
+\subsection{A spectral gap on the ring}\label{sec:ring}
+For $N>512$, cut the ring into arcs of lengths $k=\lfloor N/2\rfloor$ and
+$\ell=N-k$. Retain all site tests and only the internal bond tests. Write
+\[
+ X=p[0,k],\quad Y=p[k,\ell],\qquad
+ A=q[0,k-1],\quad B=q[k,\ell-1].
+\]
+Every operator in $\{X,A\}$ commutes with every operator in $\{Y,B\}$.
+By \eqref{eq:pinch}, $\norm{XA},\norm{YB}\le2^{-11}$, using just 22 internal
+bonds of each arc. For projections $x,y$, the square of $x+y$ gives
+$\norm{x+y}\le1+2\norm{xy}$. Thus the two commuting operators
+$(1+\delta)\one-X-A$ and $(1+\delta)\one-Y-B$ are positive for
+$\delta=2^{-10}$. Expanding their product yields
+\begin{equation}\label{eq:arcs}
+ \bar X\bar B+\bar Y\bar A\ \ge\ \tfrac{997}{1000}\one-XY-AB .
+\end{equation}
+Each term on the left is covered by \eqref{eq:zone} in the corresponding
+orientation. Its translation sum is at most $29N K_0$.
+
+\lowerheading{Averaging the two missing bonds}
+We have $XY=\vacp$. To bound $AB-\vacq$, add back the two omitted tests
+one at a time. The cost is at most the sum of the corresponding first
+failures $F_{k-1}$ and $F_{\ell-1}$, based at $0$ and $k$ respectively.
+For either base, $\cT(F_j)$ decreases with $j$, since after aligning the
+failed bond a longer prefix adds commuting tests. Consequently
+\[
+ (j+1)\cT(F_j)\le \cT(\one-q[a,j+1])\le N\one ,
+ \qquad \cT(AB)\le N\vacq+6\one .
+\]
+Here $N/k+N/\ell\le 6$ since each arc contains at least $N/3$ sites.
+Summing \eqref{eq:arcs} over the cuts gives
+$58N K_0\ge (0.997 N-6)\one-NP$.
+Compress to $\one-P$ and use $K_0P=0$ to conclude
+\begin{equation}\label{eq:ring}
+ \boxed{\displaystyle K_0\ge\frac1{60}(\one-P)\qquad(N>512).}
+\end{equation}
+In Lean this is \code{JW.reference}.

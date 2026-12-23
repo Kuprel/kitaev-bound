@@ -220,7 +220,7 @@ theorem zone_compact {A : ℝ → Matrix ι ι ℝ} (hA : Continuous A) (r : ℝ
         (⋂ v, {p | (p.2 ⬝ᵥ (A p.1 *ᵥ p.2))^2 * (v ⬝ᵥ v) ≤ q (A p.1) v}) ∩
         {p | 0 ≤ r * (p.2 ⬝ᵥ (A p.1 *ᵥ p.2))}) := by
     ext p
-    simp only [zone, mem_setOf_eq, mem_inter_iff, mem_prod, mem_iInter]
+    simp only [zone, mem_ofPred_eq, mem_inter_iff, mem_prod, mem_iInter]
     exact ⟨fun ⟨a, b, c⟩ => ⟨⟨a, b.unit⟩, ⟨⟨b.nonneg, b.eig⟩, b.least⟩, c⟩,
       fun ⟨⟨a, b⟩, ⟨⟨c, d⟩, f⟩, g⟩ => ⟨a, ⟨c, b, d, f⟩, g⟩⟩
   rw [e]

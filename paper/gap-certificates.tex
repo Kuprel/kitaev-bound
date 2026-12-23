@@ -1,0 +1,166 @@
+\section{The local inequalities behind the gap}\label{app:gapcerts}
+This appendix completes the proof of Theorem~C and proves \eqref{eq:ringnoise} and
+\eqref{eq:tworuns}. We use the notation of Appendices~\ref{app:certs}
+and~\ref{app:tables}.
+
+\subsection{Chains in spin variables}
+In the first two subsections the matrices act on words of consecutive spins
+$t_0,t_1,\dots$ of Section~\ref{sec:wall}. The bond $h_k$ contains $L_{k-1}=t_{k-1}t_k$
+and $J_k$ flips $t_{k+1}$. Let $\Lambda$ be a symmetric matrix on the spins
+$t_0,\dots,t_c$ that commutes with $t_c$. In a chain \eqref{eq:oddchain} the bonds behind
+$c$ satisfy
+\[
+  \sum_{c<k\le m-2}h_k+(g-L_{m-2})^2+(g-L_{m-1})^2\ \ge\ 2\Lambda J_c-\Lambda^2 .
+\]
+Unlike in \eqref{eq:softright} no constant is needed, because the last two squares have
+no flip. The bound \eqref{eq:softleft} for the left end holds as before.
+With $\Lambda=\one$ it implies $\mathsf C_m\ge0$.
+
+The new feature is that we do not stop the certificates at a fixed word length. The
+matrices $P^k$, $R^k$ below exist for all $k\ge0$, so that a certificate can also be
+closed at the last spin of a chain.
+
+\subsection{Energy of a filled block}\label{sec:wallenergy}
+Let $h_5$ act on the eight spins $0,\dots,7$. The coefficients $\lambda_q$ and the pieces
+$n_0=600$, $n_1=200$ are those of Appendix~\ref{app:certs}. For each knot $q$ there are
+symmetric matrices $S_q$ on seven spins, $\Lambda_q$ on six spins that commutes with the
+last of them, and $P_q^k,R_q^k$ on $k+8$ spins. In front of the block, for all $k\ge0$,
+\[
+ h_5+d+\one\otimes S_0-S_0\otimes\one\ \ge\ P_0^0+R_0^0,\qquad
+ P_0^k\otimes\one+\one\otimes R_0^k\ \ge\ P_0^{k+1}+R_0^{k+1}.
+\]
+Inside the block, for each piece $s=0,1$, both of its knots $q\in\{s,s+1\}$ and all
+$k\ge0$,
+\begin{gather*}
+ \begin{split}
+ (\lambda_q+\tfrac1{800})h_5
+ &+\tfrac1{800}(2\Lambda_qJ_5-\Lambda_q^2-E)+d_{s,q}\\
+ &+\one\otimes S_q-S_q\otimes\one+\tfrac1{n_s}(S_{s+1}-S_s)\otimes\one
+ \ \ge\ P_q^0+R_q^0,
+ \end{split}\\
+ P_q^k\otimes\one-\tfrac1{n_s}(P_{s+1}^k-P_s^k)\otimes\one+\one\otimes R_q^k
+ +\delta_{k,4}\tfrac E{800}A\ \ge\ P_q^{k+1}+R_q^{k+1}.
+\end{gather*}
+Here $A$ projects onto the word of thirteen spins $+1$. Both ends of the windows are
+closed by further matrices. At the left end of the chain, on words with $t_0=1$,
+\begin{gather*}
+ h_0+\dots+h_4+S_0\ \ge\ C_0,\qquad
+ C_k\otimes\one+R_0^k\ \ge\ C_{k+1}\quad(k\ge0),\\
+ C_k\otimes\one+R_q^k\ \ge\ C_{k+1}\quad(k\ge15,\ q=1,2).
+\end{gather*}
+Behind the block, and where both closings meet,
+\[
+ c_r-S_2\ge C_0',\qquad \one\otimes C_k'+P_2^k\ge C_{k+1}'\quad(k\ge0),\qquad
+ C_k+C_k'\ge0\quad(k\ge15,\ t_0=1).
+\]
+At the last spin of the chain, on words that end with $t_m=-1$,
+\[
+ c_h+(g-L_{m-2})^2+(g-L_{m-1})^2-S_0\ \ge\ X_0,\qquad
+ \one\otimes X_k+P_0^k\ \ge\ X_{k+1}\quad(k\ge0),
+\]
+and $C_k+X_k\ge0$ for all $k\ge0$ on words that begin with $+1$ and end with $-1$.
+
+Add up the translates as before. With $w$ from Appendix~\ref{app:certs}, the first three
+groups give $\mathsf C\ge E(1-a_0)-w-835\,d$ and, behind a cut,
+$\mathsf C\ge E(1-a_{b+1})-w-15\,d+12\eps^2-d\,(799-i)$. The last group gives
+$\mathsf C_m\ge-c_h-d\,(m-6)$ for $m\ge7$. This is more than $\frac1{10}$ up to $1000$
+spins and covers the last block, because $E+4d\le w-c_h$. The energy $E$ of the
+solutions decreases with $\eps$. Since $\mathsf C\ge0$, we may multiply an inequality by a
+factor below one. So the single value $E=0.5465$ serves all couplings.
+
+\subsection{Cost of a localization on chains}
+The unknowns are $S,S_l,S_r$ on six spins and $P_k,R_k$ on $k+7$ spins. Let $A$ project
+onto the words of sixteen spins with $t_2=\dots=t_{14}=1$, and let $T$ have the entries
+of $\sum_k(g-L_{k-1})|A-J_kAJ_k|J_k$ or larger ones. For all $k\ge0$ we require
+\[
+ 24h_3+\nu+\one\otimes S-S\otimes\one\ \ge\ P_0+R_0,\quad
+ P_k\otimes\one+\one\otimes R_k+\delta_{k,8}(\delta A-T)\ \ge\ P_{k+1}+R_{k+1}.
+\]
+The closings satisfy $24(h_1+h_2)+S+S_l+c_0\ge C_0$ and $24h_3-S_r-S\ge C_0'$ with the
+same recursions as above and $C_k+C_k'\ge0$ for $k\ge24$. The soft ends act on eight and
+nine spins,
+\begin{gather*}
+ 24(h_1+h_2)+c_1+24(2\Lambda L_0-\Lambda^2)-\one\otimes\one\otimes S_l\ \ge\ 0,\\
+ 24(h_4+\dots+h_7)+c_2-24+24(2\Lambda'J_7-\Lambda'^2)
+ +S_r\otimes\one^{\otimes3}\ \ge\ 0 .
+\end{gather*}
+Here $\Lambda$ acts on $t_2,t_3,t_4$, and $\Lambda'$ acts on $t_4,\dots,t_7$ and commutes
+with $t_7$. The sum is \eqref{eq:noise} for $\mathsf C$ with $c=c_0+c_1+c_2+9\nu$.
+
+\subsection{Runs on the ring}
+Now the matrices act on words of consecutive sites, and a ring has no ends. For
+\eqref{eq:ringnoise} let $S$ act on five sites and $P_k,R_k$ on $k+6$ sites, with
+$P_{39}=R_{39}=0$. For $0\le k<39$ we require
+\[
+ 70h_3+\nu_{\rm r}+\one\otimes S-S\otimes\one\ \ge\ P_0+R_0,\quad
+ P_k\otimes\one+\one\otimes R_k+\delta_{k,12}(\delta_{\rm r}A-T)\ \ge\ P_{k+1}+R_{k+1}.
+\]
+Here $A$ projects onto the words of nineteen sites whose sites $2,\dots,17$ are empty,
+and $T$ belongs to it as above. The longest words have $45$ sites. Summing over all
+places of a ring with $N\ge45$ sites cancels $S$, $P_k$ and $R_k$. This proves
+\eqref{eq:ringnoise} for $\varphi\ge0$. The left side does not decrease and the right side
+does not increase if we replace $\varphi$ by $|\varphi|$.
+
+For \eqref{eq:tworuns} the same form is used with $P_{23}=R_{23}=0$ and
+\begin{gather*}
+ 40h_3-\theta+\one\otimes S-S\otimes\one\ \ge\ P_0+R_0,\\
+ P_k\otimes\one+\one\otimes R_k+\delta_{k,11}A'+\delta_{k,12}B'\ \ge\ P_{k+1}+R_{k+1}
+ \qquad(0\le k<23).
+\end{gather*}
+The matrix $A'$ projects onto the words of eighteen sites whose sites $1,\dots,16$ are
+empty, and $B'$ projects onto $J_1=\dots=J_{16}=1$ in words of nineteen sites.
+
+\subsection{Couplings and finite matrices}
+As in Section~\ref{sec:couplings} the average of two solutions is a solution in between,
+with a loss of $t(1-t)\eta^2$ per bond. The solutions are at the following values of
+$1000\,\eps$.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Inequalities & $1000\,\eps$ & Matrices\\
+\midrule
+Energy of a filled block & $0$, $16.5$, $24.5$, $32.5$, $40$, $47$, $52.5$, $58$, $62$ &
+$9\cdot427$\\
+Localization on chains & $0$, $20$, $43$, $53$, $62$ & $5\cdot216$\\
+Localization on rings, \eqref{eq:ringnoise} & $0$, $22$, $40$, $52.5$, $62$ & $5\cdot40$\\
+Two kinds of runs, \eqref{eq:tworuns} & $0$, $35$, $62$ & $3\cdot24$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The matrices with an index $k$ have the form $U_k^{\mathsf T}MU_k$ of
+Appendix~\ref{app:certs}, with $18$ states for the energy, $21$ states for the
+localization and $15$ states for the runs. On chains every state has a definite first and
+last spin, and all inequalities split by these two spins. Beyond $k=15$ for the energy
+and $k=24$ for the localization, all matrices $M$ are the last ones multiplied by
+$(\frac{23}{25})^{k-15}$ and $(\frac9{10})^{k-24}$. So one test settles all larger $k$.
+In total Lean checks the positivity of $5195$ integer matrices. They are stored in
+\code{checks/gap/}.
+
+\subsection{The tables}
+The first table and the doublings are those of Appendix~\ref{app:tables} with other
+constants. The decision is $s(a)=\sin(2\arctan X(a))$ with
+\[
+ X(a)=\lambda\left(\min(\max(a,\tfrac1{1000}),\tfrac{1003119}{3119000})
+ -\tfrac1{1000}\right),\qquad U(a)=\lambda'\max(a-0.011,0),
+\]
+$\lambda=3.119$, $\lambda'=1.937$ and $\mu=0.005871586$. The formulas for $\ell$ and
+$\gamma_0$ are the same. In $\kappa_j$ the fraction $\frac{47}{800}$ becomes
+$\frac{21}{800}$, because the blocks are $821$ spins apart. The parameters of the twelve
+doublings are as follows.
+\begin{center}\small
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{lcccccccccccc}
+\toprule
+$j$ & 0&1&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+$400\,t_L$ & 66&84&91&96&98&102&102&104&105&105&106&107\\
+$800\,w_L$ & 250&200&168&142&122&118&94&86&70&62&52&44\\
+$400\,t_R$ & 159&126&119&116&113&115&115&114&115&115&113&113\\
+$800\,w_R$ & 524&232&152&128&104&86&70&64&60&48&36&32\\
+\bottomrule
+\end{tabular}
+\end{center}
+From $j=12$ on the closed form is preserved by \eqref{eq:double} with
+$w^2=\frac1{1220}(\frac34)^{j-12}$, apart from losses that add up to at most
+$\frac1{195}$.

@@ -1,5 +1,5 @@
 import Kitaev.PeriodicDoublet
-import Kitaev.Upper.GroundSpace
+import Kitaev.GroundSpace
 
 /-!
 # Fermionic translations on the ground eigenspace

@@ -1,6 +1,6 @@
 import Kitaev.Goldstone.Current
-import Kitaev.Upper.GroundSpace
-import Kitaev.Upper.Order
+import Kitaev.GroundSpace
+import Kitaev.Half.Order
 
 /-!
 # Gap bound from a pair of trial operators

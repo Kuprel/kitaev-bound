@@ -51,7 +51,7 @@ theorem base {n : ℕ} (hn : 0 < n) (pos : ∀ ψ, 0 ≤ F.E ψ) {A : Fin n → 
       ∑ x, (V x - δ * (n - ((i:ℕ)+1))) * ψ x ^ 2 ≤ F.E ψ)
     (noise : F.Noise (fun k x => ∑ i, |A i x - A i (F.σ k x)|) κ C)
     (few : ∀ k x, ∑ i, |A i x - A i (F.σ k x)| ≤ ρ)
-    {s c : ℝ → ℝ} (circ : ∀ y, s y^2 + c y^2 = 1) (s0 : ∀ y, 0 ≤ s y) (c0 : ∀ y, 0 ≤ c y) (sz : s 0 = 0)
+    {s c : ℝ → ℝ} (circ : ∀ y, s y^2 + c y^2 = 1) (s0 : ∀ y, 0 ≤ s y) (sz : s 0 = 0)
     {I₁ I₂ : Type} [Fintype I₁] [Fintype I₂] (f : I₁ → ℝ → ℝ) (i₁ : I₁) (g : I₂ → ℝ → ℝ) (i₂ : I₂)
     {L₁ L₂ m₁ m₂ : ℝ} (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂) (hm₁ : 0 ≤ m₁) (hm₂ : 0 ≤ m₂)
     (f0 : ∀ y, 0 ≤ f i₁ y) (g0 : ∀ y, 0 ≤ g i₂ y)

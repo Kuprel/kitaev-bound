@@ -1,410 +1,3 @@
-\partline
-\section{A longer path}\label{app:wide}
-
-For $0<\alpha\le1/2$, let $\Delta_N$ be the least energy strictly
-above $E_N$ minus $E_N$. On the shorter path of Section~\ref{sec:cancel},
-put $P_s=U_s P U_s^\dagger$. For $N\ge2^{30}$ and
-$\alpha\in[\alpha_{-,0},1/2]$, \eqref{eq:improve} and \eqref{eq:normal} give
-\[
- H_N P_s=E_N P_s,\qquad
- H_N-E_N\one\ge (2\alpha)^2\frac{23}{1024}(\one-P_s).
-\]
-The projection has rank two. Thus $\Delta_N>0.02246$ on this shorter
-interval. Here we extend the path to $\alpha_-=1/2-1/9999$, the left
-end of the interval $I$ in Theorem~1.
-
-\lead{Theorem 5}For $N\ge2^{30}$ and $\alpha\in[\alpha_-,1/2]$ the
-ground space has dimension two and
-\begin{equation}\label{eq:wide}
- \boxed{\quad 0\le E_N(\alpha)\le 2^{-49}/N^2,\qquad
-              \Delta_N(\alpha)>0.051.\quad}
-\end{equation}
-Thus $e(\alpha)=0$ on this closed interval of width $\eps/(1-\eps)$
-with $\eps=10^{-4}$.
-
-\lead{Strategy}A finite matrix inequality strengthens the reference gap. We then
-change the filter and trace how far a local observable spreads.
-At each distance, we compare the exact evolution with one restricted
-in both time and space. Long physical times contribute an additive
-error. Only short times enter the exponential propagation estimate.
-The Lean proof uses the same filter and keeps all spatial terms in
-the short evolution. We indicate its estimates below.
-
-\partline
-\section{A five-bond certificate for the reference gap}\label{app:pin}
-
-On $n<N$ consecutive bonds encode the outcomes of $q_{a+i}$ by bits,
-zero for passing and one for failing. Write $Q=\ket0\bra0$, $F=\one-Q$,
-$P_n=Q^{\otimes n}$, $P_0=1$ in this appendix. The commuting involutions
-$U_i=2p_{a+i}-\one$ for $0\le i<n$ flip bits $i-1,i$, omitting bit
-$-1$. These flips form a triangular basis over the two-element field.
-Starting from any orthonormal basis of the all-pass space, apply the
-unique product of the $U_i$ for each bit string. The resulting joint
-eigenbases identify the operators with bit matrices tensored with the
-identity on the multiplicity space. In particular $U_0=X_0$ and
-$U_i=X_{i-1}X_i$ for $i>0$, with $X_i$ the bit flip. Thus $A[a,n]$ in
-\eqref{eq:pinned} is represented by
-\[
- A_n=F_0+\tfrac12\sum_{i=0}^{n-2}(\one-U_i)F_{i+1}.
-\]
-
-\subsection{The induction}
-Put $g=3/25$, $J=(\one-X_3 X_4)/2$ on five bits. In tensor products the
-oldest bit is on the left. The real symmetric matrix $B$ in
-\code{checks/gap/pin.json}, divided by $10^8$, satisfies
-\begin{align*}
- B&\ge0,\qquad A_5-g(\one-P_5)-B\ge0,\\
- B\otimes\one+(J-gP_5)\otimes F-Q\otimes B&\ge0 .
-\end{align*}
-The three matrices have orders $32,32,64$. In the file, bit zero is
-least significant. After clearing denominators, \code{checks/gap/pin.py}
-checks the zero first row and column and all positive leading minors
-on the complement by fraction-free elimination.
-
-For $n\ge5$ these tests give
-\[
- A_n\ge g(\one-P_n)+P_{n-5}\otimes B.
-\]
-Indeed, tensor with the identity and add the new summand
-$(\one-X_{n-2}X_{n-1})F_n/2$. It is positive and commutes with
-$P_{n-5}$, so we may retain it only on that prefix. The last matrix
-inequality then supplies $gP_n\otimes F$ and the next remainder.
-For $n<5$, compress $A_5$ to passing extra bits. This proves
-\eqref{eq:pinned} with $g=3/25$ at all lengths.
-
-Lean uses seven bits instead, with the matrices in \code{checks/gap/pin7.json}.
-They give $g=991/8000$ and $K_0\ge0.123874(\one-P)$ below. The proof needs only
-the weaker constants of this appendix.
-
-\subsection{Consequences for large rings}
-Use $25/3$ in place of $29$ in \eqref{eq:zone} and
-Section~\ref{sec:strong}. For $N\ge2^{30}$ this gives
-\[
- K_0\ge \frac{(1021/1024)N-1158}{(25/3)(N+187)}(\one-P)
-       \ge 0.119(\one-P).
-\]
-The two applications of \eqref{eq:zone} in \eqref{eq:cost} replace
-$58$ by $50/3$ with $d_w$ unchanged. In Section~\ref{sec:site} the
-short-ring cost is now $N/0.119\le17r$. In the other case,
-$(50/3)(2r+255)+3500\cdot4r\cdot2^{-54}\le34r$ for $r\ge65536$.
-Since $1.01\cdot34+37\cdot2/32\le37$, the same iteration gives
-$\cT(y)\le37rbK_0$ under the hypotheses there for $N\ge2^{30}$.
-
-\partline
-\section{The filter and the physical propagation speed}\label{app:filter}
-
-For the rest of the proof of Theorem~5 use
-\[
- s_*=\frac2{9997},\qquad T=400,\qquad \gamma=\frac1{200},\qquad
- f(t)=\frac{\phi(t)}{\int_{\mathbb R}\phi(u)\,du},\qquad
- \phi(t)=\operatorname{sinc}^4(3t)\operatorname{sinc}^{16}(t/2).
-\]
-We use the definitions of $G_s,U_s,F_s$ in Section~\ref{sec:transport}
-with this filter. Its frequency cutoff is $4\cdot3+16/2=20=10\gamma T$.
-Indeed the proof there starts with a squared sinc and averages over
-the frequency shifts of each remaining factor, now of two different
-widths. The integral of $\phi$ is greater than $33/50$. On $[0,3]$,
-\[
- 0\le l(x)=1-x^2/6+x^4/120-x^6/5040\le\operatorname{sinc}x.
-\]
-The polynomial decreases to a positive value at $3$. Integrating the
-polynomial $2l(3t)^4 l(t/2)^{16}$ over $[0,1]$ gives more than $33/50$.
-For $u>0$ it follows that
-\[
- p(u)=2\int_u^\infty f(t)\,dt\le\min(1,130u^{-19})
-\]
-by using $|\sin x|\le1$ in all twenty factors.
-In particular $\int |t|f(t)\,dt=\int_0^\infty p(u)\,du<3$, splitting at
-two. This suffices for the continuity and invariance estimates after
-\eqref{eq:sep}.
-
-\subsection{Distinguishing one and two extra sites}
-In Section~\ref{sec:physical} keep separate bounds for
-$\Delta_{d,1}$ and $\Delta_{d,2}$. When adding only one site on the
-right, $C_{b-1}$ is absent. On the left $C_{a-2}$ is absent. Thus the
-two coefficients of $\Delta_{d-1,1}$ and $\Delta_{d-2,2}$ in that
-recursion are respectively $(13/25,1/2)$ for one extra site and
-$(51/50,1/2)$ for two. With $v=18/5$, $c_1=1$ and $c_2=32/25$, the
-same induction gives
-\[
- \Delta_{d,k}(u)\le4D c_k 2^{-d}e^{v|u|}.
-\]
-Indeed, $2(13/25)+2c_2\le v$ and $2(51/50)+2c_2\le vc_2$.
-The initial cases $d=0,1$ follow from the norm. Joining the ends as
-in \eqref{eq:light}, using $256 c_2\le512$, gives for $m\ge6$
-\begin{equation}\label{eq:light2}
- d_m(\Phi^{K_s}_u(x))\le512D\,2^{-(m+1)}e^{v|u|}
- \qquad (x\in\mathcal A_2,\ \norm x\le D).
-\end{equation}
-
-\subsection{An integral of local evolutions}
-By symmetry and exchanging the order of integration, the generator
-density now has the form
-\[
- g_s=\frac{T}{1+2s}\int_0^\infty p(u)X_s(u)\,du,\qquad
- X_s(u)=\tfrac12\bigl(\Phi^{K_s}_{Tu}(W)-\Phi^{K_s}_{-Tu}(W)\bigr).
-\]
-Here $W=v_0-2h_0$ as in Section~\ref{sec:transport}, so
-$\norm{X_s(u)}\le1/2$ and $\cT(g_s)=G_s$.
-
-\partline
-\section{Counting interactions at each distance}\label{app:rate}
-
-Put $r=140\,000$. For each integer $m\ge r$, let $q=\sqrt{m/r}$,
-$B=9q$, $\mu=1/(1300q)$ and $w(l)=e^{\mu l}$. Here $q$ is a scalar.
-For $x\in\mathcal A_h$ with $h\le31\,000q$ we will prove
-\begin{equation}\label{eq:new-tail}
- d_{m-1}(U_s^\dagger xU_s)\le 10^{-11}\norm x\,q^{-16}
-                       \qquad(0\le s\le s_*).
-\end{equation}
-
-\subsection{Local terms at fixed physical time}
-Let $E_n$ average over conjugations by the Majoranas outside radius $n$,
-applying $(x+a x a)/2$ for each such generator $a$. These maps commute
-by the Majorana relations. Their product is a contraction onto
-$\mathcal A_n$ preserving self-adjointness and parity. Since it fixes
-$\mathcal A_n$, $\norm{x-E_nx}\le2d_n(x)$.
-Set $n_0=64+\lceil2100u\rceil$ and $n_k=n_0+k$. Decompose $X=X_s(u)$
-into $a_0=E_{n_0}X$ and $a_k=E_{n_k}X-E_{n_{k-1}}X$ for $k\ge1$.
-The sum terminates on each ring. By \eqref{eq:light2} and
-$2100\log2>vT$,
-\[
- \norm{a_0}\le1/2,\qquad \norm{a_k}\le1536\cdot 2^{-64-k}\quad(k\ge1).
-\]
-
-\subsection{The rate for short times}
-For a radius $n$ put $S_\mu(n)=\sum_{j=1}^{2n}e^{\mu j}$. A sum of any
-subset of translates of an even self-adjoint $a\in\mathcal A_n$ has
-rate at most $4\norm a S_\mu(n)$ in Section~\ref{sec:propagate}.
-At a cut of radius $k$, count the crossing centers of distance $\rho$
-separately. Put $j=k+1+n-\rho$. Then $1\le j\le2n$ with at most two
-centers per $j$. If $\rho>n$, an approximant in
-$\mathcal A_{\rho-n-1}$ commutes with the term. Otherwise use zero.
-Thus the commutator multiplied by $e^{\mu(k+1)}$ costs at most
-$2\norm a e^{\mu j}\norm x_w$ at either center. Integrating preserves the
-estimate by the triangle inequality.
-
-Put $a(u)=65+2100u$ and $\eta=1001/1000$. Factoring the largest exponential
-from each sum and comparing the averages of the remaining decreasing terms
-gives $S_\mu(n_0+k)/S_\mu(n_0)\le(1+k)e^{2\mu k}$. Since $e^{2\mu}\le4/3$,
-\[
- \sum_{k\ge1}\norm{a_k}(1+k)e^{2\mu k}
- \le1536\cdot 2^{-64}\sum_{k\ge1}(1+k)(2/3)^k<(\eta-1)/2 .
-\]
-Consequently the short times $0\le u\le B$ have rate at most
-\begin{equation}\label{eq:short-rate}
- 2\eta T\int_0^B p(u)S_\mu(n_0)\,du\ \le\ J=285\,000 .
-\end{equation}
-This holds for any choice of retained centers, separately at each radius
-and physical time. The next appendix verifies the numerical inequality.
-
-\partline
-\section{Rational estimate of the integral}\label{app:integral}
-
-We detail the numerical inequality in \eqref{eq:short-rate} so that
-it can be checked with rational arithmetic. Two different bounds on
-the geometric sum avoid an exponential growth in $q$.
-For $0\le u\le9$ increase $\mu$ to $1/1300$ and use
-\[
- S_\mu(n_0)\le1301\bigl(e^{2a(u)/1300}-1\bigr)
-\]
-by the geometric sum and $e^t-1\ge t$. For $9<u\le B$ use
-$S_\mu(n_0)\le2a(u)e^{2a(9)/1300}$ since $a(u)/q\le a(9)$.
-Consequently the part of the integral above $9$ is at most
-\[
-  260 e^{2a(9)/1300}
-  \left(\frac{65}{18\cdot9^{18}}+\frac{2100}{17\cdot9^{17}}\right)
-\]
-by the power bound for $p$.
-
-\subsection{Bounding the filter on each time interval}
-For $0\le x<y$ define $M(x,y)$ as follows. If $y\le3$ take
-\[
- M(x,y)=l(x)+x^8/362880 .
-\]
-This majorizes $|\operatorname{sinc}t|$ on $[x,y]$ because sinc is
-positive and decreasing there and the Taylor remainder at $x$ has
-the appropriate sign. If $y>3$, the intervals used below have $x>0$.
-Take $k$ a nearest integer to $x/3.14159$ and use
-\[
- M(x,y)=\frac1x\min\{1,\max(y-3.14159k,\,3.14160k-x)\}.
-\]
-Indeed $3.14159<\pi<3.14160$ and $|\sin t|\le|t-k\pi|$.
-
-Set $x_i=i/256$ for $0\le i\le2304$. Starting at $p_{2304}=130/9^{19}$,
-take $i$ in decreasing order and set
-\[
- p_i=\min\left(1,p_{i+1}+
- \frac{100}{33\cdot256}M(3x_i,3x_{i+1})^4
-                          M(x_i/2,x_{i+1}/2)^{16}\right).
-\]
-The mass estimate in Appendix~\ref{app:filter} gives $p(x_i)\le p_i$.
-Use the upper sum
-\[
- \int_0^9 p(u)S_\mu(n_0)\,du
- \le \frac{1301}{256}\sum_{i=0}^{2303}p_i
-                    \bigl(e^{2a(x_{i+1})/1300}-1\bigr).
-\]
-
-\subsection{Checking the exponentials}
-For $0\le z\le30$, the ratio of successive terms beyond degree $80$
-is less than $1/2$. Thus
-\[
- e^z\le\sum_{j=0}^{80}\frac{z^j}{j!}+\frac{2z^{81}}{81!}.
-\]
-The script \code{python3 checks/gap/constants.py} rounds these upper
-bounds and the increments of the filter tail upward to multiples of
-$10^{-26}$. Adding the two contributions and multiplying by $2\eta T$
-gives less than $284\,785$. The same script checks the remaining
-scalar inequalities for Theorem~5.
-
-\subsection{The integral checked in Lean}
-The formal proof integrates each window $[0,Tt]$ before averaging
-with $f(t)$. It uses $|t|\le10q$, $n_0=51+\lceil2080u\rceil$ and
-increments of twenty in the local approximants. For $|t|\le10$
-the integrated crossing cost, including its prefactor, is at most
-$1\,044\,000\,A(|t|)$, where
-\[
- A(x)=\tfrac5{16}\bigl(e^{2/25+16x/5}-e^{2/25}\bigr)-x.
-\]
-In \code{Excess.lean}, an upper sum on $2560$ intervals in $[0,10]$
-proves $2\int_0^{10}f(t)A(t)\,dt\le1/4$. The remaining windows up
-to $10q$ cost at most $10^{19}t^2$ before averaging. With
-$f(t)\le1235|t|^{-20}$ this gives a total rate at most $280\,000$.
-
-\partline
-\section{Propagation along the path}\label{app:comparison}
-
-Fix $0\le s\le s_*$. Conjugation by $U_s^\dagger$ is the forward
-evolution for the reversed generator $-G_{s-t}$ on $0\le t\le s$.
-Let $Y(t)$ evolve from $x$ under this reversed generator with
-only $u\le B$ and terms whose centers satisfy $\rho+n_k\le m-1$.
-For each $t$, $Y(t)\in\mathcal A_{m-1}$, $\norm{Y(t)}=\norm x$, and
-by \eqref{eq:short-rate}
-\[
- \norm{Y(t)}_w\le e^{Jt+\mu h}\norm x .
-\]
-The truncation is independent of $t$ in the integral representation.
-The generators are continuous by dominated convergence, with finitely
-many centers and nonzero radii on each ring.
-
-\subsection{Comparison with the full evolution}
-The Duhamel formula bounds the difference at $s$ by the integral of the
-norm of the commutator of the omitted generator with $Y(t)$. Indeed one
-can evolve $Y(t)$ from $t$ to $s$ with the full generator and differentiate
-in $t$. The outer evolution preserves the operator norm.
-
-For $u\le B$ the exterior terms commute with $Y(t)$, leaving only the
-crossings of the cut $m-1$. The individual commutator estimates in
-Appendix~\ref{app:rate} bound their integral by
-\[
- \norm x\int_0^s J e^{Jt-\mu(m-h)}\,dt
- \le \norm x\,e^{Js_*-\mu(m-h)} .
-\]
-Here $\mu(m-h)\ge(rq-31\,000)/1300$.
-Consequently $Js_*-\mu(m-h)\le-26-16(q-1)$, giving an error below
-$7\cdot10^{-12}\norm x\,q^{-16}$ since $\log q\le q-1$.
-
-For $u>B$ we need only count translates meeting the retained
-interval. There are at most $2m+2n_k+1$ centers for a piece of radius
-$n_k$. This remains an upper bound if the interval wraps around the ring.
-Using $\norm{[a_k,Y(t)]}\le2\norm{a_k}\norm x$ and the geometric bound on
-the corrections to $a_0$, we get, in units of $\norm x$,
-\begin{align*}
- \eta s_*T\int_B^\infty p(u)\bigl(2m+2a(u)+1\bigr)\,du
- &\le 130\eta s_*T\left(\frac{2m+131}{18B^{18}}
-                              +\frac{4200}{17B^{17}}\right)\\
- &\le 3\cdot 10^{-12} q^{-16} .
-\end{align*}
-The first inequality uses $p(u)\le130u^{-19}$ and the second uses
-$m=r q^2$, $B=9q$. Adding the two errors proves \eqref{eq:new-tail}.
-
-\subsection{The matrix element on the ring}
-In the decay estimate preceding Section~\ref{sec:cancel},
-take $m=\lfloor N/3\rfloor$ and apply \eqref{eq:new-tail} to $r_0(s)\Pi$.
-Its norm is at most two. The new error $2\cdot10^{-11}(r/m)^8$ is at
-most $2^{-31}/m^2$ since $m\ge357\,913\,941$. The local approximant
-has norm at most four. The same insertion of $p[m,m]$ therefore gives
-$N^2 c_s\le2^{-49}$ at each good point. In particular $c_s\le\gamma/40$.
-This calculation uses only the separation specified in the next appendix.
-
-\lead{Lean comparison}For $h\le33\,000q$, the short evolution itself
-has distance at most $5.2\cdot10^{-12}\norm x\,q^{-16}$ from
-$\mathcal A_{m-1}$. In \code{Shells.lean} the commutator of the omitted
-windows with the short evolution is bounded by
-$2.3\cdot10^{-8}\norm x\,q^{-16}$. Integrating to $s_*$ and adding
-the two errors gives \eqref{eq:new-tail} in \code{Leakage.lean}.
-
-\partline
-\section{Continuation to the new endpoint}\label{app:close}
-
-Use the identities in Sections~\ref{sec:local-square}--\ref{sec:improve} with
-\[
- L=24\,000,\qquad d=2200,\qquad b=7.25\cdot10^{-8},\qquad
- 0\le s\le s_*=\frac{2}{9997}.
-\]
-In particular $x(s)=2s+1/d\le1/96$. Center $D_L$ by translating it by
-$-L/2$ before filtering. This preserves its sum of translates, parity and
-lower bound in \eqref{eq:weighted}. Use this centered version throughout
-the definitions of $\xi_s,z_s,y_s$.
-Replace the two thresholds of \eqref{eq:sep} by $\gamma/20$ and
-$(10+1/20)\gamma$. Their difference is still $10\gamma$, so the
-frequency cutoff, invariance argument and common energy formula hold.
-As before, goodness means separation and commutation with $P$.
-
-\subsection{The transported local square}
-Fix $m\ge r$, $q=\sqrt{m/r}$ and $l=\lfloor19\,000q\rfloor$.
-For each $d_0,c_0'$ of Section~\ref{sec:local-square}, the contribution
-to the filtered operator from $|t|>9q$ has norm at most
-$6\cdot130(9q)^{-19}$. For $|t|\le9q$, \eqref{eq:light2} with
-$l+1\ge19\,000q$ and $vT<2100\log 2$ gives distance to $\mathcal A_l$
-at most $6\cdot512\cdot 2^{-100q}$. The distance is a quotient norm,
-so these estimates also bound the integral.
-
-Translate the approximants before adding them. The sum of the absolute
-coefficients in \eqref{eq:local-square} is at most $A/B\le2$ (here $B$
-is the taper sum). Thus the filtered square has an approximant in
-$\mathcal A_{L/2+l}$ with error at most
-\[
- 12\bigl(512\cdot2^{-100q}+130(9q)^{-19}\bigr)\le10^{-14}q^{-16}.
-\]
-The approximant has norm at most $13$ since the exact norm is at most
-$2\cdot6$. Now $L/2+l\le31\,000q$. Apply \eqref{eq:new-tail} to this
-approximant, keeping its error unchanged under the unitary. Integration
-gives
-\[
- d_{m-1}(z_s)\le ds_*\bigl(10^{-14}+13\cdot10^{-11}\bigr)q^{-16}
- \le \frac{b}{512}(r/m)^8 .
-\]
-We can take self-adjoint approximants by averaging with their adjoints.
-
-\subsection{The gap above the two states}
-Suppose every point up to $s$ is good. Cancellation in Section~\ref{sec:cancel}
-gives $y_sP=0$. By \eqref{eq:small} and Appendix~\ref{app:comparison},
-\[
- y_s\le\left(\frac{\sigma(s_*)\gamma}{2\cdot2^{30}}
-       +\beta(s_*)+\frac{5ds_*}{(L+1)^2-4}\right)\one\le b\one .
-\]
-By \eqref{eq:ysum} and Appendix~\ref{app:pin},
-\[
- F_s-c_s\one\ge\frac{0.119(1-37rb)}{\sigma(s_*)}(\one-P)
-            \ge\frac{41}{4}\gamma(\one-P).
-\]
-At zero the reference gap gives goodness. At any good prefix the low
-block is at most $\gamma/40$ and the complementary block is at least
-$10.25\gamma$. A norm change of at most $\gamma/40$ preserves separation.
-The closed-interval argument of Section~\ref{sec:cancel} extends goodness
-to $s_*$. Returning to $H_N$ multiplies the gap by
-$(2\alpha)^2\ge(9997/9999)^2$. This proves \eqref{eq:wide} since
-$1/[2(1+s_*)]=9997/19998$.\hfill$\square$
-
-\lead{Formal statement}The Lean proof uses the thresholds $\gamma/10^4$
-and $(10+10^{-4})\gamma$, whose difference is also $10\gamma$. In
-\code{Kitaev/SpinGap.lean}, \code{restored\_and\_gapped} proves
-\eqref{eq:wide}, the two-dimensional ground space and zero density
-on the full closed interval.
-
-\partline
 \section{The ground doublet on every finite ring}\label{app:pairing}
 
 We return to $H_N=Q_N^2/2$ in \eqref{eq:model}. Appendix H of
@@ -486,7 +79,7 @@ interior.
        \le 28\alpha^2(1+\alpha)^2 d^2 .\quad}
 \end{equation}
 In particular $\Delta_N=O_\alpha(1/N)$ at every point with $e(\alpha)>0$,
-including the full interval $0<\alpha<\alpha_*$. Conversely, even
+including the full interval $0<\alpha<p$. Conversely, even
 $\limsup_N N\Delta_N=\infty$ implies $e(\alpha)=0$.
 
 \subsection{Trial vectors}
@@ -550,19 +143,61 @@ and $0<\delta\le\Delta_N$. Then
 \begin{equation}\label{eq:exponential}
   E_N(\alpha)\le 130 N^2\, 2^{-m\delta/(7.2+\delta)}.
 \end{equation}
-For $N\ge2^{30}$ this gives
-\begin{equation}\label{eq:exp-wide}
-  0\le E_N(\alpha)\le 2^{-N/300}\qquad\text{on } [1/2-1/9999,1/2].
+With $\delta=\Delta_*$ from Theorem~5 this holds for all
+$\alpha\in[500/1031,1/2)$ and all $N\ge15$. There the total energy, and not only the
+energy per site, tends to zero. At $\alpha=1/2$ it is zero.
+
+\subsection{A bound on the propagation}\label{sec:physical}
+Let $\Phi_u(x)=e^{iuH_N}xe^{-iuH_N}$. Let $\mathcal A_m$ be the operators commuting with
+both $b_j,c_j$ at each site $j$ of cyclic distance greater than $m$ from the origin, and
+write $d_m(x)=\dist(x,\mathcal A_m)$ in operator norm. We need a bound of Lieb--Robinson
+type~\cite{nsy} with explicit constants. For $m\ge6$, $x\in\mathcal A_2$ with
+$\norm x\le D$ and all real $u$,
+\begin{equation}\label{eq:light}
+ d_m(\Phi_u(x))\le512D\,2^{-(m+1)}e^{v|u|},\qquad v=\tfrac{18}5 .
 \end{equation}
+To prove this, write $H_N$ as a sum of terms on the single sites $i$, of
+\[
+ B_i=-\alpha(1-\alpha)J_i\qquad\text{and}\qquad C_i=\alpha^2L_iJ_{i+1} .
+\]
+The last two involve the strings of the sites $i,i+1$ and $i,i+1,i+2$, and their norms are
+at most $\frac14$. For an interval $[a,b)$ of at most $N$ sites on an unwrapped copy of the
+ring let $K[a,b)$ retain only the terms contained in it.
+
+\lowerheading{A recursion at one end}
+Hold the left endpoint fixed at some $a\le-2$. Let $x_d(u)$ be the evolution of $x$ under
+$K_d=K[a,3+d)$ and put $\Delta_{d,k}(u)=\norm{x_d(u)-x_{d+k}(u)}$ for $k=1,2$. Only the
+terms $B_{b-1},C_{b-2},C_{b-1}$ cross the cut at $b=3+d$. The first and the last commute
+with $x_{d-1}$, and the middle one commutes with $x_{d-2}$. The term $C_{b-1}$ enters only
+when two sites are added. For $d\ge2$ it follows that
+\[
+ \norm{[K_{d+k}-K_d,x_d(u)]}\ \le\
+ \tfrac k2\,\Delta_{d-1,1}(u)+\tfrac12\,\Delta_{d-2,2}(u).
+\]
+The Duhamel formula bounds $\Delta_{d,k}(u)$ by the integral of this norm along the time
+interval between zero and $u$. Put $c_1=1$ and $c_2=\frac{32}{25}$. Induction gives
+\[
+ \Delta_{d,k}(u)\le4D c_k\,2^{-d}e^{v|u|},
+ \qquad\text{since}\quad 1+2c_2\le vc_1,\quad 2+2c_2\le vc_2 .
+\]
+The cases $d=0,1$ hold because $\Delta_{d,k}\le2D$. The left endpoint has the same
+estimate, with the crossing terms $B_{a-1},C_{a-1},C_{a-2}$.
+
+\lowerheading{Joining the two ends}
+If $N\le2m+1$, the left side of \eqref{eq:light} is zero. Otherwise take $d=m-6$ and
+restrict the evolution to $[-4-d,5+d)$, which lies inside radius $m$. Two more sites fit on
+either side. Each end lies $d+2$ sites beyond the original block. The terms that cross it
+have a commutator with the restricted evolution of norm at most
+\[
+ \Delta_{d+1,1}(u)+\tfrac12\Delta_{d,2}(u)\ \le\ (2+2c_2)D\,2^{-d}e^{v|u|}
+ \ \le\ vc_2D\,2^{-d}e^{v|u|} .
+\]
+Integrating the sum over both ends gives at most $2c_2D\,2^{-d}e^{v|u|}$. This is less than
+the right side of \eqref{eq:light}, since $2c_2\cdot2^7<512$.
 
 \subsection{Two separated summands of the charge}
-Retain $A_j,G$ from Appendix~\ref{app:goldstone}. Let $k=m+1$ and
-$A_0(t)=\Phi^{H_N}_t(A_0)$. The estimate \eqref{eq:light2} applies to
-$H_N$ at every coupling considered here. Indeed the norms of the
-two-site and three-site terms of \eqref{eq:polynomial} are
-$\alpha(1-\alpha)$ and $\alpha^2$, both at most $1/4$. These are the
-only coefficients used at the cuts.
-Apply the estimate to $A_0\Pi\in\mathcal A_2$, with norm at most one.
+Retain $A_j,G$ from Appendix~\ref{app:goldstone}. Let $k=m+1$ and $A_0(t)=\Phi_t(A_0)$.
+Apply \eqref{eq:light} to $A_0\Pi\in\mathcal A_2$, with norm at most one.
 Every operator in $\mathcal A_m$ commutes with $A_k$, whose two sites
 lie outside radius $m$. Since $\Pi$ commutes with $H_N$ and
 anticommutes with $A_k$, this gives
@@ -584,31 +219,8 @@ probability at most $2e^{-T\delta/2}$. Thus
  \frac{4E_N}{N^2}\le512\,2^{-m}e^{3.6T}+6e^{-T\delta/2}.
 \]
 Taking $T=m\log 2/(3.6+\delta/2)$ gives \eqref{eq:exponential}, since
-$518/4<130$.
+$518/4<130$.\hfill$\square$
 
-For \eqref{eq:exp-wide} take $\delta=0.051$ from Theorem~5. Since
-$m\ge(N-4)/2$, the exponent $m\delta/(7.2+\delta)$ is at least $(N-4)/290$.
-For $N\ge2^{30}$ the prefactor satisfies
-$130\cdot2^{4/290}N^2\le132N^2\le2^{N/8700}$, and $1/290-1/8700=1/300$.
-This gives \eqref{eq:exp-wide} in the interior. At $1/2$ the energy is
-zero. In Lean the two estimates are \code{energy\_of\_gap} and
-\code{exponential\_energy}.\hfill$\square$
-
-\subsection{Removing the restriction on ring size}
-Let $I\subset(0,1/2]$ be compact. If $\Delta_N\ge D>0$ on $I$ for all
-sufficiently large $N$, then
-\[
- \inf_{N\ge3}\ \inf_{\alpha\in I}\Delta_N(\alpha)>0 .
-\]
-Indeed, for each of the finitely many remaining sizes the difference
-of the third and first eigenvalues, counted with multiplicity, is
-continuous and strictly positive by Theorem~6. Take the minimum of
-their lower bounds and $D$. This applies to the interval of Theorem~5.
-
-In Lean, \code{remove\_cutoff} gives the implication and
-\code{all\_sizes\_gap} applies it to this interval. The proof uses
-$A=H_N-E_N\one$. At $t=0$ the nullity of $(A-t\one)A$ is two.
-The condition that the nullity be at most two is open by the minor
-criterion for rank. Compactness gives a uniform neighborhood of
-$t=0$ for fixed $N$. Any nonzero excited energy difference in that
-neighborhood would give a third kernel vector.
+In Lean, \code{JW.light\_cone} proves \eqref{eq:light}, \code{energy\_of\_gap} proves
+\eqref{eq:exponential}, and \code{energy\_range} is the statement on
+$[500/1031,1/2)$ with a single $\delta$.

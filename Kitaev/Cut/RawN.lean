@@ -189,7 +189,6 @@ noncomputable def small (G : r.Good) :
         have i := id_sem (w := 256) 14 13 0 r.N hα hβ (Int.neg (p2 76))
         rw [dgT_sem hα, i, Cert.mk]
         simp only [cm, cn, p2_eq, g2]
-        push_cast
         field_simp
         ring
       · have : Nat.beq k 8 = false := by

@@ -251,7 +251,7 @@ theorem pairs (hE : 0 ≤ E) (hd : 0 ≤ d0) (hs : 35 ≤ s) (hs' : s ≤ 881) (
           · exact h0 ⟨x, hx'⟩ hx
           · rfl)
       (HN.nB (by omega) hM hb) (fun k x => blk_few (by omega) b M k x)
-      (s := P.s) (c := P.c) (fun y => Ramp0.circ _ _) P.s0 P.c0 P.s00 P.f 0 P.g 0 (L₁ := 2*P.l^2) (L₂ := 2*P.lu^2) (m₁ := 2*P.l) (m₂ := √P.mu)
+      (s := P.s) (c := P.c) (fun y => Ramp0.circ _ _) P.s0 P.s00 P.f 0 P.g 0 (L₁ := 2*P.l^2) (L₂ := 2*P.lu^2) (m₁ := 2*P.l) (m₂ := √P.mu)
       (by positivity) (by positivity) (mul_nonneg (by norm_num) P.hl) (Real.sqrt_nonneg _) P.f_nn P.g_nn P.f1 P.g1 P.f2 P.g2 (fun y z _ _ => P.e1 y z)
       (e2 rr) (ψ := ψ) hψ
     set G : ℝ := 1 + 13/((800:ℕ):ℝ)^2*(CQ:ℝ)*(2*P.l)^2*(1+2*P.l^2*(13/((800:ℕ):ℝ)^2*(CQ:ℝ))) + (CQ:ℝ)*(√P.mu)^2*(1+2*P.lu^2*(13/((800:ℕ):ℝ)^2*(CQ:ℝ))) with hG

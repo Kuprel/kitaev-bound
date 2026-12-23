@@ -2,19 +2,20 @@
 
 The [full proof instructions](../README.md#verify-the-proofs) start from a clean checkout. The original spin filenames use denominator 100,000. The [source manifest](sources.sha256) covers the Lean and Python files, C++ checkers, certificate data, search example and pinned build inputs. From the repository root, run `shasum -a 256 -c verification/sources.sha256` or `sha256sum -c verification/sources.sha256`.
 
-## Lean 4, version 1.5.0
+## Lean 4, version 1.6.0
 
-The root library, the [lower bound](../checks/spin/README.md) and the [upper bound](../checks/cut/README.md) were compiled from the sources of this version. Each audit allows only `propext`, `Classical.choice` and `Quot.sound`. The statements printed below an audit are the types reported by Lean.
+The root library, the [lower bound](../checks/spin/README.md), the [upper bound](../checks/cut/README.md) and the [gap](../checks/gap/README.md) were compiled from the sources of this version. Each audit allows only `propext`, `Classical.choice` and `Quot.sound`. The statements printed below an audit are the types reported by Lean.
 
 | Record | Result | How to reproduce |
 | --- | --- | --- |
 | [Theorem1](Theorem1.log) | [Theorem 1](../checks/Theorem1.lean) with all its parts. | `lake env python3 -B checks/theorem1.py --jobs 3` after `lake build` |
 | [Lower](Lower.log) | Positive density on $[0,0.4601]$, and on $[0,0.46001]$ and $[0,0.46004]$ with fourteen sites. | Add `--only lower`. |
 | [Upper](Upper.log) | Theorem B and zero density on $[500/1031,1/2]$. | Add `--only upper`. |
-| [Audit](Audit.log) | The root library: 7,158 declarations in 162 modules. It includes the gap proof, the general part of the upper bound, the spin identities and the smaller lower-bound certificates through $0.4584$. | `lake env lean -j1 checks/Audit.lean` after `lake build` |
-| [Negative](Negative.log) | Lean rejects altered witnesses and pinning data. The two bounds run their own tests of this kind. | `lake env lean -j1 checks/Negative.lean` |
-| [Replay](Replay.log) | A second pass of the kernel over the root library, starting with Mathlib, over all generated modules of the upper bound and over the files that join the results. | `lake env lean --run checks/Replay.lean`, then `leanchecker` for each module |
-| [Ten](Ten.log) | The optional ten-site witness extends positivity through $0.4586$. This record is from version 1.2.0. | Run the [separate ten-site test](../checks/spin/README.md#supplementary-intervals). |
+| [Gap](Gap.log) | Theorem C, the bounds on the number of runs for rings, Theorem 5, and Theorem 8 on $[500/1031,1/2)$. | Add `--only gap`. |
+| [Audit](Audit.log) | The root library: 8,268 declarations in 159 modules. It includes the general parts of the upper bound and of the gap, the spin identities and the smaller lower-bound certificates through $0.4584$. | `lake env lean -j1 checks/Audit.lean` after `lake build` |
+| [Negative](Negative.log) | Lean rejects altered witnesses. The three parts run their own tests of this kind. | `lake env lean -j1 checks/Negative.lean` |
+| [Replay](Replay.log) | A second pass of the kernel over the root library, starting with Mathlib, over all generated modules of the upper bound and of the gap and over the files that join the results. | `lake env lean --run checks/Replay.lean`, then `leanchecker` for each module |
+| [Ten](Ten.log) | The optional ten-site witness extends positivity through $0.4586$. This record is from version 1.2.0, where the conclusion was stated differently. The witness has not changed since. | Run the [separate ten-site test](../checks/spin/README.md#supplementary-intervals). |
 
 The fifteen-site calculation goes from $0.4584$ directly to $0.459$ and from $0.46001$ directly to $0.4601$. The ten-site interval through $0.4586$ and the fourteen-site interval through $0.46004$ overlap these steps.
 
@@ -22,7 +23,6 @@ The fifteen-site calculation goes from $0.4584$ directly to $0.459$ and from $0.
 
 | Record | Inputs and calculation |
 | --- | --- |
-| [GapArithmetic](GapArithmetic.log) | The commands in the [gap guide](../checks/gap/README.md): five- and seven-bond tests, nine Gram factors, the constants of Theorem 5 and four regression tests. |
 | [PaperInteger](PaperInteger.log) | `python3 -B checks/spin/verify.py --paper` repeats the matrix tests on $[0,0.46]$. The last certificate extends slightly past the endpoint. |
 | [SpinChain](SpinChain.log) | `python3 -B checks/spin/verify.py --through 46010` repeats the matrix tests on $[0,0.4601]$. |
 | [ReducedReference](ReducedReference.log) | Reduced matrices from `python3 -B checks/spin/verify.py --python --paper`. Unbounded integer arithmetic confirms the same inequalities with a different Gram scale and row slacks. This record is from version 1.2.0. The certificates have not changed since. |

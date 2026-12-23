@@ -1,5 +1,5 @@
 import Kitaev.Goldstone.CurrentBound
-import Kitaev.Upper.Normalization
+import Kitaev.Half.Normalization
 
 /-!
 # Charge densities in the physical normalization
