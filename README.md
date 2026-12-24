@@ -22,7 +22,7 @@ $$
 0<\Delta_N<\frac{8\pi}{N\sqrt{e(\alpha)}} .
 $$
 
-Thus the gap closes at every interior coupling with $e(\alpha)>0$. Even a subsequence on which $N\Delta_N$ is unbounded would prove $e(\alpha)=0$. A gap lower bound uniform in $N$ at every fixed $\alpha>p$ would settle both questions.
+Thus the gap closes at every interior coupling with $e(\alpha)>0$. Even a subsequence on which $N\Delta_N$ is unbounded would prove $e(\alpha)=0$. A gap lower bound uniform in $N$ at every fixed $\alpha>p$ would show that the zeros form an interval. Such a bound at one coupling below $0.47$ would prove $p<0.47$.
 
 **Scope of verification.** Lean proves every theorem and proposition in the paper. The proofs use only its three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. [Theorem 1](checks/Theorem1.lean) combines the certificates for positive density, zero density and the gap with the general arguments in the root library. The [root audit](verification/Audit.log) covers 8,264 declarations in 159 modules.
 
