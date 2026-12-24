@@ -144,7 +144,8 @@ and $0<\delta\le\Delta_N$. Then
   E_N(\alpha)\le 130 N^2\, 2^{-m\delta/(7.2+\delta)}.
 \end{equation}
 With $\delta=\Delta_*$ from Theorem~5 this holds for all
-$\alpha\in[500/1031,1/2)$ and all $N\ge15$. There the total energy, and not only the
+$\alpha\in[500/1031,1/2)$ and all $N\ge15$, and for $N\ge10^9$ we may take
+$\delta=6\cdot10^{-4}$. There the total energy, and not only the
 energy per site, tends to zero. At $\alpha=1/2$ it is zero.
 
 \subsection{A bound on the propagation}\label{sec:physical}
@@ -221,6 +222,6 @@ probability at most $2e^{-T\delta/2}$. Thus
 Taking $T=m\log 2/(3.6+\delta/2)$ gives \eqref{eq:exponential}, since
 $518/4<130$.\hfill$\square$
 
-In Lean, \code{JW.light\_cone} proves \eqref{eq:light}, \code{energy\_of\_gap} proves
-\eqref{eq:exponential}, and \code{energy\_range} is the statement on
-$[500/1031,1/2)$ with a single $\delta$.
+In Lean, \code{JW.light\_cone} proves \eqref{eq:light} and \code{energy\_of\_gap} proves
+\eqref{eq:exponential}. On $[500/1031,1/2)$, \code{energy\_range} is the statement with a
+single $\delta$ and \code{energy\_large} the one with $\delta=6\cdot10^{-4}$.

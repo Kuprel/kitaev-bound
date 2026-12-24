@@ -14,7 +14,7 @@ $$
 
 We do not assume a unique transition. Only couplings in $(0.4601,500/1031)$ remain undecided. [Open Quantum Problems B28](https://openquantumproblems.com/p/B28) asks whether the zeros form an interval and sets the quantitative target $p<0.47$. Both questions remain open.
 
-**The gap.** On the whole interval $[500/1031,1/2]$ the ground space has dimension two for every ring size $N\ge3$, and one positive constant bounds the gap above it from below for all couplings and all sizes (Theorem 5). The proof does not give a useful value for this constant. By Theorem 8 the ground energy $E_N$ is exponentially small in $N$ there.
+**The gap.** On the whole interval $[500/1031,1/2]$ the ground space has dimension two for every ring size $N\ge3$, and one positive constant bounds the gap above it from below for all couplings and all sizes (Theorem 5). For $N\ge10^9$ the gap is at least $6\cdot10^{-4}$. By Theorem 8 the ground energy $E_N$ is exponentially small in $N$ there.
 
 **The gap and the density.** For $N\ge3$ and $0<\alpha\le1/2$, the ground space has dimension two (Theorem 6). Its energy vanishes at $\alpha=1/2$. In the interior it is strictly positive and both ground states have the same fermionic momentum. For $0<\alpha<1/2$, $N\ge4$ and $Ne(\alpha)\ge2$, Theorem 7 gives
 
@@ -24,9 +24,9 @@ $$
 
 Thus the gap closes at every interior coupling with $e(\alpha)>0$. Even a subsequence on which $N\Delta_N$ is unbounded would prove $e(\alpha)=0$. A gap lower bound uniform in $N$ at every fixed $\alpha>p$ would settle both questions.
 
-**Scope of verification.** Lean proves every theorem and proposition in the paper. The proofs use only its three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. [Theorem 1](checks/Theorem1.lean) combines the certificates for positive density, zero density and the gap with the general arguments in the root library. The [root audit](verification/Audit.log) covers 8,268 declarations in 159 modules.
+**Scope of verification.** Lean proves every theorem and proposition in the paper. The proofs use only its three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. [Theorem 1](checks/Theorem1.lean) combines the certificates for positive density, zero density and the gap with the general arguments in the root library. The [root audit](verification/Audit.log) covers 8,264 declarations in 159 modules.
 
-**Earlier versions.** [Version 1.5.0](https://github.com/Kuprel/oqm-b28/tree/v1.5.0) proved the gap only on $[1/2-1/9999,1/2]$, with the explicit bound $0.051$ for $N\ge2^{30}$. [Version 1.4.1](https://github.com/Kuprel/oqm-b28/tree/v1.4.1) obtained a gap above $0.00656$ on $[0.4992,1/2]$ from a certificate of 4,073 steps. The new proof replaces both.
+**Earlier versions.** [Version 1.6.0](https://github.com/Kuprel/oqm-b28/tree/v1.6.0) proved the uniform gap without a value for large rings. [Version 1.5.0](https://github.com/Kuprel/oqm-b28/tree/v1.5.0) proved the gap only on $[1/2-1/9999,1/2]$, with the explicit bound $0.051$ for $N\ge2^{30}$. [Version 1.4.1](https://github.com/Kuprel/oqm-b28/tree/v1.4.1) obtained a gap above $0.00656$ on $[0.4992,1/2]$ from a certificate of 4,073 steps. The new proof replaces both.
 
 ## Formalized bounds in Theorem 1
 
@@ -54,11 +54,11 @@ In [Eq. (10) and Fig. 3](https://arxiv.org/pdf/2410.13354v2#page=4), Miura and T
 | Proposition 3, analytic lower bound | [`density_ge_pi`](Kitaev/Analytic.lean) |
 | Proposition 4, density from a local inequality | [`density_margin`](Kitaev/Quantitative.lean) |
 | Theorem C | [`KitaevGap.Tables.chain_all`](checks/gap/lean/ChainRange.lean), from [`chain_lower`](Kitaev/Gap/Final.lean) |
-| Theorem 5 | [`KitaevGap.uniform_gap_range`](checks/gap/lean/UniformGap.lean), from [`uniform_gap`](Kitaev/Gap/RingMain.lean) |
+| Theorem 5 | [`KitaevGap.uniform_gap_range` and `gap_large`](checks/gap/lean/UniformGap.lean), from [`window` and `gap_of_window`](Kitaev/Gap/RingMain.lean) |
 | Theorem 6, finite energy, multiplicity and momentum | [`finite_doublet`](Kitaev/PeriodicDoublet.lean), [`endpoint_doublet`](Kitaev/Endpoint.lean) and [`rotation_ground`](Kitaev/GroundMomentum.lean) |
 | Small rings | [`doublet_all` and `remove_cutoff`](Kitaev/CompactGap.lean) |
 | Theorem 7, excitation energy and density | [`periodic_gap_bound`, `excitation_below`, `scaled_gapless`, `gapless`, `restored_of_scaled_gap` and `restored_of_gap`](Kitaev/Gapless.lean) |
-| Theorem 8, exponentially small energy | [`energy_of_gap`](Kitaev/Exponential.lean) and [`energy_range`](checks/gap/lean/UniformGap.lean) |
+| Theorem 8, exponentially small energy | [`energy_of_gap`](Kitaev/Exponential.lean), [`energy_range` and `energy_large`](checks/gap/lean/UniformGap.lean) |
 
 ## Main Lean statements
 
@@ -158,7 +158,7 @@ It remains to bound a matrix with nonpositive off-diagonal entries from below, u
 
 Put $L_j=-Z_j$ and call the site $j$ empty if $L_j=1$. If an odd number of sites is occupied, the chain between two runs of empty sites contains a domain wall. The method of the upper bound shows that [every such chain](Kitaev/Gap/Final.lean) has at least a fixed energy. So an eigenvector of low energy in the sector with odd occupation [has few empty runs](Kitaev/Gap/RingLow.lean).
 
-A [reflection of the ring](Kitaev/Gap/Refl.lean) exchanges $L_j$ with $J_{-1-j}$ and one parity sector with the other. In the other sector there are therefore few runs of bonds with $J=1$. But [every state of low energy](Kitaev/Gap/RawI.lean) has many runs of one of the two kinds, and the charge, which maps one sector to the other, [hardly changes their number](Kitaev/Gap/Trans.lean). These statements leave [no eigenvalue](Kitaev/Gap/RingMain.lean) between $K/N$ and a fixed constant.
+A [reflection of the ring](Kitaev/Gap/Refl.lean) exchanges $L_j$ with $J_{-1-j}$ and one parity sector with the other. In the other sector there are therefore few runs of bonds with $J=1$. But [every state of low energy](Kitaev/Gap/RawI.lean) has many runs of one of the two kinds, and the charge, which maps one sector to the other, [hardly changes their number](Kitaev/Gap/Trans.lean). For $N\ge10^9$ these statements leave [no eigenvalue](checks/gap/lean/RingRange.lean) between $2\cdot10^{-5}$ and $6.2\cdot10^{-4}$.
 
 At $\alpha=1/2$ the two ground states are product states, and for $N>512$ [all other energies](Kitaev/Gap/AtHalf.lean) are at least $1/60$. The eigenvalues move continuously with the coupling and [cannot cross the window](Kitaev/Gap/Count.lean). So exactly two of them stay below it on the whole interval.
 

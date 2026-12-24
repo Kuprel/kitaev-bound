@@ -124,6 +124,7 @@ def main():
         ends = [pool.submit(cut.energy, x) for x in (cut.ENERGY[0], cut.ENERGY[-1])]
         ends += [pool.submit(cut.noise, x) for x in (cut.NOISE[0], cut.NOISE[-1])]
         ends += [pool.submit(gap.energy, x) for x in (gap.ENERGY[0], gap.ENERGY[-1])]
+        ends += [pool.submit(gap.ring_noise, x) for x in (gap.RING[0], gap.RING[-1])]
         cases = dict.fromkeys(case for case, _, _ in CASES)
         same = [(case, pool.submit(certificate, case, None, 0)) for case in cases]
         tasks = [
@@ -146,9 +147,15 @@ def main():
     # Couplings that are too far apart
     require(failure(cut.join_energy, ends[:2]) is not None, "distant couplings are accepted")
     require(failure(cut.join_noise, ends[2:4]) is not None, "distant couplings are accepted")
-    far = failure(gap.neighbors, ends[4:], gap.energy_margins)
-    require(far is not None, "distant couplings are accepted")
-    print(f"All {len(tasks) + 3} changes are rejected.")
+    for pair, margins in ((ends[4:6], gap.energy_margins), (ends[6:], gap.ring_noise_margins)):
+        far = failure(gap.neighbors, pair, margins)
+        require(far is not None, "distant couplings are accepted")
+    # A window for smaller rings, a wider one and one with a smaller root
+    size, low, high, root = 10**9, Fraction(35, 10**5), Fraction(62, 10**5), Fraction("0.034")
+    require(failure(gap.window, size, low, high, root) is None, "the window is rejected")
+    for wrong in ((10**8, low, high, root), (size, low, 2 * high, root), (size, low, high, root / 2)):
+        require(failure(gap.window, *wrong) is not None, "a wrong window is accepted")
+    print(f"All {len(tasks) + 7} changes are rejected.")
 
 
 if __name__ == "__main__":

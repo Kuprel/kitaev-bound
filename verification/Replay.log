@@ -35,14 +35,14 @@ Outside kernel replay (unsafe or partial): Theory.KitaevCut.SoftLeft.B._unsafe_r
 Outside kernel replay (unsafe or partial): Theory.KitaevCut.SoftLeft.S._unsafe_rec
 Outside kernel replay (unsafe or partial): Theory.KitaevStrict.stack._unsafe_rec
 Outside kernel replay (unsafe or partial): Theory.KitaevStrict.Cells.V._unsafe_rec
-Read 8268 declarations from 159 project modules.
-Distinct constants 8265. Unsafe or partial entries 34.
+Read 8264 declarations from 159 project modules.
+Distinct constants 8261. Unsafe or partial entries 34.
 
 The replay ran in 24 separate parts. Each part starts from Mathlib. It checks every 24th theorem and
 all 1,876 other declarations, and uses the remaining theorems only through their statements. The
-dependencies contain no cycle, so together the parts verify all 6,355 theorems.
-Parts 0 to 18 accepted 265 theorems each and parts 19 to 23 accepted 264 each.
-Verified 8231 declaration types in the replayed kernel environment.
+dependencies contain no cycle, so together the parts verify all 6,351 theorems.
+Parts 0 to 14 accepted 265 theorems each and parts 15 to 23 accepted 264 each.
+Verified 8227 declaration types in the replayed kernel environment.
 Project kernel replay complete.
 
 leanchecker accepted each of these 616 modules in a separate run:

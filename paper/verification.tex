@@ -67,7 +67,7 @@ a nonzero eigenvector of energy $E$ and $H_N-E\one\ge0$. The limit theorem
 covers every ground-energy sequence on rings of sizes $3,4,\ldots$.
 
 \subsection{Checks on the formalization}
-The audit of the root library covers 8,268 declarations in 159 modules. The root audit and the audit of
+The audit of the root library covers 8,264 declarations in 159 modules. The root audit and the audit of
 the final theorems allow only propositional extensionality
 (\code{propext}), choice (\code{Classical.choice}) and quotient soundness
 (\code{Quot.sound}). The generators supply integer literals and proof
@@ -103,9 +103,9 @@ File & Declaration & Conclusion\\
 \code{Cut/Final} & \code{level\_step}, \code{chain\_lower} & One doubling and all scales\\
 \code{Gap/Final} & \code{level\_step}, \code{chain\_lower} & The same for domain walls\\
 \code{Gap/RingLow} & \code{runs\_low} & Lemma on empty runs, \eqref{eq:fewruns}\\
-\code{Gap/RingMain} & \code{sector\_window} & Window without eigenvalues\\
- & \code{uniform\_gap} & Gap from three local bounds\\
-\code{Gap/AtHalf} & \code{gap\_half} & Gap at $\alpha=1/2$\\
+\code{Gap/RingMain} & \code{window} & Condition on an eigenvalue, \eqref{eq:window}\\
+ & \code{gap\_of\_window} & Gap from a window without eigenvalues\\
+\code{Gap/AtHalf} & \code{half\_doublet} & Gap at $\alpha=1/2$\\
 \code{PeriodicDoublet} & \code{finite\_doublet} & Theorem~6 in the interior\\
 \code{Endpoint} & \code{endpoint\_doublet} & Theorem~6 at $\alpha=1/2$\\
 \code{Gapless} & \code{periodic\_gap\_bound}, \code{gapless} & Theorem~7\\
@@ -115,8 +115,8 @@ File & Declaration & Conclusion\\
 \code{Zero} & \code{square\_lower} & Theorem~B\\
  & \code{density\_zero\_range} & Zero density on $[500/1031,1/2]$\\
 \code{ChainRange} & \code{chain\_all} & Theorem~C\\
-\code{UniformGap} & \code{uniform\_gap\_range} & Theorem~5\\
- & \code{energy\_range} & Theorem~8 on $[500/1031,1/2)$\\
+\code{UniformGap} & \code{uniform\_gap\_range}, \code{gap\_large} & Theorem~5\\
+ & \code{energy\_range}, \code{energy\_large} & Theorem~8 on $[500/1031,1/2)$\\
 \code{Theorem1} & \code{theorem1} & Theorem~1 and \eqref{rate}\\
 \bottomrule
 \end{tabular*}

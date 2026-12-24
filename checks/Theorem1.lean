@@ -35,18 +35,20 @@ theorem theorem1 :
       0.4601 < p ∧ p ≤ 500/1031 ∧ (500/1031 : ℝ) < 0.485 ∧
       (∀ α ∈ Icc 0 (0.4601 : ℝ), 1 / 10^55 < e α) ∧
       (∀ α ∈ Icc (500/1031 : ℝ) (1/2), e α = 0) ∧
-      -- Two ground states and one gap for all sizes on the interval of zero density.
+      -- Two ground states and one gap for all sizes on the interval of zero density. The gap is
+      -- at least 6/10^4 for rings with 10^9 sites or more.
       ∃ δ : ℝ, 0 < δ ∧ ∀ α ∈ Icc (500/1031 : ℝ) (1/2), ∀ (N : ℕ) [NeZero N], 2 < N →
         ∀ E : ℝ, sumGround N α E →
           Module.finrank ℂ (Module.End.eigenspace (spinSum N α).toLin' (E : ℂ)) = 2 ∧
           ∀ L : ℝ, L ≠ E → Module.End.HasEigenvalue (spinSum N α).toLin' (L : ℂ) →
-            E + δ ≤ L := by
+            E + δ ≤ L ∧ (10^9 ≤ N → E + 6/10^4 ≤ L) := by
   obtain ⟨p, lo, least⟩ := KitaevSpin46010.covered.least
   obtain ⟨δ, hδ, gap⟩ := KitaevGap.uniform_gap_range
   exact ⟨densityE, p, KitaevSpin.pauli_estimates, density_continuous, least, lo,
     KitaevCut.least_zero_le least, by norm_num, fun _ h => KitaevSpin46010.covered h,
     fun _ h => KitaevCut.density_zero_range h.1 h.2, δ, hδ, fun α h N _ hN E hE =>
-      ⟨doublet_all hN ⟨lt_of_lt_of_le (by norm_num) h.1, h.2⟩ hE, gap α h N hN E hE⟩⟩
+      ⟨doublet_all hN ⟨lt_of_lt_of_le (by norm_num) h.1, h.2⟩ hE, fun L ne ev =>
+        ⟨gap α h N hN E hE L ne ev, fun big => KitaevGap.gap_large α h N big E hE L ne ev⟩⟩⟩
 
 end Theory.KitaevPaper
 

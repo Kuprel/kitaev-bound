@@ -24,4 +24,4 @@ The averages of neighboring certificates cover 0 <= ε <= 31/500.
 The first table and 12 doublings are correct for all cells.
 5195 matrix inequalities and all tables are correct.
 A domain wall costs at least 239/5000 for 0 < ε <= 31/500.
-So large rings have no eigenvalue between K/N and a positive constant.
+Rings with 10^9 sites or more have no eigenvalue between 0.00002 and 0.00062.

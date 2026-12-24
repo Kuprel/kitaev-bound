@@ -3,7 +3,8 @@ Section~\ref{sec:range} says nothing about excited states. We now show that thei
 energies stay away from the ground energy on the same interval.
 
 \lead{Theorem 5}There is a number $\Delta_*>0$ such that $\Delta_N(\alpha)\ge\Delta_*$ for
-all $\alpha\in[500/1031,1/2]$ and all $N\ge3$.
+all $\alpha\in[500/1031,1/2]$ and all $N\ge3$. For $N\ge10^9$ the gap is at least
+$6\cdot10^{-4}$ at all these couplings.
 
 The proof uses three facts. First, an eigenvector of low energy in the odd parity
 sector has few long runs of empty sites, because the rest of the ring then contains a
@@ -105,13 +106,15 @@ for $N\ge45$, $0\le\eps\le0.062$ and every $\varphi$ in the odd sector:
  \ip{\varphi}{(\mathsf n+\tilde{\mathsf n}+40\,\mathsf F_N)\varphi}&\ge\tfrac9{10}N\norm{\varphi}^2 .
    \label{eq:tworuns}
 \end{align}
-Here $\nu_{\rm r}=0.0093$, and $\delta_{\rm r}$ depends on $\eps$ and satisfies
-$\delta_{\rm r}\le15\eps^2+0.0248$.
+Here $\nu_{\rm r}$ and $\delta_{\rm r}$ depend on $\eps$. They satisfy
+$\delta_{\rm r}\le15\eps^2+0.0244$ and $\delta_{\rm r}+3\nu_{\rm r}\le15\eps^2+0.0475$.
+Put $G=0.0478+15\eps^2-\delta_{\rm r}$. Then $G\ge0.0234$ and
+$3\nu_{\rm r}\le G-0.0003$.
 
 \lead{Lemma}Let $N\ge45$ and let $\varphi$ be a unit vector in the odd sector with
 $\mathsf F_N\varphi=\lambda\varphi$. Then
 \begin{equation}\label{eq:fewruns}
-  (0.023-\lambda)\ip{\varphi}{\mathsf n\varphi}\ \le\ 0.0093\,N+70\lambda .
+  (G-\lambda)\ip{\varphi}{\mathsf n\varphi}\ \le\ \nu_{\rm r}N+70\lambda .
 \end{equation}
 \emph{Proof.} Since $\mathsf F_N$ is real, we may take $\varphi$ real. Expanding the
 double commutators of $\mathsf F_N$ with the $A_i$ gives
@@ -152,33 +155,35 @@ $2\mathcal E\le1$, it follows that $\norm{[Q_N,\mathsf n]v}^2\le3\cdot16^2N$, wh
 \eqref{eq:transfer}.
 
 Now add \eqref{eq:fewruns} for $v$ and $\mathsf Ru$ and use \eqref{eq:tworuns} for $u$
-and \eqref{eq:transfer}. For $\lambda<0.023$ this gives
+and \eqref{eq:transfer}. For $\lambda\le G$ this gives
 \begin{equation}\label{eq:window}
- (0.023-\lambda)\left(\frac9{10}-\frac{40\lambda}N
-   -16\sqrt{\frac{3}{2\mathcal EN}}\right)
- \ \le\ 2\left(0.0093+\frac{70\lambda}N\right).
+ (G-\lambda)\,\vartheta\ \le\ 2\left(\nu_{\rm r}+\frac{70\lambda}N\right),\qquad
+ \vartheta=\frac9{10}-\frac{40\lambda}N-16\sqrt{\frac{3}{2\mathcal EN}} .
 \end{equation}
-For small $\lambda$ and large $N$ and $\mathcal EN$ the left side is close to
-$0.023\cdot0.9=0.0207$ and the right side close to $0.0186$. So there are constants
-$K$, $c_1>0$ and $N_1$, the same for all couplings in the interval, such that $H_N$ has no
-eigenvalue between $K/N$ and $c_1$ for $N\ge N_1$. In the even sector the nonzero
-eigenvalues are the same.
+Suppose that $\vartheta\ge\frac23$. Since $2\nu_{\rm r}\le\frac23(G-0.0003)$ and
+$(G-0.0234)\vartheta\ge\frac23(G-0.0234)$, it follows that
+$(0.0234-\lambda)\vartheta\le0.0154+140\lambda/N$. Now let $N\ge10^9$ and note that
+$\lambda\le2(2.062)^2\mathcal E$. For $2\cdot10^{-5}<\mathcal E\le3.5\cdot10^{-4}$ we have
+$\lambda\le0.003$ and $\vartheta\ge0.76$, so the left side is at least $0.0155$. For
+$3.5\cdot10^{-4}<\mathcal E\le6.2\cdot10^{-4}$ we have $\lambda\le0.0053$ and
+$\vartheta\ge0.865$, so it is at least $0.0156$. The right side is less than
+$0.0154+10^{-9}$. Hence $H_N$ has no eigenvalue in $(2\cdot10^{-5},\,6.2\cdot10^{-4}]$ at any
+coupling in the interval. In the even sector the nonzero eigenvalues are the same.
 
 \subsection{Counting the low eigenvalues}
-At $\alpha=1/2$ the energy zero has multiplicity two, and all other eigenvalues exceed a
-fixed positive number (Appendix~\ref{app:reference}). We may take $c_1$ below this
-number. For $N\ge N_1$ the eigenvalues of $H_N(\alpha)$ are continuous in $\alpha$ and
-never enter the interval $(K/N,c_1)$. So for every coupling in $[500/1031,1/2]$ exactly
+Let $N\ge10^9$. At $\alpha=1/2$ the energy zero has multiplicity two, and all other
+eigenvalues are at least $\frac1{60}$ (Appendix~\ref{app:reference}). The eigenvalues of
+$H_N(\alpha)$ are continuous in $\alpha$ and never enter the interval
+$(2\cdot10^{-5},\,6.2\cdot10^{-4}]$. So for every coupling in $[500/1031,1/2]$ exactly
 two of them, counted with multiplicity, lie below it. The ground eigenspace has dimension
-two (Theorem~6). Hence the two low eigenvalues are the ground energy, and all others are
-at least $c_1$. This gives $\Delta_N(\alpha)\ge c_1-K/N$, which exceeds $c_1/2$ for large
-$N$.
+two (Theorem~6). Hence the two low eigenvalues are the ground energy, and all others
+exceed $6.2\cdot10^{-4}$. This gives $\Delta_N(\alpha)\ge6\cdot10^{-4}$.
 
 For each of the finitely many smaller rings with $N\ge3$, the third eigenvalue, counted
 with multiplicity, exceeds the first by a continuous function of $\alpha$, which is
 positive by Theorem~6. It has a positive minimum on the interval. This proves Theorem~5
-and, with Proposition~2 and Sections~\ref{sec:test} and~\ref{sec:range}, Theorem~1. The
-proof gives no useful value of $\Delta_*$.
+and, with Proposition~2 and Sections~\ref{sec:test} and~\ref{sec:range}, Theorem~1. For
+the smaller rings the proof gives no useful value of $\Delta_*$.
 
 \section{What remains between the bounds}\label{sec:outlook}
 Only couplings in $(0.4601,500/1031)$ remain undecided.
@@ -200,7 +205,7 @@ open. Miura and Totsuka argue from the critical behavior that the gap opens wher
 density vanishes~\cite[Sec.~IV]{mt}.
 
 \lead{Verification}The Lean 4 statement
-\href{\repo/blob/v1.6.0/checks/Theorem1.lean}{\code{Theory.KitaevPaper.theorem1}}
+\href{\repo/blob/main/checks/Theorem1.lean}{\code{Theory.KitaevPaper.theorem1}}
 is Theorem~1 with the thermodynamic limit. The same project proves every other
 theorem and proposition of this paper. The audit reports only propositional
 extensionality, choice and quotient soundness. Appendix~\ref{sec:verification}

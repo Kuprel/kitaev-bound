@@ -1,6 +1,6 @@
 # Certificates for the uniform gap
 
-These files prove that one positive constant bounds the gap above the two ground states from below, for all couplings in $[500/1031,1/2]$ and all ring sizes $N\ge3$. This is the last part of [Theorem 1](../Theorem1.lean). Section 5 of [the paper](../../output/pdf/kitaev-bound.pdf) explains the argument. Appendix C states every inequality that the certificates satisfy.
+These files prove that one positive constant bounds the gap above the two ground states from below, for all couplings in $[500/1031,1/2]$ and all ring sizes $N\ge3$. For $N\ge10^9$ the gap is at least $6\cdot10^{-4}$. This is the last part of [Theorem 1](../Theorem1.lean). Section 5 of [the paper](../../output/pdf/kitaev-bound.pdf) explains the argument. Appendix C states every inequality that the certificates satisfy.
 
 Write $\varepsilon=1/\alpha-2$, so that the interval is $0\le\varepsilon\le0.062$. The number in a file name is $10^4\varepsilon$.
 
@@ -31,7 +31,7 @@ The [driver](../theorem1.py) writes 402 Lean files to `.lake/theorem1/` and chec
 * [RampSum](../../Kitaev/Gap/RampSum.lean) and [Noise](../../Kitaev/Gap/Noise.lean) add up the inequalities along a chain, and [RingF](../../Kitaev/Gap/RingF.lean) and [RingB](../../Kitaev/Gap/RingB.lean) along a ring.
 * [Nodes](../../Kitaev/Gap/Nodes.lean) and [RingMix](../../Kitaev/Gap/RingMix.lean) give a certificate at every coupling between two stored ones.
 * [Final](../../Kitaev/Gap/Final.lean) combines the tables with the closed form above them. [ChainRange](lean/ChainRange.lean) applies it to the stored data and proves `chain_all`, which is Theorem C.
-* [RingRange](lean/RingRange.lean) proves the two bounds for whole rings. [UniformGap](lean/UniformGap.lean) joins everything. It proves `uniform_gap_range`, which is Theorem 5, and `energy_range`, which is Theorem 8 on this interval.
+* [RingRange](lean/RingRange.lean) proves the two bounds for whole rings and derives the gap of large rings from them and a bound for chains. [UniformGap](lean/UniformGap.lean) joins everything. It proves `uniform_gap_range` and `gap_large`, which are Theorem 5, and `energy_range` and `energy_large`, which are Theorem 8 on this interval.
 * [RejectGap](lean/RejectGap.lean) changes couplings, constants, matrix entries and table entries and confirms that the tests fail.
 
 ## Checking without Lean
@@ -42,4 +42,4 @@ The [driver](../theorem1.py) writes 402 Lean files to `.lake/theorem1/` and chec
 python3 -B checks/gap/verify.py
 ```
 
-The program builds the 5,195 matrix inequalities of Appendix C and all inequalities between the tables from their formulas in the paper. It also checks that neighboring certificates cover the couplings between them. It shares only the certificates with the scripts above. This takes about four minutes of processor time. [test_verify.py](../test_verify.py) changes one number at a time and confirms that the program rejects the result. Why the inequalities imply a gap is explained in the paper and proved in Lean.
+The program builds the 5,195 matrix inequalities of Appendix C and all inequalities between the tables from their formulas in the paper. It also checks that neighboring certificates cover the couplings between them and that the constants exclude eigenvalues between $2\cdot10^{-5}$ and $6.2\cdot10^{-4}$ for $N\ge10^9$. It shares only the certificates with the scripts above. This takes about four minutes of processor time. [test_verify.py](../test_verify.py) changes one number at a time and confirms that the program rejects the result. Why the inequalities imply a gap is explained in the paper and proved in Lean.

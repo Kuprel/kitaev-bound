@@ -28,9 +28,10 @@ This root library holds the general arguments.
   `Theory.KitaevCut.chain_lower` joins them at one coupling, and `Kitaev/Cut/Range.lean`
   passes from a few couplings to all couplings between them.
 * `Kitaev/Gap` reduces the uniform gap to finite matrix inequalities and integer tables.
-  `Theory.KitaevGap.Ring.uniform_gap` derives the gap from a bound for chains between two
-  empty runs and two bounds for whole rings, and `Kitaev/Gap/RingMix.lean` applies it to an
-  interval of couplings.
+  `Theory.KitaevGap.Ring.window` is the condition on an eigenvalue that follows from a bound
+  for chains between two empty runs and two bounds for whole rings. `gap_of_window` derives
+  the gap from a window without eigenvalues, and `Kitaev/Gap/RingMix.lean` passes from a few
+  couplings to all couplings between them.
 * `Kitaev/Half` proves the gap at 1/2, where that argument starts.
 * `Theory.KitaevPauli.finite_doublet` proves strict positivity and multiplicity two
   for the ground energy of every ring with at least three sites at interior couplings.

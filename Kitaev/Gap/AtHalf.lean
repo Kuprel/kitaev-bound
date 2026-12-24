@@ -19,14 +19,4 @@ theorem half_doublet {N : ℕ} [NeZero N] (hN : 512 < N) :
   exact ⟨proj (by omega), by rw [P, trace_add, tr_q, tr_p]; norm_num,
       by rw [annihilate (by omega), zero_smul], by rw [zero_smul, sub_zero]; exact reference hN⟩
 
-/-- One gap for all rings at `α = 1/2`. -/
-theorem gap_half : ∃ g : ℝ, 0 < g ∧ ∀ (N : ℕ) [NeZero N], 2 < N → Separated N (1/2) g := by
-  obtain ⟨g, g0, h⟩ := remove_cutoff (s := {(1/2:ℝ)}) isCompact_singleton
-      (by rintro _ rfl; constructor <;> norm_num) (D := 1/60) (by norm_num) (k := 513) (by
-    rintro _ rfl N _ hN E hE L ne ev
-    obtain rfl := ground_unique ((sumGround_iff (by omega) _ _).mp hE) (ground_half (by omega))
-    rw [spinSum_eq (by omega)] at ev
-    exact (half_doublet (by omega)).eigenvalue_gap ne ev)
-  exact ⟨g, g0, fun N _ hN => h _ rfl N hN⟩
-
 end Theory.KitaevGap.Ring

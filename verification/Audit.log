@@ -24,7 +24,7 @@
 'Theory.KitaevCut.chain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevStrict.Pair.directed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevStrict.JW.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevGap.Ring.gap_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.Ring.half_doublet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevGap.LCert.RawW.Good.between' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevGap.LCert.RawN.Good.between' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevGap.level_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -35,8 +35,8 @@
 'Theory.KitaevGap.Ring.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevGap.Ring.separated_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.remove_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevGap.Ring.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.KitaevGap.Ring.gap_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.Ring.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.KitaevGap.Ring.gap_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.Ring.no_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.finite_doublet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.endpoint_doublet' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -53,4 +53,4 @@
 'Theory.KitaevPauli.restored_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.restored_of_scaled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.KitaevPauli.energy_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Audited 8268 declarations in 159 Kitaev modules
+Audited 8264 declarations in 159 Kitaev modules

@@ -33,6 +33,7 @@ COUNT = ["I0620", "I0350", "I0000"]
 UNIT = 2**44  # of all numbers in the certificates
 TOP = Fraction(31, 500)  # the largest ε
 WALL = Fraction(239, 5000)  # the bound of Theorem C
+DELTA, BOTH = Fraction("0.0244"), Fraction("0.0475")  # bounds for δ - 15ε² and δ + 3ν - 15ε²
 ENDS = [(s, t) for s in (0, 1) for t in (0, 1)]  # the first and the last bit of a word
 FLIP = Matrix([{1: 1}, {0: 1}], 2)
 
@@ -385,12 +386,26 @@ def noise_margins(a):
 
 
 def ring_noise_margins(a):
-    yield "nu", Fraction("0.0093") - a["nu"], 70
-    yield "delta", 15 * a["eps"] ** 2 + Fraction("0.0248") - a["delta"], 15
+    """The bounds for δ and δ + 3ν behind eq. (23)."""
+    rest = 15 * a["eps"] ** 2 - a["delta"]
+    yield "delta", rest + DELTA, 15
+    yield "delta + 3 nu", rest + BOTH - 3 * a["nu"], 15 + 3 * 70
 
 
 def ring_runs_margins(a):
     yield "theta", a["theta"] - Fraction(9, 10), 40
+
+
+def window(size, low, high, root):
+    """No eigenvalue ℰ of a ring with N >= size sites satisfies low < ℰ <= high.
+
+    This is eq. (27) with λ = 2ℰ/α² and with the number `root` instead of its square root.
+    """
+    top = 2 * high * (2 + TOP) ** 2  # the largest λ
+    runs = Fraction(9, 10) - 40 * top / size - root
+    require(root**2 >= 384 / (low * size) and runs >= Fraction(2, 3), "few runs")
+    rest = WALL - DELTA
+    require((rest - top) * runs > Fraction(2, 3) * (BOTH - DELTA) + 140 * top / size, "window")
 
 
 def main():
@@ -419,10 +434,10 @@ def main():
     require(min(low, Fraction(1, 10) - 6 * TOP**2) >= WALL, "the bound for chains is too small")
     print(f"{total} matrix inequalities and all tables are correct.")
     print(f"A domain wall costs at least {WALL} for 0 < ε <= {TOP}.")
-    # The window without eigenvalues, eq. (27), for small λ and large N and EN
-    rest = WALL - Fraction("0.0248")
-    require(rest >= Fraction("0.023") and rest * Fraction(9, 10) > 2 * Fraction("0.0093"), "window")
-    print("So large rings have no eigenvalue between K/N and a positive constant.")
+    unit = Fraction(1, 10**5)
+    window(10**9, 2 * unit, 35 * unit, Fraction("0.139"))
+    window(10**9, 35 * unit, 62 * unit, Fraction("0.034"))
+    print("Rings with 10^9 sites or more have no eigenvalue between 0.00002 and 0.00062.")
 
 
 if __name__ == "__main__":

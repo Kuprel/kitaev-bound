@@ -51,7 +51,7 @@ example (E : ℕ → ℝ) (hE : ∀ n, KitaevPauli.sumGround (n+3) 0.4584 (E n))
 -- The uniform gap from finite certificates and tables. `checks/gap` supplies the data.
 #print axioms Theory.KitaevStrict.Pair.directed_gap
 #print axioms Theory.KitaevStrict.JW.reference
-#print axioms Theory.KitaevGap.Ring.gap_half
+#print axioms Theory.KitaevGap.Ring.half_doublet
 #print axioms Theory.KitaevGap.LCert.RawW.Good.between
 #print axioms Theory.KitaevGap.LCert.RawN.Good.between
 #print axioms Theory.KitaevGap.level_step
@@ -62,8 +62,8 @@ example (E : ℕ → ℝ) (hE : ∀ n, KitaevPauli.sumGround (n+3) 0.4584 (E n))
 #print axioms Theory.KitaevGap.Ring.transfer
 #print axioms Theory.KitaevGap.Ring.separated_of_window
 #print axioms Theory.KitaevPauli.remove_cutoff
-#print axioms Theory.KitaevGap.Ring.uniform_gap
-#print axioms Theory.KitaevGap.Ring.gap_range
+#print axioms Theory.KitaevGap.Ring.window
+#print axioms Theory.KitaevGap.Ring.gap_of_window
 
 -- The gap at 1/2 with its constants.
 example {N : ℕ} [NeZero N] (hn : 512 < N) : (1/60:ℝ) • (1 - JW.P N) ≤ JW.H N 0 :=

@@ -2,7 +2,7 @@
 
 The [full proof instructions](../README.md#verify-the-proofs) start from a clean checkout. The original spin filenames use denominator 100,000. The [source manifest](sources.sha256) covers the Lean and Python files, C++ checkers, certificate data, search example and pinned build inputs. From the repository root, run `shasum -a 256 -c verification/sources.sha256` or `sha256sum -c verification/sources.sha256`.
 
-## Lean 4, version 1.6.0
+## Lean 4, after version 1.6.0
 
 The root library, the [lower bound](../checks/spin/README.md), the [upper bound](../checks/cut/README.md) and the [gap](../checks/gap/README.md) were compiled from the sources of this version. Each audit allows only `propext`, `Classical.choice` and `Quot.sound`. The statements printed below an audit are the types reported by Lean.
 
@@ -12,7 +12,7 @@ The root library, the [lower bound](../checks/spin/README.md), the [upper bound]
 | [Lower](Lower.log) | Positive density on $[0,0.4601]$, and on $[0,0.46001]$ and $[0,0.46004]$ with fourteen sites. | Add `--only lower`. |
 | [Upper](Upper.log) | Theorem B and zero density on $[500/1031,1/2]$. | Add `--only upper`. |
 | [Gap](Gap.log) | Theorem C, the bounds on the number of runs for rings, Theorem 5, and Theorem 8 on $[500/1031,1/2)$. | Add `--only gap`. |
-| [Audit](Audit.log) | The root library: 8,268 declarations in 159 modules. It includes the general parts of the upper bound and of the gap, the spin identities and the smaller lower-bound certificates through $0.4584$. | `lake env lean -j1 checks/Audit.lean` after `lake build` |
+| [Audit](Audit.log) | The root library: 8,264 declarations in 159 modules. It includes the general parts of the upper bound and of the gap, the spin identities and the smaller lower-bound certificates through $0.4584$. | `lake env lean -j1 checks/Audit.lean` after `lake build` |
 | [Negative](Negative.log) | Lean rejects altered witnesses. The three parts run their own tests of this kind. | `lake env lean -j1 checks/Negative.lean` |
 | [Replay](Replay.log) | A second pass of the kernel over the root library, starting with Mathlib, over all generated modules of the upper bound and of the gap and over the files that join the results. | `lake env lean --run checks/Replay.lean`, then `leanchecker` for each module |
 | [Ten](Ten.log) | The optional ten-site witness extends positivity through $0.4586$. | Run the [separate ten-site test](../checks/spin/README.md#supplementary-intervals). |

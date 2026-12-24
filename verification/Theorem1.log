@@ -27,4 +27,4 @@ Theory.KitaevPaper.theorem1 :
                                     ∀ (L : ℝ),
                                       L ≠ E →
                                         Module.End.HasEigenvalue (Matrix.toLin' (Theory.KitaevPauli.spinSum N α)) ↑L →
-                                          E + δ ≤ L
+                                          E + δ ≤ L ∧ (10 ^ 9 ≤ N → E + 6 / 10 ^ 4 ≤ L)

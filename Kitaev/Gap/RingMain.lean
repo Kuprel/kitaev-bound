@@ -1,7 +1,8 @@
 import Kitaev.Gap.RingWin
 import Kitaev.Gap.AtHalf
 
-/-! Three bounds that hold for all long chains and rings give a uniform gap. -/
+/-! Three bounds that hold for all long chains and rings leave a window without eigenvalues, and
+such a window gives a gap. -/
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -12,7 +13,6 @@ open Matrix Theory Theory.ManyBitPauli UnsolvedTargets.Kitaev KitaevBound Kitaev
 open scoped Fin.CommRing ComplexOrder MatrixOrder Matrix.Norms.L2Operator
 noncomputable section
 
-section
 variable {N : ℕ} [NeZero N]
 
 theorem parity_or (x : Bits N) : paritySign x = 1 ∨ paritySign x = -1 := by
@@ -148,92 +148,6 @@ theorem key {α L c C νq dν C₀ θ t G : ℝ} {r N₀ : ℕ} (hr : 1 ≤ r) (
   have a4 := mul_le_mul_of_nonneg_left a1 (by linarith : 0 ≤ 2*L)
   linarith
 
-theorem window_real {G θ νq C C₀ N lam δ s : ℝ} (N0 : 0 < N) (G1 : G ≤ 1) (θ0 : 0 ≤ θ) (θ1 : θ ≤ 1)
-    (C0 : 0 ≤ C) (C0' : 0 ≤ C₀) (δ0 : 0 < δ) (hδ : δ ≤ G*θ - 2*νq)
-    (big1 : 2*C ≤ N) (big2 : 2*C₀ ≤ N) (lam0 : 0 ≤ lam) (lam_le : lam ≤ δ/4) (g0 : 0 ≤ G - lam)
-    (s0 : 0 < s)
-    (k : (G - lam)*((θ*N - C₀*lam)*s) ≤ (νq*N + C*lam)*(2*s) + (G - lam)*(δ*N/8*s)) : False := by
-  have k3 : (G-lam)*(θ*N - C₀*lam - δ*N/8) ≤ 2*(νq*N + C*lam) := by
-    have : ((G-lam)*(θ*N - C₀*lam - δ*N/8)) * s ≤ (2*(νq*N + C*lam)) * s := by
-      have e : ((G-lam)*(θ*N - C₀*lam - δ*N/8)) * s = (G - lam)*((θ*N - C₀*lam)*s)
-          - (G - lam)*(δ*N/8*s) := by ring
-      have e' : (2*(νq*N + C*lam)) * s = (νq*N + C*lam)*(2*s) := by ring
-      rw [e, e']; linarith
-    exact le_of_mul_le_mul_right this s0
-  have c1 : C₀*lam ≤ N*δ/8 := by
-    have := mul_le_mul big2 lam_le lam0 N0.le
-    linarith
-  have c2 : C*lam ≤ N*δ/8 := by
-    have := mul_le_mul big1 lam_le lam0 N0.le
-    linarith
-  have c3 : (G-lam)*((θ-δ/4)*N) ≤ (G-lam)*(θ*N - C₀*lam - δ*N/8) :=
-    mul_le_mul_of_nonneg_left (by linarith) g0
-  have c5 : (G*θ - δ/2)*N ≤ (G-lam)*((θ-δ/4)*N) := by
-    have : G*θ - δ/2 ≤ (G-lam)*(θ-δ/4) := by
-      have h1 := mul_nonneg lam0 δ0.le
-      have h2 := mul_le_mul lam_le θ1 θ0 (by linarith : (0:ℝ) ≤ δ/4)
-      have h3 := mul_le_mul_of_nonneg_right G1 (by linarith : (0:ℝ) ≤ δ/4)
-      linarith
-    calc _ ≤ ((G-lam)*(θ-δ/4))*N := mul_le_mul_of_nonneg_right this N0.le
-      _ = _ := by ring
-  have fin : (G*θ - δ/2)*N ≤ (2*νq + δ/4)*N := (c5.trans (c3.trans k3)).trans (by linarith)
-  have := le_of_mul_le_mul_right fin N0
-  linarith
-
-/-- **The forbidden window**, for vectors of one sector. -/
-theorem sector_window {a₀ α L c C νq dν C₀ θ G δ : ℝ} {r N₀ : ℕ} (hr : 1 ≤ r) (hN : r+2 ≤ N)
-    (h2 : 2 < N) (hN₀ : N₀ ≤ N) (ha₀ : 0 < a₀) (hα : α ∈ Set.Icc a₀ (1/2))
-    (ch : ChainLow (1/α-2) c) (no : NoiseLow (1/α-2) r N₀ C νq dν) (tw : TwoLow (1/α-2) r N₀ C₀ θ)
-    (hG : G ≤ c + ((r:ℝ)-1)*(1/α-2)^2 - dν) (G1 : G ≤ 1) (θ0 : 0 ≤ θ) (θ1 : θ ≤ 1) (ν0 : 0 ≤ νq)
-    (C0 : 0 ≤ C) (C0' : 0 ≤ C₀) (δ0 : 0 < δ) (hδ : δ ≤ G*θ - 2*νq)
-    (big1 : 2*C ≤ N) (big2 : 2*C₀ ≤ N)
-    {v : Bits N → ℂ} (v0 : v ≠ 0) (hv : hamiltonian N α *ᵥ v = (L:ℂ) • v)
-    (hs : ∀ x, ¬ negative x → v x = 0)
-    (lo : 96*(r:ℝ)^2/δ^2/N < L) (hi : L ≤ δ*a₀^2/8) : False := by
-  have hα' : α ∈ Set.Ioc (0:ℝ) (1/2) := ⟨ha₀.trans_le hα.1, hα.2⟩
-  have α0 := hα'.1
-  have N0 : (0:ℝ) < N := by exact_mod_cast NeZero.pos N
-  have r1 : (1:ℝ) ≤ r := by exact_mod_cast hr
-  have G0 : 0 < G := by
-    by_contra h
-    have := mul_nonpos_of_nonpos_of_nonneg (not_lt.1 h) θ0
-    linarith
-  have Gθ : G*θ ≤ G := mul_le_of_le_one_right G0.le θ1
-  have δG : δ ≤ G := by linarith
-  have δ1 : δ ≤ 1 := by linarith
-  have L0 : 0 < L := lt_of_le_of_lt (by positivity) lo
-  have a1 : a₀ ≤ 1/2 := hα.1.trans hα.2
-  have sa : a₀^2 ≤ 1/4 := (pow_le_pow_left₀ ha₀.le a1 2).trans (by norm_num)
-  have lam_le : 2*L/α^2 ≤ δ/4 := by
-    rw [div_le_iff₀ (by positivity)]
-    have : a₀^2 ≤ α^2 := pow_le_pow_left₀ ha₀.le hα.1 2
-    have := mul_le_mul_of_nonneg_left this (by positivity : 0 ≤ δ/4)
-    linarith
-  have lam0 : 0 ≤ 2*L/α^2 := by positivity
-  have hL : 2*L ≤ 1 := by
-    have := mul_le_mul δ1 sa (by positivity) (by norm_num)
-    linarith
-  have S0 : 0 < sq v := pos_sum v0
-  have t0 : 0 < δ*N/8 := by positivity
-  have k := key hr hN h2 hN₀ hα' ch no tw hv hs hL L0.le t0 hG (by linarith)
-  generalize 2*L/α^2 = lam at *
-  have g0 : 0 ≤ G - lam := by linarith
-  -- the error of the transfer
-  have err : (δ*N/8*(2*L*sq v) + 3*N*(r:ℝ)^2*sq v/(δ*N/8))/2 ≤ δ*N/8*(2*L*sq v) := by
-    have b : 3*N*(r:ℝ)^2*sq v/(δ*N/8) ≤ δ*N/8*(2*L*sq v) := by
-      rw [div_le_iff₀ t0]
-      have h1 : 96*(r:ℝ)^2 ≤ L*N*δ^2 :=
-        ((div_lt_iff₀ (by positivity : 0 < δ^2)).1 ((div_lt_iff₀ N0).1 lo)).le
-      have := mul_le_mul_of_nonneg_right h1 (by positivity : 0 ≤ N*sq v/32)
-      calc 3*N*(r:ℝ)^2*sq v = 96*(r:ℝ)^2*(N*sq v/32) := by ring
-        _ ≤ _ := this
-        _ = _ := by ring
-    linarith
-  have k2 := k.trans (add_le_add_right (mul_le_mul_of_nonneg_left err g0) _)
-  have s0 : 0 < 2*L*sq v := by positivity
-  generalize 2*L*sq v = s at *
-  exact absurd (window_real N0 G1 θ0 θ1 C0 C0' δ0 hδ big1 big2 lam0 lam_le g0 s0 k2) id
-
 /-- An eigenvector of one sector. -/
 theorem to_sector (hN : 2 < N) {α L : ℝ} (ev : Module.End.HasEigenvalue (spinSum N α).toLin' (L:ℂ))
     :
@@ -267,48 +181,49 @@ theorem to_sector (hN : 2 < N) {α L : ℝ} (ev : Module.End.HasEigenvalue (spin
       have : 2 * w y = 0 := by linear_combination this
       exact (mul_eq_zero.1 this).resolve_left two_ne_zero
     · rw [Pi.sub_apply, Par_row, (parity_or x).resolve_right hx]; simp
-end
 
-/-- **A uniform gap from three bounds.** -/
-theorem uniform_gap {a₀ C νq C₀ θ G : ℝ} {r N₀ : ℕ} (hr : 1 ≤ r) (ha₀ : 0 < a₀) (ha : a₀ ≤ 1/2)
-    (H : ∀ α ∈ Set.Icc a₀ (1/2), ∃ c dν, ChainLow (1/α-2) c ∧ NoiseLow (1/α-2) r N₀ C νq dν ∧
-    TwoLow (1/α-2) r N₀ C₀ θ ∧ G ≤ c + ((r:ℝ)-1)*(1/α-2)^2 - dν)
-    (G1 : G ≤ 1) (θ0 : 0 ≤ θ) (θ1 : θ ≤ 1) (ν0 : 0 ≤ νq) (C0 : 0 ≤ C) (C0' : 0 ≤ C₀)
-    (hδ : 2*νq < G*θ) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ α ∈ Set.Icc a₀ (1/2), ∀ (N : ℕ) [NeZero N], 2 < N → Separated N α δ := by
-  set δ := G*θ - 2*νq with hd
-  have δ0 : 0 < δ := by rw [hd]; linarith
-  obtain ⟨g, g0, gap⟩ := gap_half
-  set c' := min (δ*a₀^2/8) (g/2) with hc'
-  have c0 : 0 < c' := lt_min (by positivity) (by linarith)
-  set K := 96*(r:ℝ)^2/δ^2 with hK
-  have K0 : 0 ≤ K := by positivity
-  obtain ⟨k, hk⟩ := exists_nat_ge (max (max (2*C) (2*C₀)) (2*K/c'))
-  refine remove_cutoff isCompact_Icc (fun a h => ⟨ha₀.trans_le h.1, h.2⟩) (D := c'/2) (by linarith)
-      (k := k+N₀+r+3) ?_
-  intro a hA N _ hN
-  have hNk : (k:ℝ) ≤ N := by exact_mod_cast (by omega : k ≤ N)
+/-- **What every positive eigenvalue satisfies**, `G - λ` against the density of the runs. -/
+theorem window {α L c C νq dν C₀ θ G : ℝ} {r N₀ : ℕ} (hr : 1 ≤ r) (hN : r+2 ≤ N) (h2 : 2 < N)
+    (hN₀ : N₀ ≤ N) (hα : α ∈ Set.Ioc (0:ℝ) (1/2))
+    (ch : ChainLow (1/α-2) c) (no : NoiseLow (1/α-2) r N₀ C νq dν) (tw : TwoLow (1/α-2) r N₀ C₀ θ)
+    (hG : G ≤ c + ((r:ℝ)-1)*(1/α-2)^2 - dν)
+    (ev : Module.End.HasEigenvalue (spinSum N α).toLin' (L:ℂ)) (L0 : 0 < L) (hL : 2*L ≤ 1)
+    (hl : 2*L/α^2 ≤ G) :
+    (G - 2*L/α^2) * (θ - C₀*(2*L/α^2)/N - r*√(3/(2*L*N))) ≤ 2*(νq + C*(2*L/α^2)/N) := by
+  obtain ⟨v, v0, hv, hs⟩ := to_sector h2 ev
   have N0 : (0:ℝ) < N := by exact_mod_cast NeZero.pos N
-  have b1 : 2*C ≤ N := ((le_max_left _ _).trans (le_max_left _ _)).trans (hk.trans hNk)
-  have b2 : 2*C₀ ≤ N := ((le_max_right _ _).trans (le_max_left _ _)).trans (hk.trans hNk)
-  have b3 : K/N ≤ c'/2 := by
-    have : 2*K/c' ≤ N := (le_max_right _ _).trans (hk.trans hNk)
-    rw [div_le_iff₀ c0] at this
-    rw [div_le_iff₀ N0]; linarith
-  have sep := separated_of_window (N := N) (by omega) ha₀ ha (κ := K/N) (c := c') (by positivity)
-      (by linarith) (fun α hα L ev => by
-      by_contra f
-      push Not at f
-      obtain ⟨c, dν, ch, no, tw, hG⟩ := H α hα
-      obtain ⟨v, v0, hv, hs⟩ := to_sector (by omega) ev
-      exact sector_window hr (by omega) (by omega) (by omega) ha₀ hα ch no tw hG G1 θ0 θ1 ν0 C0 C0'
-          δ0 le_rfl b1 b2 v0 hv hs f.1 (f.2.trans (min_le_left _ _)))
-    (fun L ne ev => by
-      have zero : sumGround N (1/2) 0 := (sumGround_iff (by omega) _ _).2 (ground_half (by omega))
-      have := gap N (by omega) 0 zero L ne ev
-      have := min_le_right (δ*a₀^2/8) (g/2)
-      linarith) a hA
-  exact sep.weaken (by linarith)
+  have r1 : (0:ℝ) < r := by exact_mod_cast hr
+  have S0 : 0 < sq v := pos_sum v0
+  set ρ := r*√(3/(2*L*N)) with hρ
+  have ρ0 : 0 < ρ := by positivity
+  have ρ2 : ρ^2 = 3*r^2/(2*L*N) := by
+    rw [hρ, mul_pow, Real.sq_sqrt (by positivity)]; ring
+  have k := key hr hN h2 hN₀ hα ch no tw hv hs hL L0.le (mul_pos N0 ρ0) hG hl
+  have e : 3*N*(r:ℝ)^2*sq v/(N*ρ) = N*ρ*(2*L*sq v) := by
+    rw [div_eq_iff (by positivity)]
+    have : 2*L*N*ρ^2 = 3*r^2 := by rw [ρ2]; field_simp
+    linear_combination (-(N:ℝ)*sq v) * this
+  rw [e] at k
+  have s0 : 0 < N*(2*L*sq v) := by positivity
+  refine le_of_mul_le_mul_right ?_ s0
+  calc _ = (G - 2*L/α^2) * ((θ*N - C₀*(2*L/α^2)) * (2*L*sq v))
+        - (G - 2*L/α^2) * ((N*ρ*(2*L*sq v) + N*ρ*(2*L*sq v))/2) := by field_simp; ring
+    _ ≤ _ := sub_le_iff_le_add.2 k
+    _ = _ := by field_simp
+
+/-- **A gap from a window without eigenvalues** at every coupling between `a₀` and `1/2`. -/
+theorem gap_of_window {a₀ κ c : ℝ} (hN : 512 < N) (ha₀ : 0 < a₀) (ha : a₀ ≤ 1/2) (hκ : 0 ≤ κ)
+    (hκ' : κ < 1/60) (hc : κ < c)
+    (free : ∀ α ∈ Set.Icc a₀ (1/2), ∀ L : ℝ, κ < L → L ≤ c →
+      ¬ Module.End.HasEigenvalue (spinSum N α).toLin' (L:ℂ)) :
+    ∀ α ∈ Set.Icc a₀ (1/2), Separated N α (c-κ) := by
+  refine separated_of_window (by omega) ha₀ ha hκ hc (fun α h L ev => ?_) fun L ne ev => ?_
+  · by_contra f
+    push Not at f
+    exact free α h L f.1 f.2 ev
+  · rw [spinSum_eq (by omega)] at ev
+    have := (half_doublet hN).eigenvalue_gap ne ev
+    linarith
 
 end
 end Theory.KitaevGap.Ring
